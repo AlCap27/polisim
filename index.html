@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PoliSim — Simulatore Elettorale e Message Optimizer per l'Italia</title>
-<meta name="description" content="PoliSim: simulatore elettorale + message optimizer + previsioni MRP per collegio. Dati ISTAT 2021, Eligendo, PolitPro live. Step1→Step2: testa il messaggio e poi verifica l'impatto per collegio con IC 90% bayesiani. RMSE 4.3pp out-of-sample.">
+<meta name="description" content="PoliSim: simulatore elettorale + message optimizer + previsioni MRP per collegio. Dati ISTAT 2021, Eligendo, PolitPro (ultimo aggiornamento 17/08/2026). Step1→Step2: testa il messaggio e poi verifica l'impatto per collegio con IC 90% bayesiani. RMSE 4.3pp out-of-sample.">
 <meta property="og:title" content="PoliSim — Comunicazione civica trasparente su dati pubblici">
 <meta property="og:description" content="Infrastruttura civic tech open-source per partiti, ONG e istituzioni pilota. Dati reali ITANES 2022 · N=4.696 rispondenti · 147 collegi Camera.">
 <link rel="canonical" href="https://polisim.dev/">
@@ -339,6 +339,8 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
       <div class="hero-stat"><span class="hero-stat-n">±4.3pp</span><span class="hero-stat-l">RMSE out-of-sample MRP</span></div>
       <div class="hero-stat"><span class="hero-stat-n">1.65×</span><span class="hero-stat-l">Lift lasciti · dataset sintetico · Modulo Propensione NGO</span></div>
     </div>
+    <!-- Nota metriche MRP (TO 2026-10-27) -->
+    <p style="font-size:12px;color:var(--gray,#8a8a8a);margin-top:12px;line-height:1.5;">Metriche MRP riferite al motore Rosatellum, non più legge vigente — v5 in costruzione.</p>
   </div>
   <div>
     <div class="hero-quote">
@@ -393,6 +395,11 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
       <span class="tri-kicker tri-k-p">Partiti &amp; consulenti politici</span>
       <div class="tri-title">Intelligenza<br>elettorale</div>
       <p class="tri-desc">Simula Camera e Senato, identifica i collegi contendibili, ottimizza il messaggio per il segmento target. Powered da MRP bayesiano — il gold standard della sondaggistica elettorale.</p>
+      <!-- Callout ristrutturazione (TO 2026-10-27) -->
+      <div style="background:#fff3cd;border-left:4px solid #f0ad4e;padding:.75rem .9rem;margin:0 0 1rem;color:#664d03;line-height:1.5;border-radius:4px;font-size:13px;">
+        <strong style="display:block;margin-bottom:.3rem;">⚠ Simulatore in ristrutturazione</strong>
+        Il motore v5 è in costruzione in seguito alla promulgazione della Legge 9 ottobre 2026, n. 180 (Stabilicum, in vigore dal 24 ottobre 2026). Le previsioni sono sospese fino al rilascio del nuovo motore. I contenuti qui sotto si riferiscono al motore precedente (Rosatellum), non più legge vigente.
+      </div>
       <ul class="tri-feats">
         <li>Swing model 147 collegi Camera + 74 Senato</li>
         <li>Doppia maggioranza verificata</li>
@@ -489,7 +496,7 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
     <div class="roadmap-item live">
       <span class="roadmap-badge badge-live">✓ Live</span>
       <div class="roadmap-title">Swing model + segmenti ITANES</div>
-      <p class="roadmap-desc">Simulazione Camera e Senato con margini per collegio. 9 partiti reali precompilati (profili ITANES 2022). Quote aggiornate ogni mattina da PolitPro. Message optimizer: definisci il messaggio da testare e ottieni analisi strategica con proiezione geografica.</p>
+      <p class="roadmap-desc">Simulazione Camera e Senato con margini per collegio. 9 partiti reali precompilati (profili ITANES 2022). Fonte quote: PolitPro — ultimo aggiornamento disponibile 17 agosto 2026 (collector in revisione). Message optimizer: definisci il messaggio da testare e ottieni analisi strategica con proiezione geografica.</p>
       <p class="roadmap-tech">PolitPro scraper · ITANES 2022 (N=4.696) · Claude Sonnet</p>
     </div>
     <div class="roadmap-item dev">
@@ -587,11 +594,11 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
     </div>
     <div class="faq-item">
       <h3 class="faq-q">PoliSim prevede i seggi Camera e Senato?</h3>
-      <p class="faq-a">Sì. PoliSim simula simultaneamente Camera (147 collegi uninominali) e Senato (74 collegi) verificando la doppia maggioranza, condizione necessaria per la formazione del governo in Italia.</p>
+      <p class="faq-a"><span style="display:block;margin-bottom:8px;color:#8a6d00;font-style:italic;">Risposta aggiornata al 27/10/2026: il motore MRP è temporaneamente sospeso in attesa del rilascio v5 su base L. 180/2026. La risposta sotto descrive il motore Rosatellum (storico).</span>Sì. PoliSim simula simultaneamente Camera (147 collegi uninominali) e Senato (74 collegi) verificando la doppia maggioranza, condizione necessaria per la formazione del governo in Italia.</p>
     </div>
     <div class="faq-item">
       <h3 class="faq-q">Quali sono i prossimi sviluppi di PoliSim?</h3>
-      <p class="faq-a">Il modello MRP Dirichlet-Multinomial bayesiano (PyMC) è live su /previsioni. 252 osservazioni, 54 celle demografiche per collegio, RMSE 4.3pp out-of-sample (Lombardia 2023). Prossima evoluzione: integrazione shapefile per granularità a livello di singolo collegio.</p>
+      <p class="faq-a"><span style="display:block;margin-bottom:8px;color:#8a6d00;font-style:italic;">Risposta aggiornata al 27/10/2026: il motore v5 su base L. 180/2026 è il prossimo rilascio. Il testo sotto descrive la roadmap del motore Rosatellum (storico), ora superata.</span>Il modello MRP Dirichlet-Multinomial bayesiano (PyMC) è live su /previsioni. 252 osservazioni, 54 celle demografiche per collegio, RMSE 4.3pp out-of-sample (Lombardia 2023). Prossima evoluzione: integrazione shapefile per granularità a livello di singolo collegio.</p>
     </div>
     <div class="faq-item">
       <h3 class="faq-q">Come fa PoliSim a evitare che l'AI generi messaggi generici?</h3>
