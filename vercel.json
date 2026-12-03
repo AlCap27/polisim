@@ -33,15 +33,18 @@
   "routes": [
     {
       "src": "/tool",
-      "dest": "/simulatore.html"
+      "status": 301,
+      "headers": { "Location": "/simulatore.html" }
     },
     {
       "src": "/simulatore",
-      "dest": "/simulatore.html"
+      "status": 301,
+      "headers": { "Location": "/simulatore.html" }
     },
     {
       "src": "/previsioni",
-      "dest": "/tool.html"
+      "status": 301,
+      "headers": { "Location": "/tool.html" }
     },
     {
       "src": "/validazione",

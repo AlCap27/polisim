@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PoliSim — Simulatore Elettorale 2027</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://polisim.dev/simulatore.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -215,7 +217,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:10
   <a class="logo" href="/">POLI<span>SIM</span>.DEV</a>
   <div class="nav-right">
     <span class="nav-tester" id="nav-tester"></span><button onclick="location.reload()" style="font-family:var(--mono);font-size:9px;letter-spacing:1px;color:var(--light);background:none;border:0.5px solid var(--line);padding:4px 10px;cursor:pointer;text-transform:uppercase">Esci</button>
-    <a class="nav-tool" href="/tool.html">Message Optimizer</a>
+    <a class="nav-tool" href="/optimizer.html?tipo=ong">Message Optimizer</a>
     <a class="nav-back" href="/">← Home</a>
   </div>
 </nav>
@@ -1050,8 +1052,8 @@ function vaiAPrevisioni() {
     console.warn('sessionStorage non disponibile:', e);
   }
 
-  // Naviga a /previsioni
-  window.location.href = '/previsioni';
+  // Naviga alla pagina delle previsioni MRP (tool.html)
+  window.location.href = '/tool.html';
 }
 </script>
 </body>
