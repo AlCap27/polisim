@@ -29,6 +29,12 @@
   .subtitle { font-size:1.15rem; color:var(--gray); font-style:italic; margin-bottom:2rem; }
   h2 { font-family:'Cormorant Garamond',Georgia,serif; font-size:1.7rem; font-weight:600; color:var(--blue); margin:2.6rem 0 1rem; padding-bottom:.4rem; border-bottom:2px solid var(--border); }
   p, li { margin-bottom:.9rem; } ul { padding-left:1.4rem; } strong { color:var(--blue); } a { color:var(--blue-light); }
+  .prova { background:var(--green); color:#fff; border-radius:10px; padding:1.6rem 1.8rem; margin:1.5rem 0 1.5rem; }
+  .prova .scelta label { color:#fff; }
+  .prova select, .prova input { font:inherit; padding:.5rem .7rem; border:0; border-radius:6px; background:#fff; color:var(--blue); }
+  .prova input { width:8rem; font-size:1.1rem; font-weight:600; }
+  #esito { font-size:1.15rem; line-height:1.5; margin:1rem 0 .6rem; }
+  #esito b { color:#fff; font-size:1.4rem; }
   .cifre { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; margin:1.5rem 0 2rem; }
   .cifra { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:1.1rem 1.2rem; }
   .cifra b { display:block; font-family:'JetBrains Mono',ui-monospace,monospace; font-size:1.7rem; color:var(--blue); }
@@ -60,26 +66,28 @@
   <h1>Quante preferenze servono per essere eletti a Roma?</h1>
   <p class="subtitle">Non esiste un numero fisso: dipende da quanti seggi prende la tua lista e da quante preferenze prendono i tuoi compagni di lista. Ma le elezioni passate dicono molto. Qui trovi, lista per lista, quante preferenze aveva l'ultimo eletto e quante il primo dei non eletti, all'Assemblea Capitolina e nei 15 municipi.</p>
 
-  <div class="cifre">
-    <div class="cifra"><b>477 – 5.671</b><span>Assemblea Capitolina 2021: preferenze dell'ultimo eletto, dalla lista più «economica» alla più cara</span></div>
-    <div class="cifra"><b>4 su 12</b><span>liste con seggi in Assemblea nel 2021 in cui sono bastate meno di 1.000 preferenze</span></div>
-    <div class="cifra"><b>280</b><span>Municipi 2021: preferenze dell'ultimo eletto, valore mediano fra le 112 liste che hanno avuto seggi (da 38 a 1.214)</span></div>
+  <div class="prova">
+    <h2 style="margin-top:0;border:0;color:#fff">Quante preferenze pensi di prendere?</h2>
+    <div class="scelta">
+      <label>Organo <select id="org"></select></label>
+      <label>Anno <select id="anno"></select></label>
+      <label>Preferenze <input id="pref" type="number" min="0" step="1" value="500"></label>
+    </div>
+    <p id="esito"></p>
+    <p class="nota" style="color:#d9e8dd;margin:0">Confronto ipotetico con l'ultimo eletto di ogni lista, in quell'elezione: non tiene conto di come sarebbero cambiati i seggi e le preferenze degli altri.</p>
   </div>
 
-  <h2>Cerca un'elezione</h2>
-  <div class="scelta">
-    <label>Organo <select id="org"></select></label>
-    <label>Anno <select id="anno"></select></label>
+  <div class="cifre">
+    <div class="cifra"><b id="c1">–</b><span id="c1t"></span></div>
+    <div class="cifra"><b id="c2">–</b><span id="c2t"></span></div>
+    <div class="cifra"><b id="c3">–</b><span id="c3t"></span></div>
   </div>
-  <div id="tab"></div>
+
+  <h2 id="titolotab">Lista per lista</h2>
+<div id="tab"></div>
   <p class="nota" id="stato"></p>
 
-  <h2>Prova con un numero</h2>
-  <p>Scrivi quante preferenze pensi di poter prendere: ti mostriamo in quali liste, nell'elezione scelta sopra, quel numero sarebbe bastato a superare l'ultimo eletto. È un confronto ipotetico: non tiene conto di come sarebbero cambiati i seggi e le preferenze degli altri.</p>
-  <div class="scelta"><label>Preferenze <input id="pref" type="number" min="0" step="1" value="500" style="font:inherit;padding:.45rem .7rem;border:1px solid var(--border);border-radius:6px;width:8rem"></label></div>
-  <p id="esito" class="nota" style="font-size:.95rem;color:var(--text)"></p>
-
-  <h2>Come leggere i numeri</h2>
+<h2>Come leggere i numeri</h2>
   <ul>
     <li><strong>Ultimo eletto:</strong> le preferenze del candidato che ha preso l'ultimo seggio assegnato alla lista. Per entrare serviva almeno quel numero, a parità di tutto il resto.</li>
     <li><strong>Primo non eletto:</strong> le preferenze del primo candidato rimasto fuori. Nelle liste senza seggi indica il candidato più votato.</li>
@@ -129,6 +137,16 @@ function mostra(){
   document.getElementById('tab').innerHTML=h+'</table>';
   document.getElementById('stato').textContent=(RICALC[k]||'Seggi verificati sugli atti di proclamazione e convalida.')+' Preferenze: numero di voti di preferenza del candidato.';
 }
+function pannelli(){
+  const k=org.value+'|'+anno.value, L=(D[k]||[]), S=L.filter(r=>r[2]>0), u=S.map(r=>r[3]).filter(x=>x!=null).sort((a,b)=>a-b);
+  const lab=org.value+' '+anno.value;
+  document.getElementById('c1').textContent=u.length?fmt(u[0])+' – '+fmt(u[u.length-1]):'–';
+  document.getElementById('c1t').textContent=lab+': preferenze dell\'ultimo eletto, dalla lista più «economica» alla più cara';
+  document.getElementById('c2').textContent=u.length?fmt(u[Math.floor(u.length/2)]):'–';
+  document.getElementById('c2t').textContent='valore mediano dell\'ultimo eletto fra le liste che hanno avuto seggi';
+  document.getElementById('c3').textContent=S.length+' su '+L.length;
+  document.getElementById('c3t').textContent='liste che hanno avuto almeno un seggio';
+}
 function prova(){
   const n=parseInt(document.getElementById('pref').value,10), k=org.value+'|'+anno.value, L=(D[k]||[]).filter(r=>r[2]>0);
   if(isNaN(n)){document.getElementById('esito').textContent='';return;}
@@ -137,7 +155,7 @@ function prova(){
     ? 'Con <b>'+n.toLocaleString('it-IT')+'</b> preferenze avresti superato l\'ultimo eletto in <b>'+ok.length+' liste su '+L.length+'</b> che hanno avuto seggi ('+org.value+', '+anno.value+'): '+ok.map(r=>r[0].replace(/</g,'&lt;')).join('; ')+'.'
     : 'Con '+n.toLocaleString('it-IT')+' preferenze non avresti superato l\'ultimo eletto in nessuna delle '+L.length+' liste con seggi ('+org.value+', '+anno.value+').';
 }
-const _m=mostra; mostra=function(){_m(); prova();};
+const _m=mostra; mostra=function(){_m(); prova(); pannelli();};
 document.getElementById('pref').oninput=prova;
 org.onchange=anni; anno.onchange=mostra; anni();
 </script>
