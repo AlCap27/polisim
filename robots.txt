@@ -1,47 +1,61 @@
 User-agent: *
 Allow: /
-Disallow: /api/
+Disallow: /api
 
 User-agent: GPTBot
 Allow: /
+Disallow: /api
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /api
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /api
 
 User-agent: Claude-User
 Allow: /
+Disallow: /api
 
 User-agent: Claude-Web
 Allow: /
+Disallow: /api
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /api
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /api
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /api
 
 User-agent: CCBot
 Allow: /
+Disallow: /api
 
 User-agent: Bytespider
 Allow: /
+Disallow: /api
 
 User-agent: Amazonbot
 Allow: /
+Disallow: /api
 
 User-agent: PetalBot
 Allow: /
+Disallow: /api
 
 User-agent: Baiduspider
 Allow: /
+Disallow: /api
 
 User-agent: Sogou web spider
 Allow: /
+Disallow: /api
 
 Sitemap: https://polisim.dev/sitemap.xml
