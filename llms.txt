@@ -20,6 +20,11 @@ Ogni pagina dichiara esplicitamente i propri limiti metodologici insieme ai risu
 - [Data Shield](https://polisim.dev/anonimizza.html): pseudonimizzazione CSV lato browser, nessun upload server.
 - [Legenda collegi](https://polisim.dev/collegi.html): collegi uninominali Camera, risultati storici 2022.
 
+## Elezioni e legge elettorale
+- [Nuova legge elettorale 2026 («Stabilicum»)](https://polisim.dev/nuova-legge-elettorale-2026-stabilicum.html): cosa cambia rispetto al Rosatellum con la Legge 9 ottobre 2026, n. 180 (in vigore dal 24 ottobre 2026) — premio di governabilità, soglie, preferenze, liste; regole lette sul testo, con le fonti.
+- [Voto fuori sede alle politiche 2027](https://polisim.dev/voto-fuori-sede-elezioni-politiche-2027.html): chi può votare fuori dalla propria regione per studio, lavoro o cure, come si fa la domanda ed entro quando (termine 31 dicembre 2026); non vale per le comunali.
+- [Quante preferenze servono per essere eletti a Roma](https://polisim.dev/soglie-preferenze-roma-comunali.html): preferenze dell'ultimo eletto e del primo dei non eletti, lista per lista, all'Assemblea Capitolina e nei 15 municipi (2016–2021); dati verificati sugli atti.
+
 ## Legale
 - [Privacy policy PoliSim](https://polisim.dev/privacy.html)
 - [Privacy policy Omni4](https://polisim.dev/omni4-privacy.html)
