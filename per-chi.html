@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PoliSim — Per partiti, ONG, sindacati e pilot partners</title>
 <meta property="og:title" content="PoliSim — Per partiti, ONG e pilot partners">
-<meta property="og:description" content="PoliSim per partiti: simulazione elettorale Camera+Senato. Per ONG: framing campagne su dati reali. Per brand: risonanza per segmento ISTAT/ITANES/ESS/TRIPOL.">
-<meta name="description" content="PoliSim per partiti, ONG, sindacati e pilot partners. Simulazione elettorale multistep, valutazione coerenza messaggio-territorio, MRP per collegio con IC 90% bayesiani. Dati ISTAT 2021, Eligendo, PolitPro (ultimo aggiornamento 17/08/2026).">
+<meta property="og:description" content="PoliSim per partiti, organizzazioni civiche e istituzioni. La demo Camera esplora il riparto dei seggi su dati sintetici.">
+<meta name="description" content="Scenari sintetici per il riparto dei seggi alla Camera e strumenti di comunicazione per partiti, ONG, sindacati e istituzioni.">
 <link rel="canonical" href="https://polisim.dev/per-chi.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -21,7 +21,7 @@
       "name": "PoliSim è utile per i partiti politici italiani?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sì. PoliSim simula simultaneamente Camera (147 collegi) e Senato (74 collegi) verificando la doppia maggioranza, identifica i collegi contendibili e ottimizza il messaggio per 5 segmenti psicografici derivati da ITANES 2022."
+        "text": "La demo Camera mostra come la distribuzione dei voti fra due collegi inventati possa spostare un seggio. Le previsioni elettorali sono sospese."
       }
     },
     {
@@ -232,8 +232,8 @@ footer { border-top: 1px solid var(--border); padding: 32px 40px; max-width: 120
     <div>
       <span class="vert-kicker kp">Partiti &amp; consulenti politici</span>
       <h2 class="vert-title">Intelligenza<br>elettorale</h2>
-      <p class="vert-desc">PoliSim simula Camera e Senato simultaneamente, verifica la doppia maggioranza e ottimizza il messaggio per i 5 segmenti psicografici dell'elettorato italiano. Dalla mappa dei collegi contendibili all'A/B test del framing, in un unico strumento.</p>
-      <a class="vert-cta cta-p" href="/accesso.html?profilo=pol">Prova il simulatore →</a>
+      <p class="vert-desc">Come può cambiare il collegio che assegna il seggio decisivo, a parità di voti nazionali? La demo della versione 5 segue il riparto della Camera in due collegi inventati, con tre liste. Le previsioni elettorali sono sospese.</p>
+      <a class="vert-cta cta-p" href="#demo-camera">Leggi i risultati della prova ↓</a>
     </div>
     <div class="vert-quote qp">
       <p class="vert-quote-text">Ogni partito segmenta già l'elettorato. L'AI abbassa il costo di farlo con rigore.</p>
@@ -241,16 +241,16 @@ footer { border-top: 1px solid var(--border); padding: 32px 40px; max-width: 120
     </div>
   </div>
 
-  <div class="feat-grid">
+  <div class="feat-grid" id="demo-camera">
     <div class="feat-item">
-      <div class="feat-n np">147</div>
-      <div class="feat-title">Collegi Camera uninominali</div>
-      <p class="feat-desc">Swing model su ogni collegio con margini reali Eligendo 2022. Identifica dove sei sopra o sotto la soglia di vittoria.</p>
+      <div class="feat-n np">960</div>
+      <div class="feat-title">Voti trasferiti nello scenario</div>
+      <p class="feat-desc">ALFA passa da 200 a 201 seggi. Se gli stessi voti vengono trasferiti nel secondo collegio anziché nel primo, cambia il collegio che assegna il seggio in più.</p>
     </div>
     <div class="feat-item">
-      <div class="feat-n np">74</div>
-      <div class="feat-title">Collegi Senato — doppia maggioranza</div>
-      <p class="feat-desc">Simulazione simultanea Camera + Senato. L'analisi monocamerale è insufficiente per prevedere la formazione del governo.</p>
+      <div class="feat-n np">21</div>
+      <div class="feat-title">Scenari sintetici della Camera</div>
+      <p class="feat-desc">In 17 casi il riparto si completa. Negli altri quattro la compensazione fra collegi raggiunge il limite della regola adottata e il calcolo si ferma.</p>
     </div>
     <div class="feat-item">
       <div class="feat-n np">5</div>
@@ -456,7 +456,7 @@ footer { border-top: 1px solid var(--border); padding: 32px 40px; max-width: 120
     <a href="/propensione.html">Propensione NGO</a>
     <a href="/anonimizza.html">Data Shield</a>
     <a href="/collegi.html">Collegi</a>
-    <a href="/tool.html">Previsioni MRP</a>
+    <a href="/tool.html">Modello MRP storico</a>
     <a href="/metodo-storico.html">Metodo storico (IT)</a>
     <a href="/method-history.html">Historical method (EN)</a>
     <a href="/en.html">English</a>
