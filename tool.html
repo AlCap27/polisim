@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PoliSim Tool — Simulatore MRP Bayesiano</title>
-<meta name="description" content="Simulatore elettorale PoliSim: MRP Dirichlet-Multinomial bayesiano per 147 collegi Camera italiani. Output: mediana posteriore + IC 90% + probabilità di vittoria per coalizione.">
+<meta name="description" content="Archivio · modello MRP storico di PoliSim (periodo Rosatellum): Dirichlet-Multinomial bayesiano per i 147 collegi uninominali della Camera del 2022. Output: mediana posteriore + IC 90% + probabilità di vittoria per coalizione.">
 <link rel="canonical" href="https://polisim.dev/tool.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -743,7 +743,7 @@ function downloadAnalisiTool() {
   }
   
   lines.push(SEP);
-  lines.push('Modello: MRP Dirichlet-Multinomial · PyMC 5.28.4 · RMSE 4.3pp out-of-sample');
+  lines.push('Modello storico (periodo Rosatellum): MRP Dirichlet-Multinomial · PyMC 5.28.4 · RMSE 4,28 pp su 23 collegi, Lombardia 2023 (white paper)');
   lines.push('Analisi esplorativa — Metodologia: polisim.dev/metodologia.html');
   
   const txt = lines.join(NL);
