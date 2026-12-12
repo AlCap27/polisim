@@ -93,7 +93,7 @@ footer{border-top:1px solid var(--border);padding:2rem;text-align:center;font-si
 <body>
 <header class="ui">
   <a href="/" class="logo" style="font-family:Georgia,serif">PoliSim</a>
-  <nav><a href="/simulatore.html">Simulatore</a><a href="/metodologia.html">Metodologia</a><a href="/comunicazione-politica.html">Comunicazione</a><a href="/fonti.html">Fonti</a></nav>
+  <nav><a href="#come-funziona">Come funziona</a><a href="#fonti">Fonti</a><a href="/soglie-preferenze-roma-comunali.html">Soglie di preferenza</a><a href="/comunicazione-politica.html">Comunicazione</a></nav>
 </header>
 <main>
   <p class="briciole ui">Seggi e maggioranze · Roma</p>
@@ -143,7 +143,7 @@ footer{border-top:1px solid var(--border);padding:2rem;text-align:center;font-si
 
   <div class="verifica ui"><button id="btnVerifica">Rifai il calcolo delle 16 elezioni del 2021</button> <span id="esitoVerifica">Il motore in questa pagina ricalcola l'Assemblea Capitolina e i 15 municipi e confronta i seggi, lista per lista, con quelli assegnati davvero.</span></div>
 
-  <h2>Come funziona il calcolo</h2>
+  <h2 id="come-funziona">Come funziona il calcolo</h2>
   <p>A Roma, come in tutti i comuni sopra i 15.000 abitanti, i seggi si assegnano secondo l'articolo 73 del Testo unico degli enti locali (d.lgs. 267/2000). Il simulatore segue gli stessi passaggi, nello stesso ordine:</p>
   <ol>
     <li><b>Soglia del 3%.</b> Partecipano al riparto solo le coalizioni (o le liste da sole) che superano il 3% dei voti validi. Dentro una coalizione sopra soglia partecipano anche le liste piccole. <span class="nota">(comma 7)</span></li>
@@ -162,10 +162,10 @@ footer{border-top:1px solid var(--border);padding:2rem;text-align:center;font-si
     <li>Non dice chi viene eletto dentro una lista: dipende dalle preferenze. Per quello c'è la pagina <a href="/soglie-preferenze-roma-comunali.html">quante preferenze servono per essere eletti a Roma</a>.</li>
     <li>Nei rari casi di parità di quozienti applica la cifra elettorale più alta; il sorteggio previsto dalla legge non è simulato.</li>
   </ul>
-  <p class="nota">Esempi: voti di lista 2021 dalla banca dati PoliSim sui risultati ufficiali di Roma Capitale; collegamenti tra liste e candidati dai manifesti ufficiali delle candidature. Le coalizioni sono indicate per area politica; i candidati minori sotto il 3% sono raggruppati in «altri». Il calcolo avviene tutto nel tuo browser: niente viene inviato a server esterni.</p>
+  <p class="nota" id="fonti">Fonti. Esempi: voti di lista 2021 dalla banca dati PoliSim sui risultati ufficiali di Roma Capitale; collegamenti tra liste e candidati dai manifesti ufficiali delle candidature. Le coalizioni sono indicate per area politica; i candidati minori sotto il 3% sono raggruppati in «altri». Il calcolo avviene tutto nel tuo browser: niente viene inviato a server esterni.</p>
 </main>
 <footer class="ui">PoliSim — Open Civic Intelligence · Titolare: Alessandro Capetola, via G.B. Pirelli 18, 00133 Roma, P. IVA 15011001003 · <a href="/privacy.html">Privacy</a><br>
-  <a href="/metodologia.html">Metodologia</a> · <a href="/fonti.html">Fonti</a> · <a href="/soglie-preferenze-roma-comunali.html">Soglie di preferenza</a> · Codice: <a href="https://github.com/AlCap27/polisim">GitHub (AGPL v3)</a></footer>
+  <a href="#come-funziona">Come funziona il calcolo</a> · <a href="#fonti">Fonti dei dati</a> · <a href="/soglie-preferenze-roma-comunali.html">Soglie di preferenza</a> · Codice: <a href="https://github.com/AlCap27/polisim">GitHub (AGPL v3)</a></footer>
 <script>
 /*<seggi.js>*/
 /* seggi.js — TUEL art. 73 (>15.000 ab.), testo letto su Normattiva 2026-12-04.
