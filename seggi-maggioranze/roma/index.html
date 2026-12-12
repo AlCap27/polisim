@@ -255,7 +255,9 @@ function aggiungiLista(){
   if(fonte==='lista'){const [a,b]=$('nLista').value.split(',');sorgenti.push(S.coal[a].liste[b]);}
   let msg='';
   if(fonte==='ast'){
-    const T=totale(); const x=p/(100-p)*T; c.liste.push([nome,x]);
+    const T=totale();
+    if(!(isFinite(p)&&p>0&&p<100&&T>0)){ S.msg='Con voti nuovi da chi non ha votato la quota deve essere maggiore di 0 e minore di 100, e lo scenario deve avere già dei voti. Nessuna modifica fatta.'; calcola(); return; }
+    const x=p/(100-p)*T; c.liste.push([nome,x]);
     const k=100/(T+x); S.coal.forEach(q=>q.liste.forEach(l=>l[1]*=k)); S.altri*=k;
     if(S.validi){msg=`Per arrivare al ${fmt(p)}% con voti nuovi servono circa ${Math.round(x/T*S.validi).toLocaleString('it-IT')} voti validi in più rispetto al ${S.chiave.slice(-4)}, cioè elettori che allora non avevano votato. Le altre liste restano con gli stessi voti, ma la loro percentuale scende.`;}
   } else {
@@ -285,7 +287,10 @@ function calcola(){
   S.coal.forEach((c,i)=>{const v=c.liste.reduce((s,l)=>s+(+l[1]||0),0); const el=$('tot'+i); if(el) el.textContent=fmt(v/(tot||1)*100)+'%';});
   const so=$('somma'); so.innerHTML='Totale inserito: '+fmt(tot)+'%'+(Math.abs(tot-100)>0.5?' — nel calcolo le percentuali vengono riportate a 100.':'')+(S.msg?`<div class="avviso">${S.msg}</div>`:''); so.className='somma'+(Math.abs(tot-100)>0.5?' ko':'');
   $('labCarica').textContent=S.seggi===24?'Il presidente':'Il sindaco';
-  if(!tot) return;
+  const votiCoal=S.coal.reduce((s,c)=>s+c.liste.reduce((a,l)=>a+Math.max(0,+l[1]||0),0),0);
+  if(!(votiCoal>0)){ // niente da ripartire: svuota il risultato
+    ['tab','leg','passi','vaiSoglie'].forEach(id=>$(id).innerHTML=''); emiciclo([],S.seggi);
+    $('verdetto').innerHTML='<b>Nessun seggio da ripartire.</b> Inserisci almeno una lista con una percentuale maggiore di zero.'; return; }
   const r=calcolaSeggi({liste,collegamenti:coll,numSeggi:S.seggi,eletto:S.eletto,candidatiGruppo:S.coal.map(c=>c.id),ballottaggio:S.turno==='b'});
   const V=liste.reduce((s,l)=>s+l.voti,0), nomeC=id=>(S.coal.find(c=>c.id===id)||{}).nome||id;
   let h='';
