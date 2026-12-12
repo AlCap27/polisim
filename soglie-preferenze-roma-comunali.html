@@ -157,7 +157,8 @@ function prova(){
 }
 const _m=mostra; mostra=function(){_m(); prova(); pannelli();};
 document.getElementById('pref').oninput=prova;
-org.onchange=anni; anno.onchange=mostra; anni();
+org.onchange=anni; anno.onchange=mostra;
+(function(){const q=new URLSearchParams(location.search),o=q.get('organo'),a=q.get('anno');if(o&&orgs.includes(o))org.value=o;anni();if(a&&[...anno.options].some(x=>x.value===a)){anno.value=a;mostra();}})();
 </script>
 </body>
 </html>
