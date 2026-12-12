@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PoliSim — Simulatore Elettorale e Message Optimizer per l'Italia</title>
-<meta name="description" content="PoliSim: simulatore elettorale + message optimizer + previsioni MRP per collegio. Dati ISTAT 2021, Eligendo, PolitPro (ultimo aggiornamento 17/08/2026). Step1→Step2: testa il messaggio e poi verifica l'impatto per collegio con IC 90% bayesiani. RMSE 4.3pp out-of-sample.">
+<meta name="description" content="PoliSim sviluppa strumenti di comunicazione civica e un simulatore dei seggi. La versione 5 è in prova su scenari sintetici della Camera.">
 <meta property="og:title" content="PoliSim — Comunicazione civica trasparente su dati pubblici">
-<meta property="og:description" content="Infrastruttura civic tech open-source per partiti, ONG e istituzioni pilota. Dati reali ITANES 2022 · N=4.696 rispondenti · 147 collegi Camera.">
+<meta property="og:description" content="Strumenti per la comunicazione civica e prove di riparto dei seggi su scenari sintetici della Camera.">
 <link rel="canonical" href="https://polisim.dev/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -18,12 +18,11 @@
   "name": "PoliSim",
   "url": "https://polisim.dev",
   "applicationCategory": "PoliticalAnalysisTool",
-  "description": "Simulatore elettorale italiano con dati reali ITANES 2022 e Eligendo. Message optimizer su 5 segmenti demografici empirici.",
+  "description": "Simulatore dei seggi in sviluppo su scenari sintetici della Camera. Message optimizer su 5 segmenti demografici empirici.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
   "featureList": [
-    "Simulazione Camera + Senato simultanea",
+    "Riparto dei seggi su scenari sintetici della Camera",
     "5 segmenti demografici da ITANES 2022 (N=4.696)",
-    "147 collegi uninominali Camera",
     "Message optimizer per istituzioni e pilot partners"
   ]
 }
@@ -55,7 +54,7 @@
       "name": "PoliSim prevede i seggi Camera e Senato?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sì. PoliSim simula simultaneamente Camera (147 collegi uninominali) e Senato (74 collegi) verificando la doppia maggioranza, condizione necessaria per la formazione del governo in Italia."
+        "text": "Le previsioni elettorali sono sospese. La versione 5 è stata provata su scenari sintetici della sola Camera."
       }
     },
     {
@@ -63,7 +62,7 @@
       "name": "Quali sono i prossimi sviluppi di PoliSim?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Il modello MRP Dirichlet-Multinomial bayesiano (PyMC) è live su /previsioni. 252 osservazioni, 54 celle demografiche per collegio, RMSE 4.3pp out-of-sample (Lombardia 2023). Prossima evoluzione: integrazione shapefile per granularità a livello di singolo collegio."
+        "text": "Per applicare il simulatore a una rilevazione reale occorre definire i collegi di destinazione e il modo in cui distribuire al loro interno i voti stimati per macroarea."
       }
     },
     {
@@ -335,12 +334,12 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
     </div>
     <div class="hero-stats">
       <div class="hero-stat"><span class="hero-stat-n">71M</span><span class="hero-stat-l">Osservazioni ISTAT 2021</span></div>
-      <div class="hero-stat"><span class="hero-stat-n">139</span><span class="hero-stat-l">Collegi coperti · età, istruzione, occupazione, reddito</span></div>
-      <div class="hero-stat"><span class="hero-stat-n">±4.3pp</span><span class="hero-stat-l">RMSE out-of-sample MRP</span></div>
+      <div class="hero-stat"><span class="hero-stat-n">139</span><span class="hero-stat-l">Collegi nel dataset storico · età, istruzione, occupazione, reddito</span></div>
+      <div class="hero-stat"><span class="hero-stat-n">4,3 pp</span><span class="hero-stat-l">Errore RMSE storico · Lombardia 2023</span></div>
       <div class="hero-stat"><span class="hero-stat-n">1.65×</span><span class="hero-stat-l">Lift lasciti · dataset sintetico · Modulo Propensione NGO</span></div>
     </div>
     <!-- Nota metriche MRP (TO 2026-10-27) -->
-    <p style="font-size:12px;color:var(--gray,#8a8a8a);margin-top:12px;line-height:1.5;">Metriche MRP riferite al motore Rosatellum, non più legge vigente — v5 in costruzione.</p>
+    <p style="font-size:12px;color:var(--gray,#8a8a8a);margin-top:12px;line-height:1.5;">Il dato di errore riguarda il modello MRP del periodo Rosatellum. La validazione elettorale della versione 5 resta aperta.</p>
   </div>
   <div>
     <div class="hero-quote">
@@ -394,20 +393,18 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
       <div class="tri-accent tri-accent-p"></div>
       <span class="tri-kicker tri-k-p">Partiti &amp; consulenti politici</span>
       <div class="tri-title">Intelligenza<br>elettorale</div>
-      <p class="tri-desc">Simula Camera e Senato, identifica i collegi contendibili, ottimizza il messaggio per il segmento target. Powered da MRP bayesiano — il gold standard della sondaggistica elettorale.</p>
+      <p class="tri-desc">Come cambia il riparto quando gli stessi voti si spostano in collegi diversi? La demo Camera esplora questa domanda con tre liste e due collegi inventati.</p>
       <!-- Callout ristrutturazione (TO 2026-10-27) -->
       <div style="background:#fff3cd;border-left:4px solid #f0ad4e;padding:.75rem .9rem;margin:0 0 1rem;color:#664d03;line-height:1.5;border-radius:4px;font-size:13px;">
         <strong style="display:block;margin-bottom:.3rem;">⚠ Simulatore in ristrutturazione</strong>
-        Il motore v5 è in costruzione in seguito alla promulgazione della Legge 9 ottobre 2026, n. 180 (Stabilicum, in vigore dal 24 ottobre 2026). Le previsioni sono sospese fino al rilascio del nuovo motore. I contenuti qui sotto si riferiscono al motore precedente (Rosatellum), non più legge vigente.
+        Le previsioni sono sospese. Il nuovo simulatore è in sviluppo sul profilo della legge 180/2026.
       </div>
       <ul class="tri-feats">
-        <li>Swing model 147 collegi Camera + 74 Senato</li>
-        <li>Doppia maggioranza verificata</li>
-        <li>Override euristico — il tuo "naso politico" sul modello</li>
-        <li>Valutazione coerenza messaggio-territorio per collegio</li>
-        <li>Alert critico su messaggi incoerenti col bacino</li>
+        <li>21 scenari sintetici della Camera</li>
+        <li>17 riparti completi</li>
+        <li>4 casi aperti nella compensazione fra collegi</li>
       </ul>
-      <a class="tri-cta tri-cta-p" href="/accesso.html?profilo=pol">Accedi →</a>
+      <a class="tri-cta tri-cta-p" href="/per-chi.html#partiti">Leggi cosa mostra la demo →</a>
     </div>
 
   </div>
@@ -458,22 +455,22 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
 
 <!-- COME FUNZIONA -->
 <section class="section">
-  <p class="section-kicker">Metodologia · Tre stadi</p>
+  <p class="section-kicker">Metodologia</p>
   <h2 class="section-title">Come funziona PoliSim</h2>
-  <p class="section-sub">PoliSim risponde a una domanda diretta: dati i sondaggi oggi, quale messaggio funziona in quale collegio — e dove rischia di non funzionare?</p>
+  <p class="section-sub">Il progetto comprende lo studio dei risultati storici, le prove di riparto dei seggi e gli strumenti di comunicazione.</p>
 
   <div class="come-funziona">
     <div class="cf-step">
       <div class="cf-n">01</div>
-      <div class="cf-title">Motore strutturale</div>
-      <p class="cf-desc">Ridge regression + Random Forest su dati ISTAT 2021 e Eligendo 2022. Stima il voto CDX con RMSE 3.9pp su 11 collegi Lazio (R²=0.618). Correla struttura demografica con comportamento elettorale.</p>
-      <p class="cf-tag">ISTAT · Eligendo · Ridge + RF</p>
+      <div class="cf-title">Analisi storica del voto</div>
+      <p class="cf-desc">Per studiare il voto di centrodestra alle regionali del Lazio del 2023, il modello storico ha confrontato il risultato in 11 collegi della Camera con due indicatori del livello di istruzione.</p>
+      <p class="cf-tag">Regionali Lazio 2023 · Collegi Camera · Regressione OLS</p>
     </div>
     <div class="cf-step">
       <div class="cf-n">02</div>
-      <div class="cf-title">Simulazione Camera + Senato</div>
-      <p class="cf-desc">Simula simultaneamente 147 collegi Camera e 74 collegi Senato verificando la doppia maggioranza. Condizione necessaria per formare un governo italiano — analisi monocamerale è insufficiente.</p>
-      <p class="cf-tag">147 collegi Camera · 74 Senato · Doppia maggioranza</p>
+      <div class="cf-title">Il riparto nella demo Camera</div>
+      <p class="cf-desc">In uno scenario sintetico, trasferire 960 voti da una lista a un’altra porta ALFA da 200 a 201 seggi. A parità di voti nazionali per lista, cambia il collegio che assegna il seggio decisivo.</p>
+      <p class="cf-tag">Tre liste · Due collegi inventati</p>
     </div>
     <div class="cf-step">
       <div class="cf-n">03</div>
@@ -493,29 +490,28 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
   <p class="section-sub">PoliSim dichiara pubblicamente lo stato di sviluppo di ogni funzionalità. La trasparenza metodologica è un principio di design, non un disclaimer legale.</p>
 
   <div class="roadmap">
-    <div class="roadmap-item live">
-      <span class="roadmap-badge badge-live">✓ Live</span>
+    <div class="roadmap-item">
+      <span class="roadmap-badge badge-planned">Archivio · Rosatellum</span>
       <div class="roadmap-title">Swing model + segmenti ITANES</div>
-      <p class="roadmap-desc">Simulazione Camera e Senato con margini per collegio. 9 partiti reali precompilati (profili ITANES 2022). Fonte quote: PolitPro — ultimo aggiornamento disponibile 17 agosto 2026 (collector in revisione). Message optimizer: definisci il messaggio da testare e ottieni analisi strategica con proiezione geografica.</p>
+      <p class="roadmap-desc">Il modello storico applicava variazioni di voto ai collegi di Camera e Senato. L’ultima rilevazione PolitPro usata in questa versione risale al 17 agosto 2026.</p>
       <p class="roadmap-tech">PolitPro scraper · ITANES 2022 (N=4.696) · Claude Sonnet</p>
     </div>
     <div class="roadmap-item dev">
-      <span class="roadmap-badge badge-live">✓ Live</span>
+      <span class="roadmap-badge badge-planned">Archivio · Rosatellum</span>
       <div class="roadmap-title">MRP Dirichlet-Multinomial bayesiano</div>
-      <p class="roadmap-desc">Architettura: Dirichlet-Multinomial multi-coalizione (PyMC). 252 osservazioni, 54 celle demografiche, r_hat=1.000. Output: mediana + IC 90% + P(vittoria) per collegio. RMSE 4.3pp out-of-sample.</p>
+      <p class="roadmap-desc">Il white paper riporta per il modello MRP storico un errore RMSE di 4,28 punti percentuali sui 23 collegi del test Lombardia 2023.</p>
       <p class="roadmap-tech">statsmodels MixedLM · Gelman & Little 1997 · Wang et al. IJF 2021</p>
     </div>
-    <div class="roadmap-item live">
-      <span class="roadmap-badge badge-live">✓ Live</span>
+    <div class="roadmap-item">
+      <span class="roadmap-badge badge-planned">Archivio · Rosatellum</span>
       <div class="roadmap-title">Step 1→Step 2 · Flusso multistep integrato</div>
-      <p class="roadmap-desc">Dal simulatore nazionale al collegio uninominale in un click. Il profilo (partito, messaggio, bacino) viene trasferito automaticamente al tool MRP. Valutazione coerenza messaggio-territorio via Claude: score 0–1, rischio rigetto, impatto stimato in pp, alert critico se incoerente.</p>
+      <p class="roadmap-desc">Nel percorso storico, il profilo impostato nel simulatore nazionale veniva trasferito al modello MRP per l’analisi per collegio.</p>
       <p class="roadmap-tech">sessionStorage · api2.polisim.dev/api/valuta-coerenza · Claude Sonnet</p>
     </div>
     <div class="roadmap-item">
       <span class="roadmap-badge badge-planned">◌ Pianificato</span>
-      <div class="roadmap-title">Shapefile collegi · Upload proprietari</div>
-      <p class="roadmap-desc">Implementazione shapefile per swing model a livello di singolo collegio uninominale. Upload di dataset proprietari (sondaggi interni, exit poll) con pseudonimizzazione GDPR integrata.</p>
-      <p class="roadmap-tech">CAMERA_CollegiUNINOMINALI_2020.shp · GDPR Art. 4.5</p>
+      <div class="roadmap-title">Geografia del simulatore Camera</div>
+      <p class="roadmap-desc">Per applicare il simulatore a una rilevazione reale occorre definire i collegi di destinazione e il modo in cui distribuire al loro interno i voti stimati per macroarea.</p>
     </div>
     <div class="roadmap-item">
       <span class="roadmap-badge badge-planned">◌ Pianificato</span>
@@ -553,8 +549,8 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
       <p class="limit-text">Il layer di ottimizzazione dei messaggi usa Claude Sonnet. Il modello non è stato validato empiricamente su outcome reali di campagna. I punteggi sono calibrati su esperti, non su A/B test di campo.</p>
     </div>
     <div class="limit-item">
-      <span class="limit-badge">⚠ Swing model macro-area</span>
-      <p class="limit-text">Il modello di swing attuale opera a livello di macro-area (regioni/province), non a livello di singolo collegio uninominale. Lo shapefile a livello di collegio è in sviluppo (→ MRP).</p>
+      <span class="limit-badge">Collegi della demo Camera</span>
+      <p class="limit-text">I due collegi usati nelle prove della versione 5 sono inventati. La geografia di destinazione per una rilevazione reale resta da definire.</p>
     </div>
     <div class="limit-item">
       <span class="limit-badge">⚠ Pesi calibrati da esperti</span>
@@ -594,11 +590,11 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
     </div>
     <div class="faq-item">
       <h3 class="faq-q">PoliSim prevede i seggi Camera e Senato?</h3>
-      <p class="faq-a"><span style="display:block;margin-bottom:8px;color:#8a6d00;font-style:italic;">Risposta aggiornata al 27/10/2026: il motore MRP è temporaneamente sospeso in attesa del rilascio v5 su base L. 180/2026. La risposta sotto descrive il motore Rosatellum (storico).</span>Sì. PoliSim simula simultaneamente Camera (147 collegi uninominali) e Senato (74 collegi) verificando la doppia maggioranza, condizione necessaria per la formazione del governo in Italia.</p>
+      <p class="faq-a">Le previsioni elettorali sono sospese. La versione 5 è stata provata su scenari sintetici della sola Camera.</p>
     </div>
     <div class="faq-item">
       <h3 class="faq-q">Quali sono i prossimi sviluppi di PoliSim?</h3>
-      <p class="faq-a"><span style="display:block;margin-bottom:8px;color:#8a6d00;font-style:italic;">Risposta aggiornata al 27/10/2026: il motore v5 su base L. 180/2026 è il prossimo rilascio. Il testo sotto descrive la roadmap del motore Rosatellum (storico), ora superata.</span>Il modello MRP Dirichlet-Multinomial bayesiano (PyMC) è live su /previsioni. 252 osservazioni, 54 celle demografiche per collegio, RMSE 4.3pp out-of-sample (Lombardia 2023). Prossima evoluzione: integrazione shapefile per granularità a livello di singolo collegio.</p>
+      <p class="faq-a">Per applicare il simulatore a una rilevazione reale occorre definire i collegi di destinazione e il modo in cui distribuire al loro interno i voti stimati per macroarea.</p>
     </div>
     <div class="faq-item">
       <h3 class="faq-q">Come fa PoliSim a evitare che l'AI generi messaggi generici?</h3>
@@ -625,7 +621,7 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
     <a href="/collegi.html">Collegi</a>
     <a href="/soglie-preferenze-roma-comunali.html">Soglie di preferenze a Roma</a>
     <a href="/voto-fuori-sede-elezioni-politiche-2027.html">Voto fuori sede</a>
-    <a href="/tool.html">Previsioni MRP</a>
+    <a href="/tool.html">Modello MRP storico</a>
     <a href="/metodo-storico.html">Metodo storico (IT)</a>
     <a href="/method-history.html">Historical method (EN)</a>
     <a href="/en.html">English</a>
@@ -636,7 +632,7 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 const cits = [
   { s: 'ITANES 2022 · Vezzoni et al.', t: 'Panel elettorale italiano — N=4.696 rispondenti, 326 variabili. DOI: 10.13130/RD_UNIMI/JV77WR', url: 'https://doi.org/10.13130/RD_UNIMI/JV77WR' },
-  { s: 'Wang et al. · IJF 2014', t: 'MRP: forecasting elections with non-representative polls — framework statistico del simulatore PoliSim', url: 'https://doi.org/10.1016/j.ijforecast.2014.06.001' },
+  { s: 'Wang et al. · IJF 2014', t: 'MRP: forecasting elections with non-representative polls — riferimento del modello MRP storico di PoliSim', url: 'https://doi.org/10.1016/j.ijforecast.2014.06.001' },
   { s: 'Entman · J. Communication 1993', t: 'Framing: toward clarification of a fractured paradigm — 15.373 citazioni, fondamento teorico del message optimizer', url: 'https://doi.org/10.1111/j.1460-2466.1993.tb01304.x' },
   { s: 'Park, Gelman & Bafumi · Political Analysis 2004', t: 'Bayesian multilevel estimation with poststratification — paper fondativo MRP', url: 'https://doi.org/10.1093/pan/mph024' },
   { s: 'Lax & Phillips · AJPS 2009', t: 'How should we estimate public opinion in the states? — 519 citazioni', url: 'https://doi.org/10.1111/j.1540-5907.2008.00360.x' },
