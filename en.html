@@ -203,13 +203,14 @@ footer{border-top:0.5px solid var(--border);padding:32px 48px;display:flex;align
     </div>
     <div>
       <div class="hero-stat-n">139</div>
-      <span class="hero-stat-l">Constituencies covered · Camera uninominal</span>
+      <span class="hero-stat-l">Constituencies in the historical dataset · Camera uninominal (2022)</span>
     </div>
     <div>
-      <div class="hero-stat-n">±4.3pp</div>
-      <span class="hero-stat-l">MRP out-of-sample RMSE · Lombardia 2023 backtest</span>
+      <div class="hero-stat-n">4.3 pp</div>
+      <span class="hero-stat-l">Historical RMSE · Lombardia 2023</span>
     </div>
   </div>
+  <p style="font-size:12px;color:#888;margin-top:12px;line-height:1.5;">The error figure refers to the MRP model of the Rosatellum period. Electoral validation of version 5 remains open.</p>
 </section>
 
 <hr class="section-divider">
@@ -278,8 +279,8 @@ footer{border-top:0.5px solid var(--border);padding:32px 48px;display:flex;align
     </div>
     <div class="principle-card">
       <div class="principle-n">03 · Political Consultants</div>
-      <div class="principle-title">Electoral intelligence + MRP</div>
-      <p class="principle-text">Bayesian MRP simulation across 147 Camera and 74 Senato uninominal constituencies. Dual-majority verification. Message coherence scoring per constituency. The gold standard of electoral forecasting, accessible.</p>
+      <div class="principle-title">Electoral intelligence</div>
+      <p class="principle-text">How does the seat allocation change when the same votes move to different constituencies? The Camera demo explores this question with three lists and two invented constituencies: 21 synthetic scenarios, 17 complete allocations, 4 open cases in the compensation between constituencies. Electoral forecasts are suspended; the new simulator is being developed on the profile of Law 180/2026. The historical MRP model of the Rosatellum period remains documented in the <a href="/method-history.html">historical method</a>.</p>
     </div>
   </div>
 </section>
@@ -347,10 +348,10 @@ footer{border-top:0.5px solid var(--border);padding:32px 48px;display:flex;align
     <div class="stack-item">
       <div class="stack-label">Analytical Models</div>
       <div class="stack-value">
-        <strong>Stage 1 — Electoral Simulation</strong><br>
-        Ridge Regression + Random Forest ensemble. RMSE 3.9pp on Lazio 2022 backtest (11 constituencies, R²=0.618)<br><br>
-        <strong>Stage 2 — MRP Bayesian</strong><br>
-        Dirichlet-Multinomial likelihood, PyMC 5.28.4. 252 observations (139 national + 113 regional elections 2021–2025), 54 demographic cells per constituency, r_hat=1.000, RMSE 4.3pp out-of-sample (Lombardia 2023)<br><br>
+        <strong>Stage 1 — Historical electoral analysis</strong><br>
+        To study the centre-right vote at the 2023 Lazio regional election, the historical model compared the result in 11 Camera constituencies with two education indicators (ordinary least squares).<br><br>
+        <strong>Stage 2 — Historical MRP Bayesian model (Rosatellum period)</strong><br>
+        Dirichlet-Multinomial likelihood, PyMC 5.28.4. 252 observations (139 national + 113 regional elections 2021–2025), 54 demographic cells per constituency, r_hat=1.000, the white paper reports an RMSE of 4.28 percentage points on the 23 constituencies of the Lombardia 2023 test<br><br>
         <strong>Stage 3 — Message Optimisation</strong><br>
         Claude Sonnet (Anthropic API) with Entman 1993 framing framework. 4 dimensions scored per message. Values coherence against institutional corpus.
       </div>
@@ -435,7 +436,7 @@ footer{border-top:0.5px solid var(--border);padding:32px 48px;display:flex;align
     </li>
     <li>
       <span class="bullet">→</span>
-      <div><strong>Open constituency data layer.</strong> Shapefile-level demographic data for all 221 Italian uninominal constituencies — Camera and Senato — enabling sub-constituency analysis and error reduction from ±4.3pp toward ±2pp RMSE.</div>
+      <div><strong>Geography of the Camera simulator.</strong> To apply the simulator to a real survey, the destination constituencies must be defined, together with the way macro-area vote estimates are distributed within them.</div>
     </li>
     <li>
       <span class="bullet">→</span>
@@ -491,7 +492,7 @@ footer{border-top:0.5px solid var(--border);padding:32px 48px;display:flex;align
     <a href="/fonti.html">Sources</a>
     <a href="/anonimizza.html">Data Shield</a>
     <a href="/collegi.html">Constituencies</a>
-    <a href="/tool.html">MRP forecasts</a>
+    <a href="/tool.html">Historical MRP model</a>
     <a href="/metodo-storico.html">Metodo storico (IT)</a>
     <a href="/method-history.html">Historical method (EN)</a>
     <a href="https://watchdog.polisim.dev" target="_blank">Watchdog</a>

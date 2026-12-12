@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Metodologia — PoliSim | Open Civic Intelligence</title>
-<meta name="description" content="Metodologia completa di PoliSim: MRP bayesiano su 71 milioni di osservazioni ISTAT, backtest out-of-sample MAE 4.01pp, limitazioni dichiarate. White paper tecnico scaricabile.">
+<meta name="description" content="Metodologia del modello storico di PoliSim (periodo Rosatellum): MRP bayesiano su 71 milioni di osservazioni ISTAT, backtest MAE 4.01pp, limitazioni dichiarate. White paper tecnico scaricabile.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
       "name": "Qual è l'accuratezza del modello MRP di PoliSim?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Il backtest su 14 collegi Camera del Lazio (politiche 2022) restituisce MAE 4,01 punti percentuali, RMSE 4,64 pp e winner accuracy 14/14. Out-of-sample su Lombardia 2023: RMSE 4,28 pp su 23 collegi. Il modello MRP supera la baseline OLS su tutti i dataset di validazione disponibili."
+        "text": "Nel modello storico (periodo Rosatellum), il backtest su 14 collegi Camera del Lazio (politiche 2022) restituiva MAE 4,01 punti percentuali, RMSE 4,64 pp e winner accuracy 14/14. Out-of-sample su Lombardia 2023: RMSE 4,28 pp su 23 collegi. Il modello MRP supera la baseline OLS su tutti i dataset di validazione disponibili."
       }
     },
     {
@@ -293,6 +293,10 @@
 </header>
 
 <main>
+  <div style="background:#f0ede8;border-left:4px solid #1e3a5f;padding:1rem 1.25rem;margin:0 0 1.5rem 0;color:#1a1a1a;line-height:1.6;border-radius:4px;">
+    <strong style="display:block;margin-bottom:.35rem;font-size:15px;">Archivio · il modello del periodo Rosatellum</strong>
+    <span style="font-size:14px;">Questa pagina documenta per intero il modello costruito e validato nel 2026 sulla legge elettorale precedente: metodo, dati, backtest e limiti restano consultabili come riferimento. Con la legge 9 ottobre 2026, n. 180 le previsioni sono sospese; il nuovo simulatore (versione 5) è in sviluppo e le sue prove sono descritte nella <a href="/per-chi.html#partiti">pagina dedicata</a>.</span>
+  </div>
   <h1>Metodologia</h1>
   <p class="subtitle">Open Civic Intelligence: simulazione elettorale, ottimizzazione del messaggio e analisi della propensione — con limitazioni dichiarate.</p>
 

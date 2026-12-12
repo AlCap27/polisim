@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Validazione PoliSim — Tre Proof of Concept su dati reali</title>
 <meta property="og:title" content="Validazione PoliSim — PoC 1, 2, 3 su dati reali italiani">
-<meta property="og:description" content="PoliSim validato su 142 collegi Camera italiani. OLS Lazio RMSE 3.9pp, Ridge nazionale RMSE 5.2pp, MRP mixed effects RMSE 4.44pp R²=0.782. Dati ISTAT, Eligendo, ITANES 2022.">
-<meta name="description" content="Validazione PoliSim: PoC 1 OLS Lazio RMSE 3.9pp, PoC 2 Ridge 142 collegi, PoC 3 MRP Dirichlet-Multinomial bayesiano RMSE 4.3pp. Backtest su 6 elezioni regionali 2021-2025 — MRP batte OLS su tutti i dataset. 252 osservazioni training.">
+<meta property="og:description" content="Archivio · validazione del modello storico di PoliSim (periodo Rosatellum) su 142 collegi Camera: OLS Lazio RMSE 3.9pp, Ridge nazionale RMSE 5.2pp, MRP mixed effects RMSE 4.44pp R²=0.782. Dati ISTAT, Eligendo, ITANES 2022.">
+<meta name="description" content="Archivio · modello storico di PoliSim (periodo Rosatellum). PoC 1 OLS Lazio RMSE 3.9pp, PoC 2 Ridge 142 collegi, PoC 3 MRP Dirichlet-Multinomial bayesiano RMSE 4.28pp (Lombardia 2023, 23 collegi). Backtest su 6 elezioni regionali 2021-2025 — MRP batte OLS su tutti i dataset. 252 osservazioni training.">
 <link rel="canonical" href="https://polisim.dev/validazione.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -18,18 +18,18 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Su quali dati è stato validato PoliSim?",
+      "name": "Su quali dati è stato validato il modello storico di PoliSim?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "PoliSim è stato validato su dati reali Eligendo (risultati Camera 2022 per comune, 146 collegi uninominali), ISTAT Censimento Permanente 2023 (493.942 sezioni, 20 regioni) e ITANES 2022 (N=4.696 rispondenti, DOI 10.13130/RD_UNIMI/JV77WR). Il modello MRP raggiunge RMSE=4.44pp, R²=0.782 su 142 collegi."
+        "text": "Il modello storico di PoliSim (periodo Rosatellum) è stato validato su dati reali Eligendo (risultati Camera 2022 per comune, 146 collegi uninominali), ISTAT Censimento Permanente 2023 (493.942 sezioni, 20 regioni) e ITANES 2022 (N=4.696 rispondenti, DOI 10.13130/RD_UNIMI/JV77WR). Il modello MRP raggiungeva RMSE=4.44pp, R²=0.782 su 142 collegi."
       }
     },
     {
       "@type": "Question",
-      "name": "Qual è l'errore di previsione del modello PoliSim?",
+      "name": "Qual era l'errore di previsione del modello storico di PoliSim?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Il modello MRP con effetti misti per regione (statsmodels MixedLM) raggiunge RMSE=4.44pp su 142 collegi Camera italiani (escluso Trentino/SVP). RMSE per regione: Centro 3.89pp, Sud 3-5pp, Nord 4-6pp. Emilia-Romagna 6.49pp — outlier strutturale per tradizione politica sub-regionale."
+        "text": "Il modello MRP con effetti misti per regione (statsmodels MixedLM) raggiungeva RMSE=4.44pp su 142 collegi Camera italiani (escluso Trentino/SVP). RMSE per regione: Centro 3.89pp, Sud 3-5pp, Nord 4-6pp. Emilia-Romagna 6.49pp — outlier strutturale per tradizione politica sub-regionale."
       }
     }
   ]
@@ -149,11 +149,11 @@ footer { border-top: 1px solid var(--border); padding: 32px 40px; max-width: 120
 <div class="page-header">
   <p class="page-kicker">Validazione · Tre Proof of Concept · Dati reali italiani</p>
   <h1 class="page-title">Come PoliSim è stato<br><em>costruito e testato</em></h1>
-  <p class="page-sub">Questo documento descrive il percorso di sviluppo del modello predittivo di PoliSim — dalla prima regressione su 11 collegi Lazio al modello MRP con effetti misti su 142 collegi nazionali. Ogni risultato è riproducibile dai dati aperti citati.</p>
+  <p class="page-sub">Questo documento descrive il percorso di sviluppo del modello predittivo storico di PoliSim (periodo Rosatellum) — dalla prima regressione su 11 collegi Lazio al modello MRP con effetti misti su 142 collegi nazionali. I dati di partenza sono pubblici (ISTAT, Eligendo, ITANES). Nel repository del sito sono pubblicati il white paper, lo script del modello MRP storico e i file dei collegi di cinque dei sei backtest regionali; mancano i file relativi al Lazio 2023, compresi lo script e i dati della prima prova.</p>
 
   <div class="summary-grid">
     <div class="sum-item"><span class="sum-n">142</span><span class="sum-l">Collegi Camera analizzati</span></div>
-    <div class="sum-item"><span class="sum-n">4.3pp</span><span class="sum-l">RMSE out-of-sample MRP</span></div>
+    <div class="sum-item"><span class="sum-n">4,28 pp</span><span class="sum-l">RMSE storico · Lombardia 2023, 23 collegi</span></div>
     <div class="sum-item"><span class="sum-n">1.000</span><span class="sum-l">r_hat convergenza PyMC</span></div>
     <div class="sum-item"><span class="sum-n">13</span><span class="sum-l">Dataset regionali 2021–2025</span></div>
   </div>
@@ -166,14 +166,14 @@ footer { border-top: 1px solid var(--border); padding: 32px 40px; max-width: 120
   <div class="poc-header">
     <div class="poc-n">01</div>
     <div>
-      <span class="poc-kicker">Proof of Concept 1 · Lazio Camera 2022</span>
+      <span class="poc-kicker">Proof of Concept 1 · Lazio · voto regionale 2023 sui collegi Camera</span>
       <h2 class="poc-title">OLS con dati ISTAT — 11 collegi Lazio</h2>
       <p class="poc-desc">Prima verifica che i dati demografici ISTAT correlano con il comportamento di voto a livello di collegio uninominale. Due variabili (% laureati, % bassa istruzione) su 11 dei 14 collegi Camera del Lazio. I 3 collegi romani esclusi richiedono spatial join per municipio.</p>
     </div>
   </div>
 
   <div class="metrics-row">
-    <div class="metric"><span class="metric-val">3.91pp</span><span class="metric-label">RMSE</span><p class="metric-note">Errore medio nella norma di un sondaggio professionale</p></div>
+    <div class="metric"><span class="metric-val">3.91pp</span><span class="metric-label">RMSE</span><p class="metric-note">Prima versione pubblicata: RMSE 3,91 pp e R² 0,618. Ricalcolo sui file di progetto oggi disponibili: RMSE 3,52 pp e R² 0,69, sulle stesse 11 osservazioni usate per stimare il modello.</p></div>
     <div class="metric"><span class="metric-val">0.618</span><span class="metric-label">R²</span><p class="metric-note">2 variabili spiegano il 62% della varianza del voto CDX</p></div>
     <div class="metric"><span class="metric-val">−0.81</span><span class="metric-label">Correlazione laureati/CDX</span><p class="metric-note">La variabile singola più predittiva in tutto il percorso</p></div>
     <div class="metric"><span class="metric-val">11</span><span class="metric-label">Collegi analizzati</span><p class="metric-note">Su 14 totali Lazio — 3 romani esclusi per problema PROCOM</p></div>
@@ -199,7 +199,7 @@ footer { border-top: 1px solid var(--border); padding: 32px 40px; max-width: 120
   <p class="nota-fonte">
     Fonte: <a href="https://www.istat.it/notizia/dati-per-sezioni-di-censimento/" target="_blank" rel="noopener">ISTAT Censimento Permanente 2023</a> (R12 Lazio, 39.609 sezioni) ·
     <a href="https://eligendo.interno.gov.it" target="_blank" rel="noopener">Eligendo OpenData</a> Regionali Lazio 12/02/2023 ·
-    Script: <code>polisim_poc_lazio_v2.py</code>
+    Script: <code>polisim_poc_lazio_v2.py</code> (file di progetto, non pubblicato nel repository)
   </p>
 </section>
 
@@ -254,7 +254,7 @@ footer { border-top: 1px solid var(--border); padding: 32px 40px; max-width: 120
   </div>
 
   <div class="metrics-row">
-    <div class="metric"><span class="metric-val">4.3pp</span><span class="metric-label">RMSE out-of-sample</span><p class="metric-note">Media su 6 backtest regionali 2021–2025 — MRP batte OLS su tutti i dataset</p></div>
+    <div class="metric"><span class="metric-val">4,28 pp</span><span class="metric-label">RMSE storico · Lombardia 2023, 23 collegi</span><p class="metric-note">Backtest principale. In tutti e sei i backtest regionali della tabella l’RMSE del modello MRP è inferiore a quello della regressione OLS.</p></div>
     <div class="metric"><span class="metric-val">252</span><span class="metric-label">Osservazioni training</span><p class="metric-note">139 politiche 2022 + 113 regionali 2021-2025</p></div>
     <div class="metric"><span class="metric-val">54</span><span class="metric-label">Celle demografiche</span><p class="metric-note">età × istruzione × occupazione × genere (ISTAT 2021)</p></div>
     <div class="metric"><span class="metric-val">1.000</span><span class="metric-label">r_hat convergenza</span><p class="metric-note">10 divergenze su 8.000 campioni MCMC — distribuzioni stabili</p></div>
@@ -314,12 +314,12 @@ footer { border-top: 1px solid var(--border); padding: 32px 40px; max-width: 120
 
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);">
     <div style="background:#f0f4f0;padding:24px 20px;">
-      <p style="font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:#2a7a3a;text-transform:uppercase;margin-bottom:8px;">✓ Live · Maggio 2026</p>
+      <p style="font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:#888;text-transform:uppercase;margin-bottom:8px;">Archivio · Maggio 2026</p>
       <p style="font-size:14px;font-weight:500;margin-bottom:8px;">Flusso Step 1→Step 2 + coerenza</p>
       <p style="font-size:12px;color:var(--gray);line-height:1.6;">Il simulatore nazionale è connesso al tool MRP per collegio. Valutazione coerenza messaggio-territorio via Claude: score 0–1, rischio rigetto, impatto stimato in pp. Override euristico con slider CDX/CSX/M5S.</p>
     </div>
     <div style="background:#f0f4f0;padding:24px 20px;">
-      <p style="font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:#2a7a3a;text-transform:uppercase;margin-bottom:8px;">✓ Live · Maggio 2026</p>
+      <p style="font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:#888;text-transform:uppercase;margin-bottom:8px;">Archivio · Maggio 2026</p>
       <p style="font-size:14px;font-weight:500;margin-bottom:8px;">Sondaggi PolitPro</p>
       <p style="font-size:12px;color:var(--gray);line-height:1.6;">Fonte: PolitPro — ultimo aggiornamento disponibile: 17 agosto 2026 (collector in revisione) · 11 partiti. Il simulatore carica automaticamente i valori dell'ultimo aggiornamento disponibile all'apertura, con fallback su valori hardcodati.</p>
     </div>
@@ -340,7 +340,7 @@ footer { border-top: 1px solid var(--border); padding: 32px 40px; max-width: 120
     <a href="/metodologia.html">Metodologia</a>
     <a href="/fonti.html">Fonti</a>
     <a href="/collegi.html">Collegi</a>
-    <a href="/tool.html">Previsioni MRP</a>
+    <a href="/tool.html">Modello MRP storico</a>
     <a href="/metodo-storico.html">Metodo storico (IT)</a>
     <a href="/method-history.html">Historical method (EN)</a>
     <a href="/en.html">English</a>
