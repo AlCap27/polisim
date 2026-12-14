@@ -7,8 +7,8 @@
 <meta name="description" content="Inserisci le percentuali delle liste e scopri quanti seggi prende ognuna all'Assemblea Capitolina o in un municipio di Roma. Calcolo secondo l'art. 73 del TUEL: soglia del 3%, D'Hondt, premio di maggioranza, seggi ai candidati sconfitti. Verificato sulle elezioni 2021.">
 <meta property="og:title" content="Come si dividono i seggi a Roma">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://polisim.dev/seggi-maggioranze/roma/index.html">
-<link rel="canonical" href="https://polisim.dev/seggi-maggioranze/roma/index.html">
+<meta property="og:url" content="https://polisim.dev/seggi-maggioranze/roma/">
+<link rel="canonical" href="https://polisim.dev/seggi-maggioranze/roma/">
 <style>
 :root{--bg:#faf9f7;--text:#1a1a1a;--blue:#1e3a5f;--blue-light:#2e5fa3;--green:#1a4a2a;--gray:#6b7280;--border:#e5e1da;--card:#fff;
  --cZ:#9ca3af}
@@ -285,7 +285,7 @@ function calcola(){
   if(S.altri>0){const Vt=liste.reduce((s,l)=>s+l.voti,0)+S.altri*1000, n=Math.ceil(S.altri*1000/(0.029*Vt)); for(let k=0;k<n;k++) liste.push({nome:'__altri'+k,voti:S.altri*1000/n});} // candidati minori: ognuno sotto il 3%, nessun collegamento
   const tot=totale();
   S.coal.forEach((c,i)=>{const v=c.liste.reduce((s,l)=>s+(+l[1]||0),0); const el=$('tot'+i); if(el) el.textContent=fmt(v/(tot||1)*100)+'%';});
-  const so=$('somma'); so.innerHTML='Totale inserito: '+fmt(tot)+'%'+(Math.abs(tot-100)>0.5?' — nel calcolo le percentuali vengono riportate a 100.':'')+(S.msg?`<div class="avviso">${S.msg}</div>`:''); so.className='somma'+(Math.abs(tot-100)>0.5?' ko':'');
+  const so=$('somma'); so.innerHTML='Totale inserito: '+fmt(tot)+'%'+(tot>0&&Math.abs(tot-100)>0.5?' — nel calcolo le percentuali vengono riportate a 100.':'')+(S.msg?`<div class="avviso">${S.msg}</div>`:''); so.className='somma'+(tot>0&&Math.abs(tot-100)>0.5?' ko':'');
   $('labCarica').textContent=S.seggi===24?'Il presidente':'Il sindaco';
   const votiCoal=S.coal.reduce((s,c)=>s+c.liste.reduce((a,l)=>a+Math.max(0,+l[1]||0),0),0);
   if(!(votiCoal>0)){ // niente da ripartire: svuota il risultato

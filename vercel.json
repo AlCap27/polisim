@@ -87,6 +87,10 @@
       "dest": "/llms.txt"
     },
     {
+      "src": "/seggi-maggioranze/roma/?",
+      "dest": "/seggi-maggioranze/roma/index.html"
+    },
+    {
       "src": "/(.*\\.html)",
       "dest": "/$1"
     },
