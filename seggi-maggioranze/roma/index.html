@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Come si dividono i seggi a Roma: Assemblea Capitolina e municipi — PoliSim</title>
+<meta name="description" content="Inserisci le percentuali delle liste e scopri quanti seggi prende ognuna all'Assemblea Capitolina o in un municipio di Roma. Calcolo secondo l'art. 73 del TUEL: soglia del 3%, D'Hondt, premio di maggioranza, seggi ai candidati sconfitti. Verificato sulle elezioni 2021.">
+<meta property="og:title" content="Come si dividono i seggi a Roma">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://polisim.dev/seggi-maggioranze/roma/index.html">
+<link rel="canonical" href="https://polisim.dev/seggi-maggioranze/roma/index.html">
+<style>
+:root{--bg:#faf9f7;--text:#1a1a1a;--blue:#1e3a5f;--blue-light:#2e5fa3;--green:#1a4a2a;--gray:#6b7280;--border:#e5e1da;--card:#fff;
+ --cZ:#9ca3af}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--text);line-height:1.65;font-size:17px}
+.ui{font-family:-apple-system,system-ui,'Segoe UI',sans-serif}
+header{border-bottom:1px solid var(--border);padding:1.2rem 2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem}
+header a.logo{font-size:1.5rem;font-weight:600;color:var(--blue);text-decoration:none}
+nav a{color:var(--gray);text-decoration:none;margin-left:1.5rem;font-size:.85rem}
+main{max-width:1040px;margin:0 auto;padding:2.5rem 2rem 5rem}
+h1{font-size:2.4rem;font-weight:600;color:var(--blue);line-height:1.2;margin-bottom:.5rem}
+.subtitle{font-size:1.12rem;color:var(--gray);font-style:italic;margin-bottom:1.8rem;max-width:760px}
+h2{font-size:1.6rem;font-weight:600;color:var(--blue);margin:2.6rem 0 1rem;padding-bottom:.4rem;border-bottom:2px solid var(--border)}
+p,li{margin-bottom:.8rem}ul,ol{padding-left:1.4rem}a{color:var(--blue-light)}
+.bozza{background:#fef3c7;border-left:4px solid #92400e;padding:.7rem 1rem;margin-bottom:1.5rem;font-size:.9rem;border-radius:0 6px 6px 0}
+/* strumento */
+.tool{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:1.4rem;align-items:start}
+@media (max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}.ris{position:static}}
+.lr input{min-width:0;width:100%}select{max-width:100%}
+.pannello{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.3rem 1.4rem}
+.pannello h3{font-size:1.15rem;color:var(--blue);margin-bottom:.8rem}
+.riga{display:flex;flex-wrap:wrap;gap:.7rem 1rem;align-items:center;margin-bottom:.9rem;font-size:.9rem}
+select,input,button{font:inherit}
+select,input[type=number],input[type=text]{padding:.45rem .6rem;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--blue)}
+.esempi button{background:#eef2f7;border:1px solid #d5dde8;color:var(--blue);border-radius:999px;padding:.35rem .9rem;cursor:pointer;font-size:.85rem}
+.esempi button:hover{background:#dde6f1}
+.coal{border:1px solid var(--border);border-left:6px solid var(--c);border-radius:8px;padding:.7rem .8rem;margin-bottom:.8rem;background:#fcfbf9}
+.coal-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.4rem}
+.coal-top b{color:var(--c);font-size:.95rem}
+.coal-top .tot{font-size:.85rem;color:var(--gray)}
+.lr{display:grid;grid-template-columns:1fr 5.5rem 1.8rem;gap:.4rem;margin-bottom:.35rem}
+.lr input[type=text]{font-size:.85rem;color:var(--text)}
+.lr input[type=number]{text-align:right;font-size:.9rem}
+.x{border:0;background:none;color:#b91c1c;cursor:pointer;font-size:1rem}
+.piccolo{border:0;background:none;color:var(--blue-light);cursor:pointer;font-size:.82rem;padding:.2rem 0}
+.somma{font-size:.85rem;margin-top:.4rem}
+.somma.ko{color:#b91c1c;font-weight:600}
+/* risultato */
+.ris{position:sticky;top:1rem}
+.emiciclo{width:100%;height:auto;display:block;margin:.2rem auto .4rem}
+.legenda{display:flex;flex-wrap:wrap;gap:.5rem 1rem;font-size:.85rem;justify-content:center;margin-bottom:.8rem}
+.legenda span::before{content:"";display:inline-block;width:.75rem;height:.75rem;border-radius:50%;background:var(--c);margin-right:.35rem;vertical-align:-1px}
+.verdetto{background:var(--green);color:#fff;border-radius:10px;padding:.9rem 1.1rem;font-size:.95rem;margin-bottom:.9rem}
+.verdetto b{font-size:1.05rem}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th{background:var(--blue);color:#fff;text-align:left;padding:.45rem .6rem;font-weight:600;font-size:.78rem}
+td{padding:.4rem .6rem;border-bottom:1px solid var(--border)}
+td.n{text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem}
+tr.zero td{color:var(--gray)}
+tr.cand td{font-style:italic;background:#f4f2ee}
+.dot{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:var(--c);margin-right:.4rem}
+.passi{font-size:.88rem;margin-top:1rem}
+.passi li{margin-bottom:.45rem}
+.nota{font-size:.8rem;color:var(--gray)}
+.cta{background:var(--green);color:#fff;border-radius:8px;padding:1.5rem 1.7rem;margin:2.5rem 0}
+.cta a{color:#fff}
+footer{border-top:1px solid var(--border);padding:2rem;text-align:center;font-size:.82rem;color:var(--gray)}footer a{color:var(--gray)}
+@media (max-width:640px){h1{font-size:1.9rem}main{padding:1.8rem 1rem 4rem}nav a{margin-left:0;margin-right:1rem}}
+
+.come{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin:0 0 1.6rem}
+.come div{background:#eef2f7;border-radius:10px;padding:.8rem 1rem;font-size:.88rem;line-height:1.45}
+.come b{display:block;color:var(--blue);font-size:.95rem;margin-bottom:.15rem}
+.scegli{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1rem;align-items:center;margin-bottom:1rem}
+@media (max-width:640px){.scegli{grid-template-columns:1fr}}
+#mappa path{fill-rule:evenodd;fill:#e8e4dc;stroke:#fff;stroke-width:1.2;cursor:pointer;transition:fill .15s}
+#mappa path:hover{fill:#c9d6e6}#mappa path.sel{fill:var(--blue)}
+#mappa text{font-size:11px;font-family:system-ui,sans-serif;fill:#374151;pointer-events:none;font-weight:600}
+#mappa text.sel{fill:#fff}
+.camp{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:.45rem 1rem;cursor:pointer;font-size:.85rem}
+.camp.off{background:#eef2f7;color:var(--blue)}
+.nuova{background:#fff;border:1px dashed var(--blue-light);border-radius:8px;padding:.7rem;margin:.4rem 0 .2rem;font-size:.85rem}
+.nuova .riga{margin-bottom:.5rem}
+.nuova button.ok{background:var(--blue);color:#fff;border:0;border-radius:6px;padding:.4rem .9rem;cursor:pointer}
+.coal-top input{font-weight:700;color:var(--c);border:0;background:transparent;font-size:.95rem;padding:0;width:60%}
+.avviso{font-size:.82rem;background:#fef3c7;border-radius:6px;padding:.5rem .7rem;margin-top:.5rem}
+.briciole{font-size:.82rem;color:var(--gray);letter-spacing:.04em;text-transform:uppercase;margin-bottom:.6rem}
+.limite{background:#fef3c7;border-left:4px solid #92400e;border-radius:0 6px 6px 0;padding:.7rem 1rem;margin:-.6rem 0 1.4rem;font-size:.9rem}
+.verifica{background:#eef2f7;border-radius:10px;padding:1rem 1.2rem;margin:1.8rem 0 0;font-size:.9rem}
+.verifica button{background:var(--blue);color:#fff;border:0;border-radius:6px;padding:.5rem 1rem;cursor:pointer;margin-right:.6rem}
+</style>
+</head>
+<body>
+<header class="ui">
+  <a href="/" class="logo" style="font-family:Georgia,serif">PoliSim</a>
+  <nav><a href="#come-funziona">Come funziona</a><a href="#fonti">Fonti</a><a href="/soglie-preferenze-roma-comunali.html">Soglie di preferenza</a><a href="/comunicazione-politica.html">Comunicazione</a></nav>
+</header>
+<main>
+  <p class="briciole ui">Seggi e maggioranze · Roma</p>
+  <h1>Quanti seggi prende la tua lista a Roma?</h1>
+  <p class="subtitle">Scrivi le percentuali delle liste e il simulatore ti dice come si dividono i 48 seggi dell'Assemblea Capitolina o i 24 di un consiglio di municipio. Applica le regole di legge passo per passo; sulle elezioni del 2021 riproduce esattamente tutti i seggi assegnati, in Campidoglio e in tutti i 15 municipi.</p>
+  <p class="limite ui"><b>È una simulazione, non una previsione.</b> I numeri li metti tu: il calcolo applica la legge alle tue ipotesi e non dice come andranno le elezioni del 2027.</p>
+
+  <div class="come ui">
+    <div><b>1. Scegli dove</b>Clicca un municipio sulla mappa o il Campidoglio: si caricano i risultati veri del 2021.</div>
+    <div><b>2. Cambia i numeri</b>Modifica le percentuali, aggiungi una lista a una coalizione, sposta voti da una lista all'altra.</div>
+    <div><b>3. Guarda i seggi</b>L'emiciclo e la tabella si aggiornano subito, con i passaggi del calcolo spiegati.</div>
+    <div><b>Una domanda da provare</b>«Se una nuova lista prende il 3% nella mia coalizione, guadagniamo un seggio o lo togliamo a un alleato?»</div>
+  </div>
+
+  <div class="tool">
+    <section class="pannello ui" aria-label="Dati">
+      <div class="scegli">
+        <svg id="mappa" viewBox="0 0 400 422" role="img" aria-label="Mappa dei municipi di Roma: clicca per scegliere"></svg>
+        <div>
+          <button class="camp" id="campidoglio">Campidoglio · Assemblea Capitolina</button>
+          <div class="riga" style="margin-top:.7rem"><label>Elezione <select id="elezione"></select></label></div>
+          <p class="nota" id="titoloEl"></p>
+        </div>
+      </div>
+      <div class="riga">
+        <label><span id="labCarica">Il sindaco</span> è eletto <select id="turno"><option value="1">al primo turno</option><option value="b">al ballottaggio</option></select></label>
+        <label>Vince <select id="eletto"></select></label>
+      </div>
+      <h3>Coalizioni e liste <span class="nota">(percentuale sui voti validi alle liste)</span></h3>
+      <div id="coalizioni"></div>
+      <button class="piccolo" id="addCoal">+ aggiungi una coalizione</button>
+      <div class="riga" style="margin-top:.6rem">
+        <label>Altri candidati minori, ciascuno sotto il 3% <input type="number" id="altri" min="0" step="0.1" style="width:6rem"> %</label>
+      </div>
+      <p class="somma" id="somma"></p>
+    </section>
+
+    <section class="pannello ris ui" aria-live="polite">
+      <svg class="emiciclo" id="emi" viewBox="0 0 400 215" role="img" aria-label="Distribuzione dei seggi"></svg>
+      <div class="legenda" id="leg"></div>
+      <div class="verdetto" id="verdetto"></div>
+      <table><thead><tr><th>Lista</th><th class="n">Voti %</th><th class="n">Seggi</th></tr></thead><tbody id="tab"></tbody></table>
+      <ol class="passi" id="passi"></ol>
+      <p class="nota" id="vaiSoglie"></p>
+    </section>
+  </div>
+
+  <div class="verifica ui"><button id="btnVerifica">Rifai il calcolo delle 16 elezioni del 2021</button> <span id="esitoVerifica">Il motore in questa pagina ricalcola l'Assemblea Capitolina e i 15 municipi e confronta i seggi, lista per lista, con quelli assegnati davvero.</span></div>
+
+  <h2 id="come-funziona">Come funziona il calcolo</h2>
+  <p>A Roma, come in tutti i comuni sopra i 15.000 abitanti, i seggi si assegnano secondo l'articolo 73 del Testo unico degli enti locali (d.lgs. 267/2000). Il simulatore segue gli stessi passaggi, nello stesso ordine:</p>
+  <ol>
+    <li><b>Soglia del 3%.</b> Partecipano al riparto solo le coalizioni (o le liste da sole) che superano il 3% dei voti validi. Dentro una coalizione sopra soglia partecipano anche le liste piccole. <span class="nota">(comma 7)</span></li>
+    <li><b>Riparto tra coalizioni con il metodo D'Hondt.</b> I voti di ogni coalizione si dividono per 1, 2, 3… e i seggi vanno ai quozienti più alti. <span class="nota">(comma 8)</span></li>
+    <li><b>Premio di maggioranza.</b> Se la coalizione del sindaco eletto non ha già il 60% dei seggi, li riceve: 29 su 48, 15 su 24. Al primo turno serve anche che le sue liste abbiano almeno il 40% dei voti. In entrambi i casi il premio non scatta se un'altra coalizione ha superato il 50%. I seggi restanti vanno alle altre coalizioni, sempre con D'Hondt. <span class="nota">(comma 10)</span></li>
+    <li><b>Riparto dentro la coalizione</b>, tra le sue liste, ancora con D'Hondt. <span class="nota">(comma 9)</span></li>
+    <li><b>Seggi ai candidati sindaco sconfitti.</b> Ogni candidato sindaco non eletto la cui coalizione ha preso almeno un seggio entra in consiglio, e quel seggio viene tolto alla sua coalizione. Per questo una lista sopra il 3% può restare a zero: se la sua coalizione prende un solo seggio, va al candidato. <span class="nota">(comma 11)</span></li>
+  </ol>
+  <p>Nei municipi vale lo stesso meccanismo, con il presidente al posto del sindaco e 24 consiglieri (Statuto di Roma Capitale, art. 27).</p>
+
+  <h2>Che cosa non fa</h2>
+  <ul>
+    <li>Non è una previsione: calcola i seggi dalle percentuali che scrivi tu.</li>
+    <li>Non stabilisce chi vince: il sindaco eletto lo scegli tu. Al primo turno serve più del 50% dei voti al candidato, che possono essere diversi da quelli delle liste (voto disgiunto).</li>
+    <li>Non sa da dove arrivano i voti di una lista nuova: lo decidi tu quando la aggiungi (dagli alleati, da tutti, da una lista precisa o da chi non ha votato).</li>
+    <li>Non dice chi viene eletto dentro una lista: dipende dalle preferenze. Per quello c'è la pagina <a href="/soglie-preferenze-roma-comunali.html">quante preferenze servono per essere eletti a Roma</a>.</li>
+    <li>Nei rari casi di parità di quozienti applica la cifra elettorale più alta; il sorteggio previsto dalla legge non è simulato.</li>
+  </ul>
+  <p class="nota" id="fonti">Fonti. Esempi: voti di lista 2021 dalla banca dati PoliSim sui risultati ufficiali di Roma Capitale; collegamenti tra liste e candidati dai manifesti ufficiali delle candidature. Le coalizioni sono indicate per area politica; i candidati minori sotto il 3% sono raggruppati in «altri». Il calcolo avviene tutto nel tuo browser: niente viene inviato a server esterni.</p>
+</main>
+<footer class="ui">PoliSim — Open Civic Intelligence · Titolare: Alessandro Capetola, via G.B. Pirelli 18, 00133 Roma, P. IVA 15011001003 · <a href="/privacy.html">Privacy</a><br>
+  <a href="#come-funziona">Come funziona il calcolo</a> · <a href="#fonti">Fonti dei dati</a> · <a href="/soglie-preferenze-roma-comunali.html">Soglie di preferenza</a> · Codice: <a href="https://github.com/AlCap27/polisim">GitHub (AGPL v3)</a></footer>
+<script>
+/*<seggi.js>*/
+/* seggi.js — TUEL art. 73 (>15.000 ab.), testo letto su Normattiva 2026-12-04.
+   c.7 soglia -> c.8 D'Hondt preliminare -> c.10 premio -> c.9 interno -> c.11 detrazioni. */
+function dhondt(voti, seggi){
+  const out={}; for(const k in voti) out[k]=0;
+  if(seggi<=0) return out;
+  const q=[];
+  for(const k in voti) for(let d=1;d<=seggi;d++) q.push({k,q:voti[k]/d,v:voti[k]});
+  q.sort((a,b)=> b.q-a.q || b.v-a.v);        // c.8: parità -> maggiore cifra elettorale
+  for(let i=0;i<seggi;i++) out[q[i].k]++;
+  return out;
+}
+function calcolaSeggi({liste, collegamenti, numSeggi, eletto, candidatiGruppo, ballottaggio}){
+  const V=liste.reduce((s,l)=>s+l.voti,0), G={};
+  for(const l of liste){
+    const k=collegamenti[l.nome] || ('NC:'+l.nome);
+    (G[k]=G[k]||{v:0,l:[]}); G[k].v+=l.voti; G[k].l.push(l);
+  }
+  const AM={}; for(const k in G) if(G[k].v>=0.03*V) AM[k]=G[k];   // c.7
+  const vg={}; for(const k in AM) vg[k]=AM[k].v;
+  const pre=dhondt(vg,numSeggi);                                  // c.8
+  let premio=null, seg={};
+  const altro50=Object.keys(AM).some(k=>k!==eletto && AM[k].v/V>0.50);
+  const q40=AM[eletto] ? AM[eletto].v/V : 0;
+  const okPremio = ballottaggio ? !altro50 : (q40>=0.40 && !altro50);
+  if(pre[eletto] < 0.60*numSeggi && okPremio){                    // c.10
+    premio=Math.ceil(0.60*numSeggi);
+    const altre={}; for(const k in AM) if(k!==eletto) altre[k]=AM[k].v;
+    seg=dhondt(altre,numSeggi-premio); seg[eletto]=premio;
+  } else seg=pre;
+  const perLista={}, deduzioni=[];
+  for(const k in AM){
+    const s=seg[k]||0; if(s<=0) continue;
+    const d=(candidatiGruppo.includes(k) && k!==eletto)?1:0;       // c.11
+    if(d) deduzioni.push(k);
+    const iv={}; for(const l of AM[k].l) if(l.voti>0) iv[l.nome]=l.voti;
+    Object.assign(perLista, dhondt(iv, s-d));                      // c.9
+  }
+  return {premio, seggiGruppo:seg, deduzioni, perLista,
+          proclamati:Object.values(perLista).reduce((a,b)=>a+b,0)+deduzioni.length};
+}
+if(typeof module!=='undefined') module.exports={calcolaSeggi,dhondt};/*</seggi.js>*/
+const ESEMPI={"Assemblea Capitolina 2021": {"titolo": "Assemblea Capitolina 2021", "seggi": 48, "turno": "b", "eletto": "cs", "altri": 4.211, "coal": [{"id": "cs", "nome": "Centrosinistra", "liste": [["PD Partito Democratico", 16.3636, 18], ["Lista Civica Gualtieri Sindaco", 5.3876, 5], ["Sinistra Civica Ecologista", 2.0183, 2], ["Roma Futura Femminista Egualitaria Ecologista", 1.9851, 2], ["Demos Democrazia Solidale", 0.9526, 1], ["Europa Verde Ecologista - European Green Party - Verdi", 0.9175, 1]]}, {"id": "cd", "nome": "Centrodestra", "liste": [["Giorgia Meloni Fratelli d'Italia", 17.4264, 5], ["Lega Salvini Premier", 5.9385, 2], ["Forza Italia - Berlusconi per Michetti - Libertas - Unione", 3.5937, 1], ["Lista Civica Michetti Sindaco", 2.4755, 0], ["Rinascimento Sgarbi Michetti Sindaco Cambiamo Roma", 1.834, 0], ["Partito Liberale Europeo Roma con Michetti", 0.1312, 0]]}, {"id": "ce", "nome": "Centro", "liste": [["Calenda Sindaco", 19.1166, 4]]}, {"id": "m5", "nome": "M5S e civiche", "liste": [["Movimento Cinque Stelle \"2050\"", 10.9741, 3], ["Lista Civica \"Virginia Raggi\"", 4.2792, 1], ["Cultura e Innovazione Roma Ecologista Virginia Raggi Sindac", 1.0104, 0], ["Sportivi per Roma \"Virginia Raggi Sindaca\"", 0.6866, 0], ["Con le Donne per Roma \"Virginia Raggi Sindaca\"", 0.4801, 0], ["Roma Decide \"Virginia Raggi Sindaca\"", 0.2181, 0]]}], "validi": 1018582}, "Municipio I 2021": {"titolo": "Municipio I 2021", "seggi": 24, "turno": "b", "eletto": "cs", "altri": 3.6126, "coal": [{"id": "cs", "nome": "Centrosinistra", "liste": [["PD Partito Democratico", 24.222, 10], ["Lista Civica Gualtieri Sindaco", 6.2859, 2], ["Sinistra Civica Ecologista", 3.8986, 1], ["Roma Futura Femminista Egualitaria Ecologista", 2.7415, 1], ["Demos Democrazia Solidale", 2.2329, 1], ["Europa Verde Ecologista - European Green Party - Verdi", 1.3261, 0]]}, {"id": "cd", "nome": "Centrodestra", "liste": [["Giorgia Meloni Fratelli d'Italia", 14.9898, 3], ["Lega Salvini Premier", 4.7713, 1], ["Forza Italia - Berlusconi per Michetti - Libertas - Unione", 4.69, 0], ["Lista Civica Michetti Sindaco", 1.7275, 0], ["Rinascimento Sgarbi Michetti Sindaco Cambiamo Roma", 1.37, 0]]}, {"id": "ce", "nome": "Centro", "liste": [["Calenda Sindaco", 20.7963, 2]]}, {"id": "m5", "nome": "M5S e civiche", "liste": [["Movimento Cinque Stelle \"2050\"", 4.4137, 0], ["Lista Civica \"Virginia Raggi\"", 2.2833, 0], ["Cultura e Innovazione Roma Ecologista Virginia Raggi Sindac", 0.6387, 0]]}], "validi": 61535}, "Municipio II 2021": {"titolo": "Municipio II 2021", "seggi": 24, "turno": "b", "eletto": "cs", "altri": 2.3458, "coal": [{"id": "cs", "nome": "Centrosinistra", "liste": [["PD Partito Democratico", 19.9685, 10], ["Lista Civica Gualtieri Sindaco", 6.2296, 3], ["Roma Futura Femminista Egualitaria Ecologista", 3.025, 1], ["Sinistra Civica Ecologista", 2.5269, 1], ["Europa Verde Ecologista - European Green Party - Verdi", 1.4227, 0], ["Demos Democrazia Solidale", 1.1262, 0]]}, {"id": "cd", "nome": "Centrodestra", "liste": [["Giorgia Meloni Fratelli d'Italia", 16.3972, 2], ["Lega Salvini Premier", 6.1128, 1], ["Forza Italia - Berlusconi per Michetti - Libertas - Unione", 3.7845, 0], ["Lista Civica Michetti Sindaco", 2.1223, 0], ["Rinascimento Sgarbi Michetti Sindaco Cambiamo Roma", 1.0955, 0]]}, {"id": "ce", "nome": "Centro", "liste": [["Calenda Sindaco", 27.6164, 3]]}, {"id": "m5", "nome": "M5S e civiche", "liste": [["Movimento Cinque Stelle \"2050\"", 3.8517, 0], ["Lista Civica \"Virginia Raggi\"", 2.375, 0]]}], "validi": 68463}, "Municipio III 2021": {"titolo": "Municipio III 2021", "seggi": 24, "turno": "b", "eletto": "cs", "altri": 4.0095, "coal": [{"id": "cs", "nome": "Centrosinistra", "liste": [["PD Partito Democratico", 19.1652, 10], ["Roma Futura Femminista Egualitaria Ecologista", 5.4665, 2], ["Lista Civica Gualtieri Sindaco", 4.9416, 2], ["Sinistra Civica Ecologista", 2.5117, 1], ["Europa Verde Ecologista - European Green Party - Verdi", 1.8988, 0], ["Demos Democrazia Solidale", 1.6357, 0]]}, {"id": "cd", "nome": "Centrodestra", "liste": [["Giorgia Meloni Fratelli d'Italia", 17.4809, 3], ["Lega Salvini Premier", 5.7512, 1], ["Forza Italia - Berlusconi per Michetti - Libertas - Unione", 4.7986, 0], ["Lista Civica Michetti Sindaco", 2.3763, 0], ["Rinascimento Sgarbi Michetti Sindaco Cambiamo Roma", 1.6459, 0]]}, {"id": "ce", "nome": "Centro", "liste": [["Calenda Sindaco", 14.9041, 1]]}, {"id": "m5", "nome": "M5S e civiche", "liste": [["Movimento Cinque Stelle \"2050\"", 7.5951, 1], ["Lista Civica \"Virginia Raggi\"", 5.8189, 0]]}], "validi": 78314}, "Municipio IV 2021": {"titolo": "Municipio IV 2021", "seggi": 24, "turno": "b", "eletto": "cs", "altri": 4.8569, "coal": [{"id": "cs", "nome": "Centrosinistra", "liste": [["PD Partito Democratico", 19.8501, 11], ["Lista Civica Gualtieri Sindaco", 5.3441, 2], ["Sinistra Civica Ecologista", 2.3236, 1], ["Roma Futura Femminista Egualitaria Ecologista", 1.9397, 1], ["Europa Verde Ecologista - European Green Party - Verdi", 1.0207, 0], ["Demos Democrazia Solidale", 0.8989, 0]]}, {"id": "cd", "nome": "Centrodestra", "liste": [["Giorgia Meloni Fratelli d'Italia", 19.7114, 4], ["Lega Salvini Premier", 7.8512, 1], ["Forza Italia - Berlusconi per Michetti - Libertas - Unione", 3.1084, 0], ["Lista Civica Michetti Sindaco", 2.5641, 0], ["Rinascimento Sgarbi Michetti Sindaco Cambiamo Roma", 2.2126, 0]]}, {"id": "ce", "nome": "Centro", "liste": [["Calenda Sindaco", 11.1909, 0]]}, {"id": "m5", "nome": "M5S e civiche", "liste": [["Movimento Cinque Stelle \"2050\"", 10.2519, 1], ["Lista Civica \"Virginia Raggi\"", 6.8752, 0]]}], "validi": 64856}, "Municipio V 2021": {"titolo": "Municipio V 2021", "seggi": 24, "turno": "b", "eletto": "cs", "altri": 5.0632, "coal": [{"id": "cs", "nome": "Centrosinistra", "liste": [["PD Partito Democratico", 15.8604, 8], ["Lista Civica Gualtieri Sindaco", 5.4984, 2], ["Roma Futura Femminista Egualitaria Ecologista", 4.3062, 2], ["Impegno Civico Caliste Presidente", 4.1216, 2], ["Sinistra Civica Ecologista", 2.3882, 1], ["Europa Verde Ecologista - European Green Party - Verdi", 1.3219, 0], ["Demos Democrazia Solidale", 0.9964, 0]]}, {"id": "cd", "nome": "Centrodestra", "liste": [["Giorgia Meloni Fratelli d'Italia", 19.3336, 4], ["Lega Salvini Premier", 7.5374, 1], ["Forza Italia - Berlusconi per Michetti - Libertas - Unione", 3.3222, 0], ["Lista Civica Michetti Sindaco", 2.8384, 0], ["Rinascimento Sgarbi Michetti Sindaco Cambiamo Roma", 1.8681, 0]]}, {"id": "ce", "nome": "Centro", "liste": [["Calenda Sindaco", 9.3544, 0]]}, {"id": "m5", "nome": "M5S e civiche", "liste": [["Movimento Cinque Stelle \"2050\"", 10.0939, 1], ["Lista Civica \"Virginia Raggi\"", 6.0958, 0]]}], "validi": 80187}, "Municipio VI 2021": {"titolo": "Municipio VI 2021", "seggi": 24, "turno": "b", "eletto": "cd", "altri": 5.1614, "coal": [{"id": "cs", "nome": "Centrosinistra", "liste": [["PD Partito Democratico", 14.2014, 3], ["Lista Civica Gualtieri Sindaco", 4.3367, 0], ["Sinistra Civica Ecologista", 1.1041, 0], ["Europa Verde Ecologista - European Green Party - Verdi", 0.9764, 0], ["Roma Futura Femminista Egualitaria Ecologista", 0.9163, 0], ["Demos Democrazia Solidale", 0.7526, 0]]}, {"id": "cd", "nome": "Centrodestra", "liste": [["Giorgia Meloni Fratelli d'Italia", 21.2059, 8], ["Lega Salvini Premier", 11.0273, 4], ["Forza Italia - Berlusconi per Michetti - Libertas - Unione", 5.1749, 1], ["Lista Civica Michetti Sindaco", 3.0869, 1], ["Rinascimento Sgarbi Michetti Sindaco Cambiamo Roma", 2.7309, 1], ["Lista Civica le Torri Nicola Franco Presidente", 0.7586, 0]]}, {"id": "ce", "nome": "Centro", "liste": [["Calenda Sindaco", 7.5483, 0]]}, {"id": "m5", "nome": "M5S e civiche", "liste": [["Movimento Cinque Stelle \"2050\"", 12.8645, 2], ["Lista Civica \"Virginia Raggi\"", 8.1537, 1]]}], "validi": 66571}, "Municipio VII 2021": {"titolo": "Municipio VII 2021", "seggi": 24, "turno": "b", "eletto": "cs", "altri": 6.5034, "coal": [{"id": "cs", "nome": "Centrosinistra", "liste": [["PD Partito Democratico", 19.4522, 10], ["Lista Civica Gualtieri Sindaco", 7.5115, 3], ["Sinistra Civica Ecologista", 3.5191, 1], ["Roma Futura Femminista Egualitaria Ecologista", 2.9976, 1], ["Europa Verde Ecologista - European Green Party - Verdi", 1.5925, 0], ["Demos Democrazia Solidale", 1.0313, 0]]}, {"id": "cd", "nome": "Centrodestra", "liste": [["Giorgia Meloni Fratelli d'Italia", 17.6807, 3], ["Lega Salvini Premier", 6.4661, 1], ["Forza Italia - Berlusconi per Michetti - Libertas - Unione", 4.0421, 0], ["Rinascimento Sgarbi Michetti Sindaco Cambiamo Roma", 2.8061, 0]]}, {"id": "ce", "nome": "Centro", "liste": [["Calenda Sindaco", 11.6166, 1]]}, {"id": "m5", "nome": "M5S e civiche", "liste": [["Movimento Cinque Stelle \"2050\"", 8.6198, 1], ["Lista Civica \"Virginia Raggi\"", 6.161, 0]]}], "validi": 120629}, "Municipio VIII 2021": {"titolo": "Municipio VIII 2021", "seggi": 24, "turno": "b", "eletto": "cs", "altri": 3.1785, "coal": [{"id": "cs", "nome": "Centrosinistra", "liste": [["PD Partito Democratico", 20.3119, 8], ["Sinistra Civica Ecologista Ciaccheri Presidente", 14.0016, 5], ["Lista Civica Gualtieri Sindaco", 6.3683, 2], ["Europa Verde Ecologista - European Green Party - Verdi", 2.084, 0], ["Roma Futura Femminista Egualitaria Ecologista", 1.8648, 0], ["Demos Democrazia Solidale", 1.4468, 0]]}, {"id": "cd", "nome": "Centrodestra", "liste": [["Giorgia Meloni Fratelli d'Italia", 16.588, 4], ["Lega Salvini Premier", 4.0013, 0], ["Forza Italia - Berlusconi per Michetti - Libertas - Unione", 3.6077, 0], ["Rinascimento Sgarbi Michetti Sindaco Cambiamo Roma", 2.1534, 0]]}, {"id": "ce", "nome": "Centro", "liste": [["Calenda Sindaco", 12.9147, 1]]}, {"id": "m5", "nome": "M5S e civiche", "liste": [["Movimento Cinque Stelle \"2050\"", 7.2042, 1], ["Lista Civica \"Virginia Raggi\"", 4.2749, 0]]}], "validi": 53358}, "Municipio IX 2021": {"titolo": "Municipio IX 2021", "seggi": 24, "turno": "b", "eletto": "cs", "altri": 3.9705, "coal": [{"id": "cs", "nome": "Centrosinistra", "liste": [["PD Partito Democratico", 17.7003, 10], ["Lista Civica Gualtieri Sindaco", 5.4177, 3], ["Sinistra Civica Ecologista", 2.4246, 1], ["Europa Verde Ecologista - European Green Party - Verdi", 1.78, 1], ["Roma Futura Femminista Egualitaria Ecologista", 1.608, 0], ["Demos Democrazia Solidale", 1.3259, 0]]}, {"id": "cd", "nome": "Centrodestra", "liste": [["Giorgia Meloni Fratelli d'Italia", 19.644, 3], ["Lega Salvini Premier", 6.2217, 1], ["Forza Italia - Berlusconi per Michetti - Libertas - Unione", 4.3852, 0], ["Lista Civica Michetti Sindaco", 2.5981, 0], ["Rinascimento Sgarbi Michetti Sindaco Cambiamo Roma", 1.6164, 0]]}, {"id": "ce", "nome": "Centro", "liste": [["Calenda Sindaco", 15.4464, 1]]}, {"id": "m5", "nome": "M5S e civiche", "liste": [["Movimento Cinque Stelle \"2050\"", 8.3431, 1], ["Lista Civica \"Virginia Raggi\"", 7.5179, 0]]}], "validi": 70897}, "Municipio X 2021": {"titolo": "Municipio X 2021", "seggi": 24, "turno": "b", "eletto": "cs", "altri": 3.4695, "coal": [{"id": "cs", "nome": "Centrosinistra", "liste": [["PD Partito Democratico", 16.4544, 10], ["Lista Civica Gualtieri Sindaco", 3.7038, 2], ["Demos Democrazia Solidale - Laboratorio Civico X -", 2.0429, 1], ["Sinistra Civica Ecologista", 1.6946, 1], ["Europa Verde Ecologista - European Green Party - Verdi", 1.5548, 1], ["Roma Futura Femminista Egualitaria Ecologista", 0.9386, 0]]}, {"id": "cd", "nome": "Centrodestra", "liste": [["Giorgia Meloni Fratelli d'Italia", 18.6319, 3], ["Lega Salvini Premier", 10.4578, 1], ["Forza Italia - Berlusconi per Michetti - Libertas - Unione", 3.4928, 0], ["Lista Civica Michetti Sindaco", 2.9504, 0], ["Picca Presidente", 2.2552, 0], ["Rinascimento Sgarbi Michetti Sindaco Cambiamo Roma", 1.8552, 0]]}, {"id": "ce", "nome": "Centro", "liste": [["Calenda Sindaco", 10.1082, 0]]}, {"id": "m5", "nome": "M5S e civiche", "liste": [["Movimento Cinque Stelle \"2050\"", 13.9415, 2], ["Lista Civica \"Virginia Raggi\"", 4.3537, 0], ["Cultura e Innovazione Roma Ecologista Virginia Raggi Sindac", 1.4021, 0], ["Partito Gay LGBT+ Solidale Ambientalista Liberale", 0.6926, 0]]}], "validi": 77244}, "Municipio XI 2021": {"titolo": "Municipio XI 2021", "seggi": 24, "turno": "b", "eletto": "cs", "altri": 2.6162, "coal": [{"id": "cs", "nome": "Centrosinistra", "liste": [["PD Partito Democratico", 22.1584, 11], ["Lista Civica Gualtieri Sindaco", 5.8505, 3], ["Sinistra Civica Ecologista", 2.1802, 1], ["Demos Democrazia Solidale", 1.9318, 0], ["Roma Futura Femminista Egualitaria Ecologista", 1.6797, 0], ["Europa Verde Ecologista - European Green Party - Verdi", 1.2087, 0]]}, {"id": "cd", "nome": "Centrodestra", "liste": [["Giorgia Meloni Fratelli d'Italia", 22.0149, 4], ["Lega Salvini Premier", 7.3757, 1], ["Forza Italia - Berlusconi per Michetti - Libertas - Unione", 4.1303, 0], ["Rinascimento Sgarbi Michetti Sindaco Cambiamo Roma", 2.3641, 0], ["Lista Civica Catalano Presidente", 0.3514, 0]]}, {"id": "ce", "nome": "Centro", "liste": [["Calenda Sindaco", 10.6873, 0]]}, {"id": "m5", "nome": "M5S e civiche", "liste": [["Movimento Cinque Stelle \"2050\"", 8.4299, 1], ["Lista Civica \"Virginia Raggi\"", 7.0206, 0]]}], "validi": 54354}, "Municipio XII 2021": {"titolo": "Municipio XII 2021", "seggi": 24, "turno": "b", "eletto": "cs", "altri": 3.5008, "coal": [{"id": "cs", "nome": "Centrosinistra", "liste": [["PD Partito Democratico", 25.492, 12], ["Lista Civica Gualtieri Sindaco", 6.013, 2], ["Sinistra Civica Ecologista", 3.3697, 1], ["Demos Democrazia Solidale", 2.0444, 0], ["Europa Verde Ecologista - European Green Party - Verdi", 1.7695, 0], ["Roma Futura Femminista Egualitaria Ecologista", 1.6803, 0]]}, {"id": "cd", "nome": "Centrodestra", "liste": [["Giorgia Meloni Fratelli d'Italia", 15.0807, 3], ["Lega Salvini Premier", 5.5251, 1], ["Forza Italia - Berlusconi per Michetti - Libertas - Unione", 4.1106, 0], ["Lista Civica Michetti Sindaco", 1.9643, 0], ["Rinascimento Sgarbi Michetti Sindaco Cambiamo Roma", 1.5365, 0]]}, {"id": "ce", "nome": "Centro", "liste": [["Calenda Sindaco", 15.2755, 1]]}, {"id": "m5", "nome": "M5S e civiche", "liste": [["Movimento Cinque Stelle \"2050\"", 7.4002, 1], ["Lista Civica \"Virginia Raggi\"", 4.1325, 0], ["Cultura e Innovazione Roma Ecologista Virginia Raggi Sindac", 1.105, 0]]}], "validi": 54931}, "Municipio XIII 2021": {"titolo": "Municipio XIII 2021", "seggi": 24, "turno": "b", "eletto": "cs", "altri": 2.3287, "coal": [{"id": "cs", "nome": "Centrosinistra", "liste": [["PD Partito Democratico", 17.4397, 10], ["Lista Civica Gualtieri Sindaco", 4.9236, 2], ["Aurelio In Comune - Europa Verde Ecologista - Roma Futura", 4.8623, 2], ["Sinistra Civica Ecologista", 1.7771, 1], ["Demos Democrazia Solidale", 1.551, 0]]}, {"id": "cd", "nome": "Centrodestra", "liste": [["Giorgia Meloni Fratelli d'Italia", 20.153, 3], ["Lega Salvini Premier", 8.8879, 1], ["Forza Italia - Berlusconi per Michetti - Libertas - Unione", 5.6949, 0], ["Lista Civica Michetti Sindaco", 2.7598, 0], ["Rinascimento Sgarbi Michetti Sindaco Cambiamo Roma", 1.9103, 0]]}, {"id": "ce", "nome": "Centro", "liste": [["Calenda Sindaco", 13.9615, 1]]}, {"id": "m5", "nome": "M5S e civiche", "liste": [["Movimento Cinque Stelle \"2050\"", 8.125, 1], ["Lista Civica \"Virginia Raggi\"", 5.6252, 0]]}], "validi": 47323}, "Municipio XIV 2021": {"titolo": "Municipio XIV 2021", "seggi": 24, "turno": "b", "eletto": "cs", "altri": 3.1929, "coal": [{"id": "cs", "nome": "Centrosinistra", "liste": [["PD Partito Democratico", 20.9511, 12], ["Lista Civica Gualtieri Sindaco", 4.7703, 2], ["Roma Futura Femminista Egualitaria Ecologista", 3.0438, 1], ["Sinistra Civica Ecologista", 1.6564, 0], ["Demos Democrazia Solidale", 1.5643, 0], ["Europa Verde Ecologista - European Green Party - Verdi", 1.2163, 0]]}, {"id": "cd", "nome": "Centrodestra", "liste": [["Giorgia Meloni Fratelli d'Italia", 20.0067, 3], ["Lega Salvini Premier", 7.0261, 1], ["Forza Italia - Berlusconi per Michetti - Libertas - Unione", 4.8668, 0], ["Lista Civica Michetti Sindaco", 2.614, 0], ["Rinascimento Sgarbi Michetti Sindaco Cambiamo Roma", 2.1096, 0]]}, {"id": "ce", "nome": "Centro", "liste": [["Calenda Sindaco", 12.3783, 1]]}, {"id": "m5", "nome": "M5S e civiche", "liste": [["Movimento Cinque Stelle \"2050\"", 8.7848, 1], ["Lista Civica \"Virginia Raggi\"", 5.8185, 0]]}], "validi": 68402}, "Municipio XV 2021": {"titolo": "Municipio XV 2021", "seggi": 24, "turno": "b", "eletto": "cs", "altri": 1.6245, "coal": [{"id": "cs", "nome": "Centrosinistra", "liste": [["PD Partito Democratico", 16.8487, 10], ["Lista Civica Gualtieri Sindaco", 5.2026, 3], ["Roma Futura Femminista Egualitaria Ecologista", 1.8013, 1], ["Sinistra Civica Ecologista", 1.7919, 1], ["Europa Verde Ecologista - European Green Party - Verdi", 1.3538, 0], ["Demos Democrazia Solidale", 0.6506, 0]]}, {"id": "cd", "nome": "Centrodestra", "liste": [["Giorgia Meloni Fratelli d'Italia", 19.8928, 3], ["Lega Salvini Premier", 11.319, 1], ["Forza Italia - Berlusconi per Michetti - Libertas - Unione", 6.327, 1], ["Lista Civica Michetti Sindaco", 3.4032, 0], ["Rinascimento Sgarbi Michetti Sindaco Cambiamo Roma", 1.585, 0]]}, {"id": "ce", "nome": "Centro", "liste": [["Calenda Sindaco", 18.885, 1]]}, {"id": "m5", "nome": "M5S e civiche", "liste": [["Movimento Cinque Stelle \"2050\"", 5.244, 0], ["Lista Civica \"Virginia Raggi\"", 4.0707, 0]]}], "validi": 53185}}, MAPPA={"w": 400, "h": 422, "m": [[1, "M132.2,178.9L134.6,177.9L135.4,180.5L140.8,179.3L141.2,181.1L142.5,180.8L143.7,185.6L151.3,190.1L152.9,199.0L158.7,197.2L161.4,201.5L167.5,198.9L173.9,201.3L177.5,210.5L180.8,214.7L180.5,216.1L183.1,217.7L170.1,223.4L173.2,230.1L171.9,231.2L172.2,233.5L159.6,231.9L158.9,228.4L152.7,231.9L151.6,226.8L154.9,222.8L153.0,221.8L147.6,223.3L146.1,221.8L144.1,209.3L142.0,207.6L144.1,206.7L143.7,203.3L142.3,201.8L139.0,202.7L135.8,207.2L133.9,205.4L135.1,199.9L139.2,192.5L137.9,192.8L138.8,192.0L137.4,190.7L136.9,184.9L132.2,178.9Z", 159.9, 206.1], [2, "M144.9,184.1L146.4,180.4L149.7,177.5L156.5,176.8L161.3,179.7L162.7,177.5L162.1,173.9L163.4,172.6L171.1,171.3L175.0,174.9L179.1,171.2L184.4,175.1L185.0,179.0L189.1,183.0L188.3,191.7L191.7,199.1L192.5,204.4L189.0,213.4L181.2,214.5L177.5,210.5L173.9,201.3L170.2,199.0L166.4,199.0L161.4,201.5L158.7,197.2L152.9,199.0L151.7,190.9L146.5,187.9L144.9,184.1Z", 170.9, 194.4], [3, "M163.8,158.2L164.8,156.6L171.0,157.1L173.8,153.6L172.9,151.2L167.8,149.4L174.7,139.3L168.3,128.7L169.3,126.2L177.1,127.6L181.0,124.3L180.1,120.0L173.7,115.9L181.4,111.6L183.4,106.6L183.9,101.1L178.9,94.8L179.9,93.3L183.2,95.9L185.0,94.9L181.8,88.7L182.1,86.4L192.6,82.2L196.9,78.2L201.3,83.2L204.3,82.8L207.0,79.3L206.3,76.1L197.6,74.6L196.3,73.1L200.5,58.8L204.1,58.6L207.7,55.3L211.3,54.8L211.3,63.4L214.1,65.3L214.0,68.1L216.7,71.3L221.2,74.2L222.3,73.5L222.3,76.7L224.5,81.8L240.2,94.8L245.3,96.3L243.8,98.8L243.6,104.4L239.1,103.3L236.5,105.1L237.9,105.3L238.2,108.7L240.1,108.9L240.8,111.7L238.0,111.6L237.0,112.8L237.8,117.8L232.8,120.3L236.4,125.0L247.3,130.2L243.5,146.5L221.3,159.4L217.5,162.6L214.6,167.4L199.6,175.8L197.5,175.6L196.0,180.2L198.9,182.6L198.2,184.8L196.6,185.6L192.2,183.3L189.9,184.6L185.0,179.0L184.4,175.1L179.1,171.2L175.6,174.8L172.1,173.2L171.1,171.3L172.3,167.6L164.7,161.5L163.8,158.2Z", 206.6, 120.2], [4, "M188.0,188.8L189.3,183.7L193.4,183.5L196.6,185.6L198.6,184.6L198.6,182.1L196.0,180.2L197.5,175.6L199.6,175.8L214.6,167.4L217.5,162.6L221.6,159.3L231.5,154.3L236.8,149.4L244.6,146.4L248.3,150.6L248.4,154.2L251.5,156.4L257.9,158.7L263.3,158.5L262.3,163.0L262.9,165.9L265.0,166.3L264.4,172.1L271.7,171.4L270.4,177.0L271.4,181.1L276.0,181.0L279.3,183.8L279.1,185.0L277.1,182.8L274.4,183.1L277.5,186.0L277.4,188.4L271.3,191.1L269.5,188.9L263.4,188.3L260.2,190.7L256.4,189.0L254.9,190.8L250.8,188.5L248.7,192.3L247.1,191.5L248.4,188.9L245.9,188.4L235.6,195.3L223.9,199.2L225.0,203.9L189.0,213.4L192.5,202.8L188.0,188.8Z", 233.7, 178.6], [5, "M180.3,214.1L185.0,214.5L225.0,203.9L223.9,199.2L235.6,195.3L242.6,190.5L245.4,195.9L244.8,216.9L239.9,229.4L228.6,231.5L227.6,235.8L215.8,230.8L214.5,236.2L215.4,240.7L203.0,236.6L201.3,239.3L199.2,238.8L193.1,224.4L180.3,214.1Z", 213.6, 215.7], [6, "M214.5,237.1L215.8,230.8L227.6,235.8L228.6,231.5L239.9,229.4L244.9,216.2L245.4,195.9L242.6,190.5L243.9,189.4L247.9,188.5L247.1,191.5L248.7,192.3L250.8,188.5L254.9,190.8L256.4,189.0L260.8,190.6L263.4,188.3L269.5,188.9L272.1,190.9L277.4,188.4L277.5,186.0L274.9,184.5L274.4,183.1L277.1,182.8L280.3,185.3L281.7,184.2L281.4,181.1L283.7,179.7L288.4,181.8L291.1,177.1L294.1,177.1L295.1,179.7L299.9,175.5L304.3,180.4L306.0,179.3L306.5,180.9L310.7,182.5L312.6,181.3L317.1,184.4L319.7,180.1L322.5,179.4L328.8,182.3L334.2,189.4L335.9,186.4L338.9,185.4L340.1,186.6L339.9,184.4L342.8,185.1L345.9,182.8L350.7,187.5L368.6,192.9L368.2,200.3L363.7,199.7L361.4,203.8L373.3,209.6L376.5,213.6L382.1,216.8L385.5,216.5L386.7,214.1L388.5,215.3L391.8,214.1L393.2,216.4L391.8,218.1L395.7,218.7L396.5,221.1L392.2,226.5L400.0,231.4L399.3,233.2L394.5,232.1L395.8,233.0L393.9,234.5L394.0,236.5L391.0,235.5L389.2,232.6L378.3,225.4L365.1,208.5L354.9,203.5L348.9,198.0L326.3,210.1L323.3,208.5L323.3,214.1L317.9,220.0L309.5,219.9L302.7,216.7L302.7,218.0L297.9,216.4L299.2,219.0L299.1,223.5L301.9,229.8L303.1,238.1L309.4,243.4L312.3,243.7L312.9,246.4L317.2,249.7L318.8,252.8L321.5,253.6L323.3,258.1L324.2,257.9L325.0,265.0L326.9,267.6L316.7,271.5L315.4,262.6L311.8,262.1L310.0,259.4L304.5,265.6L303.2,260.7L300.6,257.8L297.6,258.0L298.3,262.5L296.4,260.7L295.1,256.4L291.2,254.9L290.3,256.0L292.9,257.1L293.3,259.7L291.7,259.9L290.8,257.0L289.3,261.1L288.2,261.1L288.7,252.7L284.2,249.6L279.7,252.9L277.1,250.0L269.9,249.4L276.4,256.3L275.2,257.6L276.3,260.3L274.0,259.6L268.2,251.3L267.4,252.8L269.0,255.7L267.8,260.8L269.8,266.3L220.9,242.7L214.5,237.1Z", 270.9, 222.3], [7, "M170.1,224.4L182.3,218.8L183.1,217.7L180.5,216.1L180.8,214.7L193.1,224.4L199.2,238.8L201.3,239.3L203.0,236.6L215.2,240.8L214.5,237.8L215.5,238.1L220.9,242.7L269.8,266.3L269.4,267.5L264.2,265.3L263.1,267.4L260.0,267.9L265.6,273.1L268.5,272.8L270.4,275.4L272.7,274.5L274.5,279.0L273.2,279.8L268.6,280.9L263.6,275.3L260.9,275.1L255.2,269.9L253.5,272.1L255.1,273.5L251.8,276.2L260.0,285.9L259.0,291.6L269.6,297.8L268.7,298.2L269.7,301.6L264.7,300.3L264.0,297.4L262.1,298.3L263.2,297.0L262.6,296.4L261.5,298.3L259.7,297.9L258.5,294.5L256.4,294.0L257.4,293.1L254.2,292.1L255.5,290.7L254.8,289.8L250.7,287.3L249.9,287.0L250.4,290.5L248.1,287.9L247.8,289.8L246.1,290.8L243.3,287.5L238.3,287.9L229.9,276.8L226.4,276.3L224.9,277.4L231.2,284.6L227.9,287.2L231.8,294.8L234.9,297.2L231.6,301.4L233.9,302.6L232.8,304.5L204.2,263.7L200.4,260.5L197.7,262.2L196.4,261.2L195.5,258.5L196.6,257.0L195.4,255.9L200.8,252.8L202.5,254.5L202.6,251.1L195.6,246.4L191.3,239.0L172.6,235.4L172.7,227.7L170.1,224.4Z", 225.8, 259.5], [8, "M145.5,247.3L147.2,243.1L155.8,240.7L156.0,238.2L152.7,231.9L158.9,228.4L159.6,231.9L172.2,233.5L172.6,235.4L191.3,239.0L195.4,246.2L203.3,252.1L202.5,254.5L200.8,252.8L195.4,255.9L196.6,257.0L195.5,258.5L196.4,261.2L197.7,262.2L200.4,260.5L204.2,263.7L232.8,304.5L229.0,307.3L227.7,319.2L224.1,319.4L220.6,314.0L213.8,310.0L211.2,310.5L208.2,306.5L199.3,303.2L193.6,298.9L194.0,292.1L185.5,281.7L182.6,271.6L162.9,272.7L157.5,270.5L158.7,262.7L157.4,254.8L155.6,255.1L155.0,253.1L153.8,254.8L152.5,254.2L152.1,252.4L146.5,249.4L145.5,247.3Z", 198.9, 277.2], [9, "M99.3,298.4L104.3,295.1L111.3,296.6L116.6,294.6L120.0,278.5L120.1,269.7L121.8,266.7L124.6,266.3L128.9,271.7L132.5,271.9L139.6,266.5L146.8,257.2L153.8,254.8L155.0,253.1L158.5,257.2L158.6,266.8L157.5,270.5L162.9,272.7L182.6,271.6L185.5,281.7L194.0,292.1L193.6,298.9L199.3,303.2L208.2,306.5L211.2,310.5L213.8,310.0L220.6,314.0L224.1,319.4L227.7,319.2L224.8,329.7L233.3,330.3L232.1,333.5L222.4,334.0L228.8,339.5L225.6,346.4L231.1,345.8L235.2,347.3L234.6,350.3L230.6,353.0L231.4,355.0L233.2,355.1L233.5,358.9L229.3,357.5L229.7,359.9L231.0,363.5L235.7,364.1L236.3,367.2L235.0,367.5L237.8,371.7L237.3,374.0L238.2,375.5L243.8,373.2L237.5,380.8L239.0,383.0L236.2,387.3L237.5,389.0L235.4,390.0L230.2,386.3L225.9,380.7L219.2,368.7L214.4,371.4L204.0,371.7L196.4,380.6L193.8,381.4L194.4,382.6L186.5,384.8L179.8,392.0L176.8,393.0L168.1,387.3L146.5,393.7L140.8,396.8L122.3,371.4L126.6,361.9L127.0,345.7L130.7,339.0L128.7,333.6L131.2,329.4L130.1,322.0L131.7,319.9L119.8,310.8L113.4,310.3L106.8,304.5L105.1,298.4L99.3,298.4Z", 178.3, 325.7], [10, "M0.0,345.9L12.6,342.1L33.5,332.7L28.6,324.3L28.1,318.1L29.5,309.9L33.5,304.3L40.3,303.1L45.6,297.1L67.5,297.9L71.0,289.9L76.1,292.2L85.7,292.2L97.1,298.5L104.3,298.1L105.7,299.2L106.8,304.5L113.4,310.3L119.8,310.8L131.7,319.9L130.1,322.0L131.2,329.4L128.7,333.6L130.7,339.0L127.0,345.7L126.6,361.9L122.3,371.4L140.8,396.8L115.2,421.5L90.3,396.4L71.4,381.2L30.3,357.3L26.4,357.0L24.9,355.2L6.5,347.2L0.5,347.5L0.0,345.9Z", 76.2, 356.1], [11, "M31.6,263.0L36.2,259.7L40.7,253.7L49.2,251.6L53.3,248.9L57.0,251.2L58.1,256.1L63.0,255.5L63.9,257.8L67.2,257.9L70.8,254.2L78.2,256.3L83.6,252.4L97.7,248.6L108.1,243.5L114.3,237.3L119.8,240.8L121.7,238.1L126.8,242.2L129.2,244.7L129.2,249.7L133.2,248.5L141.7,239.9L146.6,237.2L145.8,234.4L147.7,232.5L152.6,231.9L156.2,239.0L154.1,242.1L146.3,244.1L146.0,249.0L151.8,252.2L152.6,254.2L146.2,257.7L138.5,267.6L131.0,272.2L128.4,271.3L124.6,266.3L120.7,268.1L120.0,278.5L117.0,293.7L113.7,296.4L104.3,295.1L97.1,298.5L85.7,292.2L76.1,292.2L71.0,289.9L67.5,297.9L53.4,296.7L46.3,287.2L48.4,285.9L31.6,263.0Z", 86.8, 264.6], [12, "M1.6,221.3L4.4,217.6L8.8,216.6L14.2,211.3L18.1,200.8L27.8,209.9L35.6,212.4L43.8,217.9L55.0,220.8L62.4,220.7L66.3,223.1L78.4,223.7L86.0,218.5L92.4,222.6L97.8,220.0L103.5,222.0L112.3,217.5L119.9,218.3L125.8,215.7L143.6,219.2L146.1,218.2L146.1,221.8L147.6,223.3L153.0,221.8L154.9,222.8L151.6,226.8L152.6,231.9L146.8,233.0L145.7,234.8L146.6,237.2L141.7,239.9L132.8,248.7L129.2,249.7L129.2,244.7L121.7,238.1L119.8,240.8L114.3,237.3L105.1,245.0L83.6,252.4L78.2,256.3L70.8,254.2L67.2,257.9L63.9,257.8L63.0,255.5L58.1,256.1L57.0,251.2L53.3,248.9L49.2,251.6L40.7,253.7L36.2,259.7L31.3,263.1L19.3,248.0L17.8,239.7L11.1,230.0L8.5,226.9L2.7,224.6L1.6,221.3Z", 81.3, 232.4], [13, "M18.3,201.1L19.0,196.7L24.0,186.0L37.8,172.1L40.8,167.2L42.7,155.0L47.2,152.7L47.1,154.8L51.4,153.6L50.7,163.4L53.2,169.5L53.8,177.2L68.0,178.7L72.9,184.2L78.8,183.6L82.6,186.4L87.9,183.4L100.0,183.5L100.7,192.6L113.1,190.6L111.6,194.9L112.9,196.1L110.0,200.8L113.0,204.4L117.1,202.0L118.5,197.3L121.7,194.2L122.9,203.5L125.4,203.0L128.0,204.6L128.3,202.6L129.6,202.4L135.8,207.2L142.9,207.9L146.1,218.2L143.6,219.2L125.5,215.7L119.9,218.3L112.3,217.5L103.5,222.0L97.8,220.0L92.4,222.6L86.0,218.5L78.4,223.7L66.3,223.1L62.4,220.7L55.0,220.8L43.8,217.9L35.6,212.4L27.8,209.9L18.3,201.1Z", 61.6, 188.5], [14, "M62.1,89.6L66.9,91.5L69.8,95.8L71.1,102.0L75.4,105.6L80.8,106.9L87.2,113.5L92.1,114.3L95.7,122.7L99.7,124.6L101.3,128.2L104.7,129.7L111.4,137.4L112.3,147.9L120.0,144.7L137.4,158.4L132.1,163.1L130.0,168.6L133.6,172.7L133.3,175.4L134.6,177.9L132.2,178.9L136.9,184.9L137.4,190.7L138.8,192.0L137.9,192.8L139.2,192.5L135.1,199.9L133.9,205.4L129.6,202.4L128.3,202.6L128.0,204.6L125.4,203.0L122.9,203.5L121.7,194.2L118.5,197.3L117.1,202.0L113.0,204.4L110.0,200.8L112.9,196.1L111.6,194.9L113.1,190.6L100.7,192.6L99.8,189.0L100.5,184.3L99.6,183.4L87.9,183.4L82.6,186.4L78.8,183.6L72.9,184.2L68.0,178.7L53.8,177.2L53.2,169.5L50.7,163.4L51.4,153.6L47.1,154.8L47.2,152.7L40.6,153.2L38.6,151.2L34.9,153.0L31.4,148.9L26.5,150.5L21.9,149.9L21.7,148.5L18.5,147.4L19.6,144.0L19.0,142.3L13.6,145.5L9.4,145.3L11.3,140.1L7.6,133.2L7.5,126.7L5.3,123.1L6.4,114.0L5.5,106.9L18.3,105.8L16.7,100.7L18.4,95.8L19.1,87.7L27.1,92.2L38.4,94.9L42.3,94.7L49.0,90.3L62.1,89.6Z", 65.5, 146.5], [15, "M29.8,18.9L32.7,9.4L32.0,4.6L37.6,3.1L39.6,5.2L41.9,3.5L42.5,5.1L46.8,0.0L53.2,4.7L54.2,3.1L55.4,4.0L55.6,9.4L58.9,10.0L60.7,13.2L65.9,16.0L64.8,22.0L66.4,24.8L57.8,22.4L52.8,23.0L48.3,28.5L47.0,32.5L42.1,25.5L38.1,26.0L35.9,22.8L32.8,26.6L30.6,24.7L29.8,18.9ZM16.7,75.9L18.1,73.4L16.7,70.5L25.2,68.1L40.1,74.7L38.2,69.6L41.1,68.7L47.3,70.9L52.0,61.5L56.4,57.3L52.9,47.5L55.9,46.1L56.0,43.5L60.0,46.1L62.8,41.9L66.5,41.0L68.9,37.7L68.3,34.4L70.4,31.9L79.4,33.8L80.2,37.2L82.1,35.9L86.1,37.6L87.6,34.9L91.5,34.5L97.0,37.2L98.7,39.7L101.2,39.6L102.2,42.9L100.8,47.9L96.3,48.7L97.6,50.1L94.5,51.9L89.5,52.5L87.9,68.7L87.9,70.0L89.3,70.0L89.4,74.0L95.8,74.1L100.8,83.6L101.0,86.9L102.4,86.1L109.4,90.8L110.3,93.6L121.4,95.2L122.6,96.2L122.0,98.8L124.7,100.3L124.8,96.0L122.3,92.7L121.9,89.6L119.0,89.4L115.0,84.9L113.2,76.5L108.6,70.4L111.6,70.2L115.3,75.9L120.5,74.5L124.4,76.7L125.6,83.4L136.0,81.7L139.8,85.8L142.9,76.5L140.3,70.6L147.2,68.6L159.3,68.1L159.4,65.3L157.4,61.3L155.9,60.8L154.9,57.4L160.4,55.6L163.1,62.1L166.7,66.0L167.5,72.4L168.6,72.5L168.4,64.5L173.5,61.9L179.7,61.1L185.4,63.8L187.6,59.3L192.3,65.9L193.5,60.0L199.6,54.9L201.7,58.6L199.8,59.9L196.3,73.1L197.6,74.6L205.3,75.6L207.3,78.3L203.5,83.1L199.4,82.4L196.9,78.2L192.6,82.2L182.1,86.4L181.8,88.7L185.0,94.9L183.2,95.9L179.9,93.3L178.9,94.8L183.9,101.1L183.4,106.6L181.4,111.6L173.7,115.9L180.1,120.0L181.0,124.3L177.1,127.6L169.3,126.2L168.3,128.7L174.7,139.3L167.8,149.4L172.9,151.2L173.8,153.6L171.0,157.1L163.9,157.3L164.7,161.5L171.3,166.4L172.5,169.3L170.3,171.7L163.0,172.9L162.1,174.1L162.7,177.8L161.3,179.7L156.5,176.8L149.7,177.5L146.4,180.4L145.0,185.3L143.7,185.6L142.5,180.8L141.2,181.1L140.8,179.3L135.4,180.5L133.3,175.4L133.6,172.7L130.0,168.6L132.1,163.1L137.4,158.4L120.0,144.7L112.3,147.9L111.7,138.0L108.3,133.5L101.3,128.2L99.3,124.3L95.7,122.7L92.1,114.3L87.2,113.5L80.8,106.9L75.7,105.8L71.1,102.0L69.8,95.8L66.8,91.3L56.5,89.3L49.0,90.3L42.3,94.7L31.3,93.6L20.0,89.3L18.8,83.6L16.9,81.0L16.7,75.9Z", 132.7, 109.3]]};
+const COLORI={cs:'#c0392b',cd:'#1e3a8a',ce:'#6b46c1',m5:'#c99a06'};const ALTRI_COL=['#0e7490','#9d174d','#4d7c0f','#78350f','#475569'];
+const col=id=>COLORI[id]||ALTRI_COL[Math.abs([...id].reduce((a,c)=>a+c.charCodeAt(0),0))%ALTRI_COL.length];
+const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV'];
+let S, nuova=null, seq=0;
+const $=id=>document.getElementById(id);
+const fmt=(n,d=1)=>Number(n).toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* scelta elezione */
+$('elezione').innerHTML=Object.keys(ESEMPI).map(k=>`<option>${k}</option>`).join('')+'<option value="vuoto">Scenario vuoto</option>';
+$('mappa').innerHTML=MAPPA.m.map(([n,d,x,y])=>`<path d="${d}" data-m="${n}"><title>Municipio ${ROM[n-1]}</title></path><text x="${x}" y="${y}" text-anchor="middle" data-t="${n}">${ROM[n-1]}</text>`).join('');
+$('mappa').addEventListener('click',e=>{const m=e.target.dataset.m; if(m) carica('Municipio '+ROM[m-1]+' 2021');});
+$('campidoglio').onclick=()=>carica('Assemblea Capitolina 2021');
+$('elezione').onchange=e=>carica(e.target.value);
+function carica(k){
+  nuova=null;
+  if(k==='vuoto') S={titolo:'Scenario vuoto',seggi:48,turno:'b',eletto:'cs',altri:0,validi:null,coal:[{id:'cs',nome:'Centrosinistra',liste:[['Lista 1',30],['Lista 2',8]]},{id:'cd',nome:'Centrodestra',liste:[['Lista 3',28],['Lista 4',6]]},{id:'ce',nome:'Centro',liste:[['Lista 5',18]]},{id:'m5',nome:'M5S e civiche',liste:[['Lista 6',10]]}]};
+  else S=JSON.parse(JSON.stringify(ESEMPI[k]));
+  S.chiave=k; $('elezione').value=k;
+  const mm=/Municipio (\w+) /.exec(k), n=mm?ROM.indexOf(mm[1])+1:0;
+  document.querySelectorAll('#mappa path,#mappa text').forEach(el=>el.classList.toggle('sel',+(el.dataset.m||el.dataset.t)===n));
+  $('campidoglio').classList.toggle('off',k!=='Assemblea Capitolina 2021');
+  $('titoloEl').textContent=k==='vuoto'?'48 seggi. Per un municipio scegli un municipio sulla mappa e modifica le liste.':(S.seggi+' seggi · dati reali del '+k.slice(-4)+', che puoi modificare');
+  disegna(); calcola();
+}
+function disegna(){
+  $('turno').value=S.turno; $('altri').value=+(+S.altri).toFixed(2);
+  $('eletto').innerHTML=S.coal.map(c=>`<option value="${c.id}">${esc(c.nome)}</option>`).join(''); $('eletto').value=S.eletto;
+  const tutte=[];S.coal.forEach((c,i)=>c.liste.forEach((l,j)=>tutte.push([i,j,l[0]])));
+  $('coalizioni').innerHTML=S.coal.map((c,i)=>`<div class="coal" style="--c:${col(c.id)}"><div class="coal-top"><input value="${esc(c.nome)}" data-nome="${i}" aria-label="Nome coalizione"><span class="tot" id="tot${i}"></span></div>`+
+    c.liste.map((l,j)=>`<div class="lr"><input type="text" value="${esc(l[0])}" data-c="${i}" data-l="${j}" data-f="0" aria-label="Nome lista"><input type="number" min="0" step="0.1" value="${+(+l[1]).toFixed(2)}" data-c="${i}" data-l="${j}" data-f="1" aria-label="Percentuale"><button class="x" data-del="${i},${j}" title="Togli lista">×</button></div>`).join('')+
+    (nuova&&nuova.c===i?`<div class="nuova"><div class="riga"><input type="text" id="nNome" placeholder="Nome della nuova lista" style="flex:1"> <input type="number" id="nPerc" value="3" min="0.1" step="0.1" style="width:5rem"> %</div>
+      <div class="riga"><label>I voti arrivano <select id="nFonte"><option value="coal">dagli alleati della coalizione</option><option value="tutti">da tutte le liste, in proporzione</option><option value="lista">da una lista precisa</option><option value="ast">da chi non ha votato</option></select></label>
+      <select id="nLista" style="display:none">${tutte.map(([a,b,n])=>`<option value="${a},${b}">${esc(n)}</option>`).join('')}</select></div>
+      <button class="ok" id="nOk">Aggiungi</button> <button class="piccolo" id="nAnn">annulla</button></div>`:`<button class="piccolo" data-add="${i}">+ lista</button>`)+
+    (S.coal.length>2?` · <button class="piccolo" data-delc="${i}">togli coalizione</button>`:'')+`</div>`).join('');
+  if(nuova){const f=$('nFonte');f.onchange=()=>{$('nLista').style.display=f.value==='lista'?'':'none';};$('nNome').focus();}
+}
+function aggiungiLista(){
+  const nome=$('nNome').value.trim()||'Nuova lista', p=Math.max(0,parseFloat($('nPerc').value)||0), fonte=$('nFonte').value, c=S.coal[nuova.c];
+  const sorgenti=[]; // [riferimento lista, peso]
+  if(fonte==='coal') c.liste.forEach(l=>sorgenti.push(l));
+  if(fonte==='tutti') S.coal.forEach(k=>k.liste.forEach(l=>sorgenti.push(l)));
+  if(fonte==='lista'){const [a,b]=$('nLista').value.split(',');sorgenti.push(S.coal[a].liste[b]);}
+  let msg='';
+  if(fonte==='ast'){
+    const T=totale();
+    if(!(isFinite(p)&&p>0&&p<100&&T>0)){ S.msg='Con voti nuovi da chi non ha votato la quota deve essere maggiore di 0 e minore di 100, e lo scenario deve avere già dei voti. Nessuna modifica fatta.'; calcola(); return; }
+    const x=p/(100-p)*T; c.liste.push([nome,x]);
+    const k=100/(T+x); S.coal.forEach(q=>q.liste.forEach(l=>l[1]*=k)); S.altri*=k;
+    if(S.validi){msg=`Per arrivare al ${fmt(p)}% con voti nuovi servono circa ${Math.round(x/T*S.validi).toLocaleString('it-IT')} voti validi in più rispetto al ${S.chiave.slice(-4)}, cioè elettori che allora non avevano votato. Le altre liste restano con gli stessi voti, ma la loro percentuale scende.`;}
+  } else {
+    const disp=sorgenti.reduce((s,l)=>s+l[1],0)+(fonte==='tutti'?S.altri:0); const q=Math.min(p,disp); if(!disp) return;
+    sorgenti.forEach(l=>l[1]-=q*l[1]/disp); if(fonte==='tutti') S.altri-=q*S.altri/disp;
+    c.liste.push([nome,q]); if(q<p) msg='La lista di partenza non aveva abbastanza voti: la nuova lista prende '+fmt(q)+'%.';
+  }
+  nuova=null; S.msg=msg; disegna(); calcola();
+}
+const totale=()=>S.coal.reduce((s,c)=>s+c.liste.reduce((a,l)=>a+(+l[1]||0),0),0)+(+S.altri||0);
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.f!==undefined){const l=S.coal[t.dataset.c].liste[t.dataset.l]; if(t.dataset.f==='1') l[1]=parseFloat(t.value)||0; else l[0]=t.value; S.msg=''; calcola();}
+  else if(t.dataset.nome!==undefined){S.coal[t.dataset.nome].nome=t.value; const o=$('eletto').options[t.dataset.nome]; if(o) o.textContent=t.value; calcola();}
+  else if(t.id==='altri'){S.altri=parseFloat(t.value)||0;calcola();}});
+document.addEventListener('change',e=>{const t=e.target; if(t.id==='turno'){S.turno=t.value;calcola();} if(t.id==='eletto'){S.eletto=t.value;calcola();}});
+document.addEventListener('click',e=>{const t=e.target;
+  if(t.dataset.add){nuova={c:+t.dataset.add};disegna();}
+  else if(t.id==='nOk') aggiungiLista(); else if(t.id==='nAnn'){nuova=null;disegna();}
+  else if(t.dataset.del){const [i,j]=t.dataset.del.split(',');S.coal[i].liste.splice(j,1);disegna();calcola();}
+  else if(t.dataset.delc){S.coal.splice(t.dataset.delc,1);if(!S.coal.find(c=>c.id===S.eletto))S.eletto=S.coal[0].id;disegna();calcola();}
+  else if(t.id==='addCoal'){seq++;S.coal.push({id:'n'+seq,nome:'Nuova coalizione',liste:[['Nuova lista',3]]});disegna();calcola();}});
+function calcola(){
+  const liste=[],coll={};
+  S.coal.forEach(c=>c.liste.forEach((l,j)=>{const nome=c.id+'#'+j; liste.push({nome,voti:Math.max(0,l[1])*1000,lab:l[0],c:c.id}); coll[nome]=c.id;}));
+  if(S.altri>0){const Vt=liste.reduce((s,l)=>s+l.voti,0)+S.altri*1000, n=Math.ceil(S.altri*1000/(0.029*Vt)); for(let k=0;k<n;k++) liste.push({nome:'__altri'+k,voti:S.altri*1000/n});} // candidati minori: ognuno sotto il 3%, nessun collegamento
+  const tot=totale();
+  S.coal.forEach((c,i)=>{const v=c.liste.reduce((s,l)=>s+(+l[1]||0),0); const el=$('tot'+i); if(el) el.textContent=fmt(v/(tot||1)*100)+'%';});
+  const so=$('somma'); so.innerHTML='Totale inserito: '+fmt(tot)+'%'+(Math.abs(tot-100)>0.5?' — nel calcolo le percentuali vengono riportate a 100.':'')+(S.msg?`<div class="avviso">${S.msg}</div>`:''); so.className='somma'+(Math.abs(tot-100)>0.5?' ko':'');
+  $('labCarica').textContent=S.seggi===24?'Il presidente':'Il sindaco';
+  const votiCoal=S.coal.reduce((s,c)=>s+c.liste.reduce((a,l)=>a+Math.max(0,+l[1]||0),0),0);
+  if(!(votiCoal>0)){ // niente da ripartire: svuota il risultato
+    ['tab','leg','passi','vaiSoglie'].forEach(id=>$(id).innerHTML=''); emiciclo([],S.seggi);
+    $('verdetto').innerHTML='<b>Nessun seggio da ripartire.</b> Inserisci almeno una lista con una percentuale maggiore di zero.'; return; }
+  const r=calcolaSeggi({liste,collegamenti:coll,numSeggi:S.seggi,eletto:S.eletto,candidatiGruppo:S.coal.map(c=>c.id),ballottaggio:S.turno==='b'});
+  const V=liste.reduce((s,l)=>s+l.voti,0), nomeC=id=>(S.coal.find(c=>c.id===id)||{}).nome||id;
+  let h='';
+  S.coal.forEach(c=>{
+    liste.filter(l=>l.c===c.id).forEach(l=>{const s=r.perLista[l.nome]||0; h+=`<tr class="${s?'':'zero'}"><td><span class="dot" style="--c:${col(c.id)}"></span>${esc(l.lab)}</td><td class="n">${fmt(l.voti/V*100)}</td><td class="n"><b>${s}</b></td></tr>`;});
+    if(r.deduzioni.includes(c.id)) h+=`<tr class="cand"><td><span class="dot" style="--c:${col(c.id)}"></span>Candidato ${S.seggi===24?'presidente':'sindaco'} sconfitto · ${esc(c.nome)}</td><td class="n"></td><td class="n"><b>1</b></td></tr>`;
+  });
+  $('tab').innerHTML=h;
+  const sq=[]; S.coal.forEach(c=>{for(let k=0;k<(r.seggiGruppo[c.id]||0);k++) sq.push(c.id);}); emiciclo(sq,S.seggi);
+  $('leg').innerHTML=S.coal.map(c=>`<span style="--c:${col(c.id)}">${esc(c.nome)}: <b>${r.seggiGruppo[c.id]||0}</b></span>`).join('');
+  const gv=x=>liste.filter(l=>coll[l.nome]===x).reduce((s,l)=>s+l.voti,0)/V*100;
+  const pre=dhondtPre(liste,coll,S.seggi), es=r.seggiGruppo[S.eletto]||0;
+  $('verdetto').innerHTML=`<b>${esc(nomeC(S.eletto))}: ${es} seggi su ${S.seggi}</b>`+(es/S.seggi>0.5?', maggioranza in consiglio.':', senza maggioranza in consiglio.')+(r.premio?' Con il premio di maggioranza.':'');
+  const esclusi=S.coal.filter(c=>gv(c.id)<3).map(c=>c.nome);
+  const p=[];
+  p.push(`<b>Soglia del 3%</b>: ${esclusi.length?'restano fuori '+esclusi.map(esc).join(', ')+(S.altri>0?' e i candidati minori':''):(S.altri>0?'restano fuori solo i candidati minori':'tutte le coalizioni la superano')}.`);
+  p.push(`<b>Riparto D'Hondt preliminare</b>: `+S.coal.filter(c=>pre[c.id]!==undefined).map(c=>`${esc(c.nome)} ${pre[c.id]}`).join(' · ')+'.');
+  const g60=Math.ceil(0.6*S.seggi);
+  if(r.premio) p.push(`<b>Premio</b>: ${esc(nomeC(S.eletto))} aveva ${pre[S.eletto]} seggi, meno del 60%, e sale a ${g60}. Gli altri ${S.seggi-g60} vanno alle altre coalizioni con D'Hondt.`);
+  else {let why; if(pre[S.eletto]>=0.6*S.seggi) why='ha già almeno il 60% dei seggi'; else if(S.coal.some(c=>c.id!==S.eletto&&gv(c.id)>50)) why="un'altra coalizione ha superato il 50% dei voti"; else if(S.turno==='1'&&gv(S.eletto)<40) why='al primo turno le sue liste sono sotto il 40%'; else why='non ricorrono le condizioni';
+    p.push(`<b>Premio</b>: non scatta, perché ${esc(nomeC(S.eletto))} ${why}.`);}
+  if(r.deduzioni.length) p.push(`<b>Candidati sconfitti</b>: entrano in consiglio i candidati di ${r.deduzioni.map(nomeC).map(esc).join(', ')}; ogni seggio è tolto alla propria coalizione prima del riparto tra le liste.`);
+  p.push(`<b>Totale</b>: ${r.proclamati} consiglieri, più ${S.seggi===24?'il presidente del municipio':'il sindaco'}.`);
+  $('passi').innerHTML=p.map(x=>`<li>${x}</li>`).join('');
+  const org=/^(Municipio \w+|Assemblea Capitolina) 2021$/.exec(S.chiave||'');
+  $('vaiSoglie').innerHTML=org?`Chi entra dentro ogni lista dipende dalle preferenze: <a href="/soglie-preferenze-roma-comunali.html?organo=${encodeURIComponent(org[1])}&amp;anno=2021">quante preferenze sono servite · ${org[1]} 2021 →</a>`:`Chi entra dentro ogni lista dipende dalle preferenze: <a href="/soglie-preferenze-roma-comunali.html">quante preferenze servono a Roma →</a>`;
+}
+function verifica16(){
+  let ok=0; const ko=[];
+  for(const [k,e] of Object.entries(ESEMPI)){
+    const liste=[],coll={},att={};
+    e.coal.forEach(c=>c.liste.forEach((l,j)=>{const n=c.id+'#'+j; liste.push({nome:n,voti:l[1]*1000}); coll[n]=c.id; att[n]=l[2];}));
+    if(e.altri>0){const Vt=liste.reduce((s,l)=>s+l.voti,0)+e.altri*1000, n=Math.ceil(e.altri*1000/(0.029*Vt)); for(let q=0;q<n;q++) liste.push({nome:'__altri'+q,voti:e.altri*1000/n});}
+    const r=calcolaSeggi({liste,collegamenti:coll,numSeggi:e.seggi,eletto:e.eletto,candidatiGruppo:e.coal.map(c=>c.id),ballottaggio:true});
+    const bad=Object.keys(att).filter(n=>(r.perLista[n]||0)!==att[n]);
+    if(!bad.length && r.proclamati===e.seggi) ok++; else ko.push(k);
+  }
+  return {ok,tot:Object.keys(ESEMPI).length,ko};
+}
+window.verifica16=verifica16;
+$('btnVerifica').onclick=()=>{const v=verifica16(); $('esitoVerifica').innerHTML=v.ko.length?`<b>${v.ok} su ${v.tot}</b> uguali ai seggi assegnati. Diverse: ${v.ko.join(', ')}.`:`<b>✓ ${v.ok} elezioni su ${v.tot}</b>: per ogni lista, i seggi calcolati qui sono uguali a quelli assegnati nel 2021.`;};
+function dhondtPre(liste,coll,n){const V=liste.reduce((s,l)=>s+l.voti,0),g={};liste.forEach(l=>{const k=coll[l.nome];if(!k)return;g[k]=(g[k]||0)+l.voti;});const am={};for(const k in g)if(g[k]>=0.03*V)am[k]=g[k];return dhondt(am,n);}
+function emiciclo(seq,n){
+  const rows=n>30?4:3,R0=70,R1=190,pts=[],radii=[...Array(rows)].map((_,i)=>R0+(R1-R0)*i/(rows-1));
+  const L=radii.reduce((s,r)=>s+r,0);let left=n;const per=radii.map((r,i)=>{const k=i===rows-1?left:Math.round(n*r/L);left-=k;return k;});
+  radii.forEach((r,i)=>{for(let j=0;j<per[i];j++){const a=Math.PI*(1-(per[i]===1?.5:j/(per[i]-1)));pts.push({a,x:200+r*Math.cos(a),y:200-r*Math.sin(a)});}});
+  pts.sort((p,q)=>q.a-p.a);const rad=n>30?9:12;
+  $('emi').innerHTML=pts.map((p,i)=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${rad}" fill="${seq[i]?col(seq[i]):'#e5e7eb'}"/>`).join('')+`<text x="200" y="198" text-anchor="middle" font-family="system-ui,sans-serif" font-size="30" font-weight="700" fill="#1e3a5f">${n}</text><text x="200" y="212" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#6b7280">seggi</text>`;
+}
+carica('Assemblea Capitolina 2021');
+</script>
+</body>
+</html>
