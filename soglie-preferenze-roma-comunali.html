@@ -138,7 +138,7 @@
 
 <h2>Come leggere i numeri</h2>
   <ul>
-    <li><strong>Ultimo eletto:</strong> le preferenze del candidato che ha preso l'ultimo seggio assegnato alla lista. Per entrare serviva almeno quel numero, a parità di tutto il resto.</li>
+    <li><strong>Ultimo eletto:</strong> le preferenze del candidato che ha preso l'ultimo seggio assegnato alla lista. In questa simulazione occorre una preferenza in più dell'ultimo eletto, a parità di tutto il resto.</li>
     <li><strong>Primo non eletto:</strong> le preferenze del primo candidato rimasto fuori. Nelle liste senza seggi indica il candidato più votato.</li>
     <li>La soglia vale <strong>per quella lista in quell'elezione</strong>: con un'altra lista, o con compagni di lista più o meno forti, il numero cambia. I seggi di ogni lista dipendono dai voti di lista e dalla coalizione (premio di maggioranza al 60% dei seggi, metodo D'Hondt).</li>
     <li>Dopo l'elezione possono esserci <strong>surroghe</strong>: per esempio, nel 2021 un candidato sindaco non eletto ha rinunciato al seggio in Assemblea e al suo posto è entrato il primo dei non eletti di una lista collegata. Qui riportiamo i risultati della proclamazione.</li>
@@ -214,14 +214,15 @@ function scegli(o){ if(!orgs.includes(o)) return; org.value=o; anni(); }
 $('mappa').addEventListener('click',e=>{const m=e.target.dataset.m; if(m) scegli('Municipio '+ROM[m-1]);});
 $('campidoglio').onclick=()=>scegli('Assemblea Capitolina');
 [100,250,500,1000,2000,3000].forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=v.toLocaleString('it-IT');b.onclick=()=>{$('pref').value=v;prova();};$('rapidi').appendChild(b);});
-$('meno').onclick=()=>{$('pref').value=Math.max(0,(parseInt($('pref').value,10)||0)-50);prova();};
-$('piu').onclick=()=>{$('pref').value=(parseInt($('pref').value,10)||0)+50;prova();};
+function leggiPref(){const t=$('pref').value.trim(), n=Number(t); return (t!==''&&Number.isSafeInteger(n)&&n>=0)?n:null;} // interi non negativi; 1e3 = 1000
+$('meno').onclick=()=>{$('pref').value=Math.max(0,(leggiPref()??0)-50);prova();};
+$('piu').onclick=()=>{$('pref').value=(leggiPref()??0)+50;prova();};
 function evidenzia(){const m=/^Municipio (\w+)$/.exec(org.value),n=m?ROM.indexOf(m[1])+1:0;document.querySelectorAll('#mappa path,#mappa text').forEach(el=>el.classList.toggle('sel',+(el.dataset.m||el.dataset.t)===n));$('campidoglio').classList.toggle('sel',org.value==='Assemblea Capitolina');}
 prova=function(){
   evidenzia();
-  const n=parseInt($('pref').value,10), k=org.value+'|'+anno.value, T=D[k]||[], L=T.filter(r=>r[2]>0&&r[3]!=null).sort((a,b)=>a[3]-b[3]), Z=T.filter(r=>!r[2]);
+  const n=leggiPref(), k=org.value+'|'+anno.value, T=D[k]||[], L=T.filter(r=>r[2]>0&&r[3]!=null).sort((a,b)=>a[3]-b[3]), Z=T.filter(r=>!r[2]);
   const luogo=(org.value.startsWith('Assemblea')?"nell'":'nel ')+org.value+' (elezioni '+anno.value+')';
-  if(isNaN(n)){$('verdetto').innerHTML='';$('schede').innerHTML='';return;}
+  if(n===null){const v=$('verdetto'); v.className='verdetto no'; v.innerHTML=$('pref').value.trim()===''?'<p>Scrivi quante preferenze pensi di prendere.</p>':'<p>Scrivi un numero intero di preferenze, da 0 in su.</p>'; $('schede').innerHTML=''; $('zeroListe').innerHTML=''; $('zeroListe').hidden=true; return;}
   const ok=L.filter(r=>n>r[3]);
   const v=$('verdetto'); v.className='verdetto'+(ok.length?'':' no');
   v.innerHTML=ok.length
@@ -230,7 +231,7 @@ prova=function(){
   const max=Math.max(n,...L.map(r=>r[3]))*1.08||1;
   $('schede').innerHTML=L.map(r=>{const si=n>r[3], d=si?n-r[3]:r[3]-n+1;
     return `<div class="scheda${si?' si':''}"><h4>${esc(r[0])}<span class="seggi">${r[2]} ${r[2]===1?'seggio':'seggi'}</span></h4>
-      <div class="stato">${si?'✓ Eletto, con '+d.toLocaleString('it-IT')+' di margine':'Mancano '+d.toLocaleString('it-IT')+' preferenze'}</div>
+      <div class="stato">${si?'✓ Eletto, con '+d.toLocaleString('it-IT')+' di margine':(d===1?'Manca 1 preferenza':'Mancano '+d.toLocaleString('it-IT')+' preferenze')}</div>
       <div class="barra" title="La barra sono le tue preferenze; il segno scuro è l'ultimo eletto"><i style="width:${Math.min(100,n/max*100).toFixed(1)}%"></i><em style="left:${(r[3]/max*100).toFixed(1)}%"></em></div>
       <div class="dett"><span>ultimo eletto: <b>${r[3].toLocaleString('it-IT')}</b></span><span>primo non eletto: ${r[4]==null?'—':r[4].toLocaleString('it-IT')}</span></div></div>`;}).join('');
   $('zeroListe').innerHTML=Z.length?`<summary>Altre ${Z.length} liste non hanno avuto seggi: lì nessun numero di preferenze sarebbe bastato</summary><p>${Z.map(r=>esc(r[0])).join(' · ')}</p>`:'';
