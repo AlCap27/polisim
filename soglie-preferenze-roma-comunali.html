@@ -52,6 +52,40 @@
   .cta p { color:#d9e8dd; margin-bottom:1rem; } .cta a { display:inline-block; background:#fff; color:var(--green); padding:.7rem 1.4rem; border-radius:6px; text-decoration:none; font-family:-apple-system,system-ui,sans-serif; font-weight:600; }
   footer { border-top:1px solid var(--border); padding:2rem; text-align:center; font-family:-apple-system,system-ui,sans-serif; font-size:.82rem; color:var(--gray); } footer a { color:var(--gray); }
   @media (max-width:640px){ h1{font-size:2rem;} nav a{margin-left:0;margin-right:1rem;} main{padding:2rem 1rem 4rem;} table{font-size:.8rem;} td,th{padding:.45rem .5rem;} }
+
+  .strumento{background:#fff;border:1px solid var(--border);border-radius:16px;padding:1.6rem 1.8rem;margin:1.5rem 0 2rem;box-shadow:0 6px 24px rgba(30,58,95,.08);font-family:-apple-system,system-ui,'Segoe UI',sans-serif}
+  .domande{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1.6rem;align-items:start;margin-bottom:1.2rem}
+  @media (max-width:760px){.domande{grid-template-columns:minmax(0,1fr)}.strumento{padding:1.1rem}}
+  .passo{font-weight:700;color:var(--blue);font-size:1.05rem;margin:.2rem 0 .7rem}
+  .passo span{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--blue);color:#fff;font-size:.9rem;margin-right:.4rem}
+  #mappa{width:100%;max-width:340px;height:auto;display:block}
+  #mappa path{fill-rule:evenodd;fill:#e6edf5;stroke:#fff;stroke-width:1.4;cursor:pointer;transition:fill .15s}
+  #mappa path:hover{fill:#bcd0e6}#mappa path.sel{fill:#e8590c}
+  #mappa text{font-size:12px;font-weight:700;fill:#1e3a5f;pointer-events:none}#mappa text.sel{fill:#fff}
+  .camp{margin:.6rem 0 .4rem;border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:999px;padding:.4rem 1rem;font:inherit;font-weight:600;cursor:pointer}
+  .camp.sel{background:#e8590c;border-color:#e8590c;color:#fff}
+  .numero{display:flex;align-items:stretch;gap:.4rem;max-width:22rem}
+  .numero button{width:3.2rem;border:0;border-radius:10px;background:#eef2f7;color:var(--blue);font-size:1.6rem;cursor:pointer}
+  .numero input{flex:1;min-width:0;font:700 2.6rem/1 ui-monospace,Menlo,Consolas,monospace;text-align:center;color:#e8590c;border:2px solid #e8590c;border-radius:12px;padding:.3rem .4rem;background:#fff}
+  .rapidi{display:flex;flex-wrap:wrap;gap:.4rem;margin:.7rem 0 1rem}
+  .rapidi button{border:1px solid var(--border);background:#faf9f7;border-radius:999px;padding:.25rem .8rem;font:inherit;font-size:.85rem;cursor:pointer;color:var(--blue)}
+  .verdetto{border-radius:14px;padding:1rem 1.2rem;background:linear-gradient(135deg,#1a7f4b,#1a4a2a);color:#fff}
+  .verdetto.no{background:linear-gradient(135deg,#9a3412,#7c2d12)}
+  .verdetto big{display:block;font:800 2.6rem/1.05 -apple-system,system-ui,sans-serif;margin-bottom:.3rem}
+  .verdetto p{margin:0;font-size:.98rem;line-height:1.45}
+  #schede{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.8rem;margin:.4rem 0 1rem}
+  .scheda{border-radius:12px;padding:.8rem .9rem;border:1px solid var(--border);border-left:6px solid #cbd5e1;background:#fbfbfa}
+  .scheda.si{border-left-color:#1a7f4b;background:#f0faf4}
+  .scheda h4{margin:0 0 .35rem;font-size:.86rem;line-height:1.3;color:#1a1a1a}
+  .stato{font-weight:800;font-size:.95rem;margin-bottom:.45rem}
+  .si .stato{color:#1a7f4b}.scheda:not(.si) .stato{color:#9a3412}
+  .barra{position:relative;height:12px;border-radius:6px;background:#e5e7eb;margin:.2rem 0 .35rem}
+  .barra i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:#e8590c}
+  .si .barra i{background:#1a7f4b}
+  .barra em{position:absolute;top:-4px;bottom:-4px;width:3px;background:#1e3a5f;border-radius:2px}
+  .dett{font-size:.78rem;color:var(--gray);display:flex;justify-content:space-between;gap:.5rem}
+  .seggi{display:inline-block;font-size:.72rem;font-weight:700;background:#eef2f7;color:var(--blue);border-radius:999px;padding:.05rem .5rem;margin-left:.3rem;vertical-align:1px}
+  .zero-liste{font-size:.85rem;color:var(--gray);margin-bottom:.8rem}.zero-liste summary{cursor:pointer;color:var(--blue)}
 </style>
 </head>
 <body>
@@ -63,16 +97,34 @@
   <h1>Quante preferenze servono per essere eletti a Roma?</h1>
   <p class="subtitle">Non esiste un numero fisso: dipende da quanti seggi prende la tua lista e da quante preferenze prendono i tuoi compagni di lista. Ma le elezioni passate dicono molto. Qui trovi, lista per lista, quante preferenze aveva l'ultimo eletto e quante il primo dei non eletti, all'Assemblea Capitolina e nei 15 municipi.</p>
 
-  <div class="prova">
-    <h2 style="margin-top:0;border:0;color:#fff">Quante preferenze pensi di prendere?</h2>
-    <div class="scelta">
-      <label>Organo <select id="org"></select></label>
-      <label>Anno <select id="anno"></select></label>
-      <label>Preferenze <input id="pref" type="number" min="0" step="1" value="500"></label>
+  <section class="strumento">
+    <div class="domande">
+      <div>
+        <p class="passo"><span>1</span> Dove ti candidi?</p>
+        <svg id="mappa" viewBox="0 0 400 422" role="img" aria-label="Mappa dei municipi di Roma: clicca il tuo municipio"></svg>
+        <button type="button" class="camp" id="campidoglio">Assemblea Capitolina</button>
+        <div class="scelta">
+          <label>Consiglio <select id="org"></select></label>
+          <label>Elezione <select id="anno"></select></label>
+        </div>
+      </div>
+      <div>
+        <p class="passo"><span>2</span> Quante preferenze pensi di prendere?</p>
+        <div class="numero">
+          <button type="button" id="meno" aria-label="Meno 50">−</button>
+          <input id="pref" type="number" min="0" step="1" value="500" inputmode="numeric" aria-label="Preferenze">
+          <button type="button" id="piu" aria-label="Più 50">+</button>
+        </div>
+        <div class="rapidi" id="rapidi"></div>
+        <div class="verdetto" id="verdetto"></div>
+      </div>
     </div>
-    <p id="esito"></p>
-    <p class="nota" style="color:#d9e8dd;margin:0">Confronto ipotetico con l'ultimo eletto di ogni lista, in quell'elezione: non tiene conto di come sarebbero cambiati i seggi e le preferenze degli altri.</p>
-  </div>
+    <p class="passo"><span>3</span> Lista per lista: con quel numero saresti entrato?</p>
+    <div id="schede"></div>
+    <details class="zero-liste" id="zeroListe"></details>
+    <p class="nota">Confronto ipotetico con l'ultimo eletto di ogni lista in quell'elezione: non tiene conto di come sarebbero cambiati i seggi e le preferenze degli altri. Le preferenze dipendono dal tuo nome e dal lavoro sul territorio; i seggi della lista dai voti di tutti.</p>
+    <p id="esito" hidden></p>
+  </section>
 
   <div class="cifre">
     <div class="cifra"><b id="c1">–</b><span id="c1t"></span></div>
@@ -80,13 +132,13 @@
     <div class="cifra"><b id="c3">–</b><span id="c3t"></span></div>
   </div>
 
-  <h2 id="titolotab">Lista per lista</h2>
+  <h2 id="titolotab">Tutti i numeri, lista per lista</h2>
 <div id="tab"></div>
   <p class="nota" id="stato"></p>
 
 <h2>Come leggere i numeri</h2>
   <ul>
-    <li><strong>Ultimo eletto:</strong> le preferenze del candidato che ha preso l'ultimo seggio assegnato alla lista. Per entrare serviva almeno quel numero, a parità di tutto il resto.</li>
+    <li><strong>Ultimo eletto:</strong> le preferenze del candidato che ha preso l'ultimo seggio assegnato alla lista. In questa simulazione occorre una preferenza in più dell'ultimo eletto, a parità di tutto il resto.</li>
     <li><strong>Primo non eletto:</strong> le preferenze del primo candidato rimasto fuori. Nelle liste senza seggi indica il candidato più votato.</li>
     <li>La soglia vale <strong>per quella lista in quell'elezione</strong>: con un'altra lista, o con compagni di lista più o meno forti, il numero cambia. I seggi di ogni lista dipendono dai voti di lista e dalla coalizione (premio di maggioranza al 60% dei seggi, metodo D'Hondt).</li>
     <li>Dopo l'elezione possono esserci <strong>surroghe</strong>: per esempio, nel 2021 un candidato sindaco non eletto ha rinunciato al seggio in Assemblea e al suo posto è entrato il primo dei non eletti di una lista collegata. Qui riportiamo i risultati della proclamazione.</li>
@@ -153,6 +205,38 @@ function prova(){
     ? 'Con <b>'+n.toLocaleString('it-IT')+'</b> preferenze avresti superato l\'ultimo eletto in <b>'+ok.length+' liste su '+L.length+'</b> che hanno avuto seggi ('+org.value+', '+anno.value+'): '+ok.map(r=>r[0].replace(/</g,'&lt;')).join('; ')+'.'
     : 'Con '+n.toLocaleString('it-IT')+' preferenze non avresti superato l\'ultimo eletto in nessuna delle '+L.length+' liste con seggi ('+org.value+', '+anno.value+').';
 }
+
+/* ===== nuovo strumento ===== */
+const MAPPA={"w": 400, "h": 422, "m": [[1, "M132.2,178.9L134.6,177.9L135.4,180.5L140.8,179.3L141.2,181.1L142.5,180.8L143.7,185.6L151.3,190.1L152.9,199.0L158.7,197.2L161.4,201.5L167.5,198.9L173.9,201.3L177.5,210.5L180.8,214.7L180.5,216.1L183.1,217.7L170.1,223.4L173.2,230.1L171.9,231.2L172.2,233.5L159.6,231.9L158.9,228.4L152.7,231.9L151.6,226.8L154.9,222.8L153.0,221.8L147.6,223.3L146.1,221.8L144.1,209.3L142.0,207.6L144.1,206.7L143.7,203.3L142.3,201.8L139.0,202.7L135.8,207.2L133.9,205.4L135.1,199.9L139.2,192.5L137.9,192.8L138.8,192.0L137.4,190.7L136.9,184.9L132.2,178.9Z", 159.9, 206.1], [2, "M144.9,184.1L146.4,180.4L149.7,177.5L156.5,176.8L161.3,179.7L162.7,177.5L162.1,173.9L163.4,172.6L171.1,171.3L175.0,174.9L179.1,171.2L184.4,175.1L185.0,179.0L189.1,183.0L188.3,191.7L191.7,199.1L192.5,204.4L189.0,213.4L181.2,214.5L177.5,210.5L173.9,201.3L170.2,199.0L166.4,199.0L161.4,201.5L158.7,197.2L152.9,199.0L151.7,190.9L146.5,187.9L144.9,184.1Z", 170.9, 194.4], [3, "M163.8,158.2L164.8,156.6L171.0,157.1L173.8,153.6L172.9,151.2L167.8,149.4L174.7,139.3L168.3,128.7L169.3,126.2L177.1,127.6L181.0,124.3L180.1,120.0L173.7,115.9L181.4,111.6L183.4,106.6L183.9,101.1L178.9,94.8L179.9,93.3L183.2,95.9L185.0,94.9L181.8,88.7L182.1,86.4L192.6,82.2L196.9,78.2L201.3,83.2L204.3,82.8L207.0,79.3L206.3,76.1L197.6,74.6L196.3,73.1L200.5,58.8L204.1,58.6L207.7,55.3L211.3,54.8L211.3,63.4L214.1,65.3L214.0,68.1L216.7,71.3L221.2,74.2L222.3,73.5L222.3,76.7L224.5,81.8L240.2,94.8L245.3,96.3L243.8,98.8L243.6,104.4L239.1,103.3L236.5,105.1L237.9,105.3L238.2,108.7L240.1,108.9L240.8,111.7L238.0,111.6L237.0,112.8L237.8,117.8L232.8,120.3L236.4,125.0L247.3,130.2L243.5,146.5L221.3,159.4L217.5,162.6L214.6,167.4L199.6,175.8L197.5,175.6L196.0,180.2L198.9,182.6L198.2,184.8L196.6,185.6L192.2,183.3L189.9,184.6L185.0,179.0L184.4,175.1L179.1,171.2L175.6,174.8L172.1,173.2L171.1,171.3L172.3,167.6L164.7,161.5L163.8,158.2Z", 206.6, 120.2], [4, "M188.0,188.8L189.3,183.7L193.4,183.5L196.6,185.6L198.6,184.6L198.6,182.1L196.0,180.2L197.5,175.6L199.6,175.8L214.6,167.4L217.5,162.6L221.6,159.3L231.5,154.3L236.8,149.4L244.6,146.4L248.3,150.6L248.4,154.2L251.5,156.4L257.9,158.7L263.3,158.5L262.3,163.0L262.9,165.9L265.0,166.3L264.4,172.1L271.7,171.4L270.4,177.0L271.4,181.1L276.0,181.0L279.3,183.8L279.1,185.0L277.1,182.8L274.4,183.1L277.5,186.0L277.4,188.4L271.3,191.1L269.5,188.9L263.4,188.3L260.2,190.7L256.4,189.0L254.9,190.8L250.8,188.5L248.7,192.3L247.1,191.5L248.4,188.9L245.9,188.4L235.6,195.3L223.9,199.2L225.0,203.9L189.0,213.4L192.5,202.8L188.0,188.8Z", 233.7, 178.6], [5, "M180.3,214.1L185.0,214.5L225.0,203.9L223.9,199.2L235.6,195.3L242.6,190.5L245.4,195.9L244.8,216.9L239.9,229.4L228.6,231.5L227.6,235.8L215.8,230.8L214.5,236.2L215.4,240.7L203.0,236.6L201.3,239.3L199.2,238.8L193.1,224.4L180.3,214.1Z", 213.6, 215.7], [6, "M214.5,237.1L215.8,230.8L227.6,235.8L228.6,231.5L239.9,229.4L244.9,216.2L245.4,195.9L242.6,190.5L243.9,189.4L247.9,188.5L247.1,191.5L248.7,192.3L250.8,188.5L254.9,190.8L256.4,189.0L260.8,190.6L263.4,188.3L269.5,188.9L272.1,190.9L277.4,188.4L277.5,186.0L274.9,184.5L274.4,183.1L277.1,182.8L280.3,185.3L281.7,184.2L281.4,181.1L283.7,179.7L288.4,181.8L291.1,177.1L294.1,177.1L295.1,179.7L299.9,175.5L304.3,180.4L306.0,179.3L306.5,180.9L310.7,182.5L312.6,181.3L317.1,184.4L319.7,180.1L322.5,179.4L328.8,182.3L334.2,189.4L335.9,186.4L338.9,185.4L340.1,186.6L339.9,184.4L342.8,185.1L345.9,182.8L350.7,187.5L368.6,192.9L368.2,200.3L363.7,199.7L361.4,203.8L373.3,209.6L376.5,213.6L382.1,216.8L385.5,216.5L386.7,214.1L388.5,215.3L391.8,214.1L393.2,216.4L391.8,218.1L395.7,218.7L396.5,221.1L392.2,226.5L400.0,231.4L399.3,233.2L394.5,232.1L395.8,233.0L393.9,234.5L394.0,236.5L391.0,235.5L389.2,232.6L378.3,225.4L365.1,208.5L354.9,203.5L348.9,198.0L326.3,210.1L323.3,208.5L323.3,214.1L317.9,220.0L309.5,219.9L302.7,216.7L302.7,218.0L297.9,216.4L299.2,219.0L299.1,223.5L301.9,229.8L303.1,238.1L309.4,243.4L312.3,243.7L312.9,246.4L317.2,249.7L318.8,252.8L321.5,253.6L323.3,258.1L324.2,257.9L325.0,265.0L326.9,267.6L316.7,271.5L315.4,262.6L311.8,262.1L310.0,259.4L304.5,265.6L303.2,260.7L300.6,257.8L297.6,258.0L298.3,262.5L296.4,260.7L295.1,256.4L291.2,254.9L290.3,256.0L292.9,257.1L293.3,259.7L291.7,259.9L290.8,257.0L289.3,261.1L288.2,261.1L288.7,252.7L284.2,249.6L279.7,252.9L277.1,250.0L269.9,249.4L276.4,256.3L275.2,257.6L276.3,260.3L274.0,259.6L268.2,251.3L267.4,252.8L269.0,255.7L267.8,260.8L269.8,266.3L220.9,242.7L214.5,237.1Z", 270.9, 222.3], [7, "M170.1,224.4L182.3,218.8L183.1,217.7L180.5,216.1L180.8,214.7L193.1,224.4L199.2,238.8L201.3,239.3L203.0,236.6L215.2,240.8L214.5,237.8L215.5,238.1L220.9,242.7L269.8,266.3L269.4,267.5L264.2,265.3L263.1,267.4L260.0,267.9L265.6,273.1L268.5,272.8L270.4,275.4L272.7,274.5L274.5,279.0L273.2,279.8L268.6,280.9L263.6,275.3L260.9,275.1L255.2,269.9L253.5,272.1L255.1,273.5L251.8,276.2L260.0,285.9L259.0,291.6L269.6,297.8L268.7,298.2L269.7,301.6L264.7,300.3L264.0,297.4L262.1,298.3L263.2,297.0L262.6,296.4L261.5,298.3L259.7,297.9L258.5,294.5L256.4,294.0L257.4,293.1L254.2,292.1L255.5,290.7L254.8,289.8L250.7,287.3L249.9,287.0L250.4,290.5L248.1,287.9L247.8,289.8L246.1,290.8L243.3,287.5L238.3,287.9L229.9,276.8L226.4,276.3L224.9,277.4L231.2,284.6L227.9,287.2L231.8,294.8L234.9,297.2L231.6,301.4L233.9,302.6L232.8,304.5L204.2,263.7L200.4,260.5L197.7,262.2L196.4,261.2L195.5,258.5L196.6,257.0L195.4,255.9L200.8,252.8L202.5,254.5L202.6,251.1L195.6,246.4L191.3,239.0L172.6,235.4L172.7,227.7L170.1,224.4Z", 225.8, 259.5], [8, "M145.5,247.3L147.2,243.1L155.8,240.7L156.0,238.2L152.7,231.9L158.9,228.4L159.6,231.9L172.2,233.5L172.6,235.4L191.3,239.0L195.4,246.2L203.3,252.1L202.5,254.5L200.8,252.8L195.4,255.9L196.6,257.0L195.5,258.5L196.4,261.2L197.7,262.2L200.4,260.5L204.2,263.7L232.8,304.5L229.0,307.3L227.7,319.2L224.1,319.4L220.6,314.0L213.8,310.0L211.2,310.5L208.2,306.5L199.3,303.2L193.6,298.9L194.0,292.1L185.5,281.7L182.6,271.6L162.9,272.7L157.5,270.5L158.7,262.7L157.4,254.8L155.6,255.1L155.0,253.1L153.8,254.8L152.5,254.2L152.1,252.4L146.5,249.4L145.5,247.3Z", 198.9, 277.2], [9, "M99.3,298.4L104.3,295.1L111.3,296.6L116.6,294.6L120.0,278.5L120.1,269.7L121.8,266.7L124.6,266.3L128.9,271.7L132.5,271.9L139.6,266.5L146.8,257.2L153.8,254.8L155.0,253.1L158.5,257.2L158.6,266.8L157.5,270.5L162.9,272.7L182.6,271.6L185.5,281.7L194.0,292.1L193.6,298.9L199.3,303.2L208.2,306.5L211.2,310.5L213.8,310.0L220.6,314.0L224.1,319.4L227.7,319.2L224.8,329.7L233.3,330.3L232.1,333.5L222.4,334.0L228.8,339.5L225.6,346.4L231.1,345.8L235.2,347.3L234.6,350.3L230.6,353.0L231.4,355.0L233.2,355.1L233.5,358.9L229.3,357.5L229.7,359.9L231.0,363.5L235.7,364.1L236.3,367.2L235.0,367.5L237.8,371.7L237.3,374.0L238.2,375.5L243.8,373.2L237.5,380.8L239.0,383.0L236.2,387.3L237.5,389.0L235.4,390.0L230.2,386.3L225.9,380.7L219.2,368.7L214.4,371.4L204.0,371.7L196.4,380.6L193.8,381.4L194.4,382.6L186.5,384.8L179.8,392.0L176.8,393.0L168.1,387.3L146.5,393.7L140.8,396.8L122.3,371.4L126.6,361.9L127.0,345.7L130.7,339.0L128.7,333.6L131.2,329.4L130.1,322.0L131.7,319.9L119.8,310.8L113.4,310.3L106.8,304.5L105.1,298.4L99.3,298.4Z", 178.3, 325.7], [10, "M0.0,345.9L12.6,342.1L33.5,332.7L28.6,324.3L28.1,318.1L29.5,309.9L33.5,304.3L40.3,303.1L45.6,297.1L67.5,297.9L71.0,289.9L76.1,292.2L85.7,292.2L97.1,298.5L104.3,298.1L105.7,299.2L106.8,304.5L113.4,310.3L119.8,310.8L131.7,319.9L130.1,322.0L131.2,329.4L128.7,333.6L130.7,339.0L127.0,345.7L126.6,361.9L122.3,371.4L140.8,396.8L115.2,421.5L90.3,396.4L71.4,381.2L30.3,357.3L26.4,357.0L24.9,355.2L6.5,347.2L0.5,347.5L0.0,345.9Z", 76.2, 356.1], [11, "M31.6,263.0L36.2,259.7L40.7,253.7L49.2,251.6L53.3,248.9L57.0,251.2L58.1,256.1L63.0,255.5L63.9,257.8L67.2,257.9L70.8,254.2L78.2,256.3L83.6,252.4L97.7,248.6L108.1,243.5L114.3,237.3L119.8,240.8L121.7,238.1L126.8,242.2L129.2,244.7L129.2,249.7L133.2,248.5L141.7,239.9L146.6,237.2L145.8,234.4L147.7,232.5L152.6,231.9L156.2,239.0L154.1,242.1L146.3,244.1L146.0,249.0L151.8,252.2L152.6,254.2L146.2,257.7L138.5,267.6L131.0,272.2L128.4,271.3L124.6,266.3L120.7,268.1L120.0,278.5L117.0,293.7L113.7,296.4L104.3,295.1L97.1,298.5L85.7,292.2L76.1,292.2L71.0,289.9L67.5,297.9L53.4,296.7L46.3,287.2L48.4,285.9L31.6,263.0Z", 86.8, 264.6], [12, "M1.6,221.3L4.4,217.6L8.8,216.6L14.2,211.3L18.1,200.8L27.8,209.9L35.6,212.4L43.8,217.9L55.0,220.8L62.4,220.7L66.3,223.1L78.4,223.7L86.0,218.5L92.4,222.6L97.8,220.0L103.5,222.0L112.3,217.5L119.9,218.3L125.8,215.7L143.6,219.2L146.1,218.2L146.1,221.8L147.6,223.3L153.0,221.8L154.9,222.8L151.6,226.8L152.6,231.9L146.8,233.0L145.7,234.8L146.6,237.2L141.7,239.9L132.8,248.7L129.2,249.7L129.2,244.7L121.7,238.1L119.8,240.8L114.3,237.3L105.1,245.0L83.6,252.4L78.2,256.3L70.8,254.2L67.2,257.9L63.9,257.8L63.0,255.5L58.1,256.1L57.0,251.2L53.3,248.9L49.2,251.6L40.7,253.7L36.2,259.7L31.3,263.1L19.3,248.0L17.8,239.7L11.1,230.0L8.5,226.9L2.7,224.6L1.6,221.3Z", 81.3, 232.4], [13, "M18.3,201.1L19.0,196.7L24.0,186.0L37.8,172.1L40.8,167.2L42.7,155.0L47.2,152.7L47.1,154.8L51.4,153.6L50.7,163.4L53.2,169.5L53.8,177.2L68.0,178.7L72.9,184.2L78.8,183.6L82.6,186.4L87.9,183.4L100.0,183.5L100.7,192.6L113.1,190.6L111.6,194.9L112.9,196.1L110.0,200.8L113.0,204.4L117.1,202.0L118.5,197.3L121.7,194.2L122.9,203.5L125.4,203.0L128.0,204.6L128.3,202.6L129.6,202.4L135.8,207.2L142.9,207.9L146.1,218.2L143.6,219.2L125.5,215.7L119.9,218.3L112.3,217.5L103.5,222.0L97.8,220.0L92.4,222.6L86.0,218.5L78.4,223.7L66.3,223.1L62.4,220.7L55.0,220.8L43.8,217.9L35.6,212.4L27.8,209.9L18.3,201.1Z", 61.6, 188.5], [14, "M62.1,89.6L66.9,91.5L69.8,95.8L71.1,102.0L75.4,105.6L80.8,106.9L87.2,113.5L92.1,114.3L95.7,122.7L99.7,124.6L101.3,128.2L104.7,129.7L111.4,137.4L112.3,147.9L120.0,144.7L137.4,158.4L132.1,163.1L130.0,168.6L133.6,172.7L133.3,175.4L134.6,177.9L132.2,178.9L136.9,184.9L137.4,190.7L138.8,192.0L137.9,192.8L139.2,192.5L135.1,199.9L133.9,205.4L129.6,202.4L128.3,202.6L128.0,204.6L125.4,203.0L122.9,203.5L121.7,194.2L118.5,197.3L117.1,202.0L113.0,204.4L110.0,200.8L112.9,196.1L111.6,194.9L113.1,190.6L100.7,192.6L99.8,189.0L100.5,184.3L99.6,183.4L87.9,183.4L82.6,186.4L78.8,183.6L72.9,184.2L68.0,178.7L53.8,177.2L53.2,169.5L50.7,163.4L51.4,153.6L47.1,154.8L47.2,152.7L40.6,153.2L38.6,151.2L34.9,153.0L31.4,148.9L26.5,150.5L21.9,149.9L21.7,148.5L18.5,147.4L19.6,144.0L19.0,142.3L13.6,145.5L9.4,145.3L11.3,140.1L7.6,133.2L7.5,126.7L5.3,123.1L6.4,114.0L5.5,106.9L18.3,105.8L16.7,100.7L18.4,95.8L19.1,87.7L27.1,92.2L38.4,94.9L42.3,94.7L49.0,90.3L62.1,89.6Z", 65.5, 146.5], [15, "M29.8,18.9L32.7,9.4L32.0,4.6L37.6,3.1L39.6,5.2L41.9,3.5L42.5,5.1L46.8,0.0L53.2,4.7L54.2,3.1L55.4,4.0L55.6,9.4L58.9,10.0L60.7,13.2L65.9,16.0L64.8,22.0L66.4,24.8L57.8,22.4L52.8,23.0L48.3,28.5L47.0,32.5L42.1,25.5L38.1,26.0L35.9,22.8L32.8,26.6L30.6,24.7L29.8,18.9ZM16.7,75.9L18.1,73.4L16.7,70.5L25.2,68.1L40.1,74.7L38.2,69.6L41.1,68.7L47.3,70.9L52.0,61.5L56.4,57.3L52.9,47.5L55.9,46.1L56.0,43.5L60.0,46.1L62.8,41.9L66.5,41.0L68.9,37.7L68.3,34.4L70.4,31.9L79.4,33.8L80.2,37.2L82.1,35.9L86.1,37.6L87.6,34.9L91.5,34.5L97.0,37.2L98.7,39.7L101.2,39.6L102.2,42.9L100.8,47.9L96.3,48.7L97.6,50.1L94.5,51.9L89.5,52.5L87.9,68.7L87.9,70.0L89.3,70.0L89.4,74.0L95.8,74.1L100.8,83.6L101.0,86.9L102.4,86.1L109.4,90.8L110.3,93.6L121.4,95.2L122.6,96.2L122.0,98.8L124.7,100.3L124.8,96.0L122.3,92.7L121.9,89.6L119.0,89.4L115.0,84.9L113.2,76.5L108.6,70.4L111.6,70.2L115.3,75.9L120.5,74.5L124.4,76.7L125.6,83.4L136.0,81.7L139.8,85.8L142.9,76.5L140.3,70.6L147.2,68.6L159.3,68.1L159.4,65.3L157.4,61.3L155.9,60.8L154.9,57.4L160.4,55.6L163.1,62.1L166.7,66.0L167.5,72.4L168.6,72.5L168.4,64.5L173.5,61.9L179.7,61.1L185.4,63.8L187.6,59.3L192.3,65.9L193.5,60.0L199.6,54.9L201.7,58.6L199.8,59.9L196.3,73.1L197.6,74.6L205.3,75.6L207.3,78.3L203.5,83.1L199.4,82.4L196.9,78.2L192.6,82.2L182.1,86.4L181.8,88.7L185.0,94.9L183.2,95.9L179.9,93.3L178.9,94.8L183.9,101.1L183.4,106.6L181.4,111.6L173.7,115.9L180.1,120.0L181.0,124.3L177.1,127.6L169.3,126.2L168.3,128.7L174.7,139.3L167.8,149.4L172.9,151.2L173.8,153.6L171.0,157.1L163.9,157.3L164.7,161.5L171.3,166.4L172.5,169.3L170.3,171.7L163.0,172.9L162.1,174.1L162.7,177.8L161.3,179.7L156.5,176.8L149.7,177.5L146.4,180.4L145.0,185.3L143.7,185.6L142.5,180.8L141.2,181.1L140.8,179.3L135.4,180.5L133.3,175.4L133.6,172.7L130.0,168.6L132.1,163.1L137.4,158.4L120.0,144.7L112.3,147.9L111.7,138.0L108.3,133.5L101.3,128.2L99.3,124.3L95.7,122.7L92.1,114.3L87.2,113.5L80.8,106.9L75.7,105.8L71.1,102.0L69.8,95.8L66.8,91.3L56.5,89.3L49.0,90.3L42.3,94.7L31.3,93.6L20.0,89.3L18.8,83.6L16.9,81.0L16.7,75.9Z", 132.7, 109.3]]}, ROM=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV"];
+const $=id=>document.getElementById(id), esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('mappa').innerHTML=MAPPA.m.map(([n,d,x,y])=>`<path d="${d}" data-m="${n}"><title>Municipio ${ROM[n-1]}</title></path><text x="${x}" y="${y}" text-anchor="middle" data-t="${n}">${ROM[n-1]}</text>`).join('');
+function scegli(o){ if(!orgs.includes(o)) return; org.value=o; anni(); }
+$('mappa').addEventListener('click',e=>{const m=e.target.dataset.m; if(m) scegli('Municipio '+ROM[m-1]);});
+$('campidoglio').onclick=()=>scegli('Assemblea Capitolina');
+[100,250,500,1000,2000,3000].forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=v.toLocaleString('it-IT');b.onclick=()=>{$('pref').value=v;prova();};$('rapidi').appendChild(b);});
+function leggiPref(){const t=$('pref').value.trim(), n=Number(t); return (t!==''&&Number.isSafeInteger(n)&&n>=0)?n:null;} // interi non negativi; 1e3 = 1000
+$('meno').onclick=()=>{$('pref').value=Math.max(0,(leggiPref()??0)-50);prova();};
+$('piu').onclick=()=>{$('pref').value=(leggiPref()??0)+50;prova();};
+function evidenzia(){const m=/^Municipio (\w+)$/.exec(org.value),n=m?ROM.indexOf(m[1])+1:0;document.querySelectorAll('#mappa path,#mappa text').forEach(el=>el.classList.toggle('sel',+(el.dataset.m||el.dataset.t)===n));$('campidoglio').classList.toggle('sel',org.value==='Assemblea Capitolina');}
+prova=function(){
+  evidenzia();
+  const n=leggiPref(), k=org.value+'|'+anno.value, T=D[k]||[], L=T.filter(r=>r[2]>0&&r[3]!=null).sort((a,b)=>a[3]-b[3]), Z=T.filter(r=>!r[2]);
+  const luogo=(org.value.startsWith('Assemblea')?"nell'":'nel ')+org.value+' (elezioni '+anno.value+')';
+  if(n===null){const v=$('verdetto'); v.className='verdetto no'; v.innerHTML=$('pref').value.trim()===''?'<p>Scrivi quante preferenze pensi di prendere.</p>':'<p>Scrivi un numero intero di preferenze, da 0 in su.</p>'; $('schede').innerHTML=''; $('zeroListe').innerHTML=''; $('zeroListe').hidden=true; return;}
+  const ok=L.filter(r=>n>r[3]);
+  const v=$('verdetto'); v.className='verdetto'+(ok.length?'':' no');
+  v.innerHTML=ok.length
+    ? `<big>${ok.length} ${ok.length===1?'lista':'liste'} su ${L.length}</big><p>Con <b>${n.toLocaleString('it-IT')}</b> preferenze, ${esc(luogo)} saresti entrato in consiglio ${ok.length===1?'in questa lista':'in queste liste'}, se avessero preso gli stessi seggi.</p>`
+    : `<big>Nessuna lista</big><p>Con <b>${n.toLocaleString('it-IT')}</b> preferenze, ${esc(luogo)} non saresti entrato in nessuna delle ${L.length} liste con seggi. La soglia più bassa era <b>${L.length?(L[0][3]+1).toLocaleString('it-IT'):'—'}</b>.</p>`;
+  const max=Math.max(n,...L.map(r=>r[3]))*1.08||1;
+  $('schede').innerHTML=L.map(r=>{const si=n>r[3], d=si?n-r[3]:r[3]-n+1;
+    return `<div class="scheda${si?' si':''}"><h4>${esc(r[0])}<span class="seggi">${r[2]} ${r[2]===1?'seggio':'seggi'}</span></h4>
+      <div class="stato">${si?'✓ Eletto, con '+d.toLocaleString('it-IT')+' di margine':(d===1?'Manca 1 preferenza':'Mancano '+d.toLocaleString('it-IT')+' preferenze')}</div>
+      <div class="barra" title="La barra sono le tue preferenze; il segno scuro è l'ultimo eletto"><i style="width:${Math.min(100,n/max*100).toFixed(1)}%"></i><em style="left:${(r[3]/max*100).toFixed(1)}%"></em></div>
+      <div class="dett"><span>ultimo eletto: <b>${r[3].toLocaleString('it-IT')}</b></span><span>primo non eletto: ${r[4]==null?'—':r[4].toLocaleString('it-IT')}</span></div></div>`;}).join('');
+  $('zeroListe').innerHTML=Z.length?`<summary>Altre ${Z.length} liste non hanno avuto seggi: lì nessun numero di preferenze sarebbe bastato</summary><p>${Z.map(r=>esc(r[0])).join(' · ')}</p>`:'';
+  $('zeroListe').hidden=!Z.length;
+};
 const _m=mostra; mostra=function(){_m(); prova(); pannelli();};
 document.getElementById('pref').oninput=prova;
 org.onchange=anni; anno.onchange=mostra;
