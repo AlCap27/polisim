@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PoliSim — Message Optimizer</title>
+<meta name="robots" content="noindex, follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -156,6 +157,17 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-siz
 .variante-pct{font-family:var(--font-mono);font-size:11px;color:var(--green-light)}
 .variante-testo{font-family:var(--font-serif);font-size:17px;font-weight:300;line-height:1.6;color:var(--black);font-style:italic;margin-bottom:10px;padding-left:14px;border-left:2px solid var(--border2)}
 .variante-note{font-size:12px;color:var(--light);font-family:var(--font-mono);letter-spacing:.5px}
+/* Giro 3 (18/12/2026) */
+.variante-rank{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--light);text-transform:uppercase}
+.variante-badge{display:inline-block;font-family:var(--font-serif);font-size:24px;font-weight:500;color:var(--blue);background:var(--blue-dim);padding:6px 16px;margin:4px 0 14px;border-left:3px solid var(--blue)}
+.variante-campo{font-family:var(--font-mono);font-size:8px;letter-spacing:2px;color:var(--light);text-transform:uppercase;margin:12px 0 6px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.variante-oggetto{font-family:var(--font-serif);font-size:21px;font-weight:500;color:var(--black);line-height:1.35;padding:10px 14px;background:var(--bg2);border-left:3px solid var(--blue-light)}
+.variante-corpo{font-family:var(--font-serif);font-size:17px;font-weight:300;line-height:1.6;color:var(--black);white-space:pre-line;padding-left:14px;border-left:2px solid var(--border2);margin-bottom:10px}
+.btn-copia{font-family:var(--font-mono);font-size:8px;letter-spacing:1.5px;text-transform:uppercase;background:none;border:0.5px solid var(--border2);color:var(--mid);padding:4px 8px;cursor:pointer}
+.btn-copia:hover{border-color:var(--black);color:var(--black)}
+.variante-avvisi{margin:10px 0;padding:10px 12px;background:var(--amber-dim);border-left:3px solid var(--amber);font-size:12px;color:var(--amber);line-height:1.5}
+.entman-details{margin:36px 0 28px;border-top:0.5px solid var(--border);padding-top:16px}
+.entman-details summary{cursor:pointer;font-family:var(--font-mono);font-size:9px;letter-spacing:3px;color:var(--ink);text-transform:uppercase;margin-bottom:12px}
 
 /* Disclaimer */
 .disclaimer{font-family:var(--font-mono);font-size:9px;color:var(--ghost);margin-top:48px;padding-top:20px;border-top:0.5px solid var(--border);line-height:2;letter-spacing:.5px}
@@ -191,7 +203,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-siz
   <div class="page">
     <div class="page-eyebrow">Comunicazione basata su dati pubblici</div>
     <h1 class="page-title">Il messaggio giusto.<br><em>Per il segmento giusto.</em></h1>
-    <p class="page-sub">Valutazione valoriale · Framework Entman 1993 · Dati ISTAT 2021 · 139 collegi</p>
+    <p class="page-sub">Valutazione valoriale · Framework Entman 1993 · Dati ISTAT 2021 · 147 collegi (geografia 2022)</p>
 
     <!-- TIPO ORGANIZZAZIONE -->
     <div class="tipo-grid">
@@ -501,7 +513,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-siz
           <label class="field-label">Canale di comunicazione</label>
           <select class="field-select" id="f-canale">
             <option value="">Non specificato</option>
-            <option value="social">Social media (Instagram, Facebook, X)</option>
+            <option value="social_x">Social — X / Twitter</option>
+            <option value="social_meta">Social — Instagram / Facebook</option>
             <option value="email">Email / newsletter</option>
             <option value="volantino">Materiale cartaceo / volantino</option>
             <option value="discorso">Discorso pubblico / assemblea</option>
@@ -551,15 +564,17 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-siz
       <!-- Alert -->
       <div id="alert-box"></div>
 
-      <!-- Entman -->
-      <div class="entman-section-title">Analisi framing — Framework Entman</div>
-      <p class="entman-cite">Entman R.M. (1993) — Framing: Toward Clarification of a Fractured Paradigm · Journal of Communication · 4 dimensioni di analisi</p>
-      <div class="entman-grid" id="entman-grid"></div>
-
       <!-- Varianti -->
-      <div class="varianti-title">Varianti ottimizzate</div>
+      <div class="varianti-title">Varianti proposte</div>
       <div id="varianti-container"></div>
       <div id="raccomandazione-box"></div>
+
+      <!-- Entman (giro 3: in fondo, chiuso) -->
+      <details class="entman-details">
+        <summary>Analisi del messaggio originale — Framework Entman</summary>
+      <p class="entman-cite">Entman R.M. (1993) — Framing: Toward Clarification of a Fractured Paradigm · Journal of Communication · 4 dimensioni di analisi</p>
+        <div class="entman-grid" id="entman-grid"></div>
+      </details>
 
       <div style="margin-bottom:20px">
         <button onclick="downloadAnalisi()" style="font-family:var(--font-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;background:none;border:0.5px solid var(--border2);color:var(--mid);padding:10px 20px;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='var(--black)';this.style.color='var(--black)'" onmouseout="this.style.borderColor='var(--border2)';this.style.color='var(--mid)'">
@@ -915,50 +930,50 @@ function downloadAnalisi() {
     sep,
     'Coerenza valoriale: ' + score + '%',
     'Rischio rigetto: ' + rischio,
-    'Impatto stimato: ' + (impatto >= 0 ? '+' : '') + impatto + 'pp',
+    ...(Array.isArray(data.metriche) ? [] : ['Impatto stimato: ' + (impatto >= 0 ? '+' : '') + impatto + 'pp']),
     ''
   ];
   
   if (data.alert) lines.push('ALERT: ' + data.alert, '');
   if (data.motivazione) lines.push('VALUTAZIONE: ' + data.motivazione, '');
-  
-  // Cognitive Science Layer — messaggio originale (hook v2, 10/06/2026)
-  const cm = data.cognitive_messaggio;
-  if (cm && cm.raccomandazione) {
-    lines.push('PROFILO COGNITIVO DEL MESSAGGIO ORIGINALE', sep, cm.raccomandazione, '');
-  }
-  
-  lines.push('ANALISI ENTMAN — 4 DIMENSIONI', sep);
+
+  // Giro 3 (18/12/2026): prima le varianti, oggetto e corpo separati; Entman in fondo
+  lines.push('VARIANTI PROPOSTE', SEP, '');
+  varianti.forEach((v,i) => {
+    lines.push('### PROPOSTA ' + (i+1) + ' · ' + (v.tipo||'Variante').toUpperCase() + ' · Score ' + Math.round((v.score||0)*100) + '%', '');
+    if (v.oggetto || v.corpo) {
+      lines.push('OGGETTO (' + (v.oggetto||'').length + '/50 caratteri' +
+        (typeof v.oggetto_score === 'number' ? ', forza ' + v.oggetto_score + '/10' : '') + '):');
+      lines.push(v.oggetto || '—');
+      if (v.oggetto_nota) lines.push('  ' + v.oggetto_nota);
+      lines.push('', 'CORPO:', v.corpo || '—');
+    } else {
+      lines.push(v.testo || '');
+    }
+    lines.push('');
+    (v.avvisi_tecnici || []).forEach(a => lines.push('⚠ ' + a));
+    const commento = v.insight || v.note || '';
+    if (commento) lines.push('Commento: ' + commento);
+    if (v.metriche_dettaglio) {
+      Object.entries(v.metriche_dettaglio).forEach(([m,val]) => lines.push('  ' + m.split('_').join(' ') + ': ' + val + '/10'));
+    }
+    if (v.ancoraggio_nota) lines.push('Numeri: ' + v.ancoraggio_nota);
+    lines.push('');
+  });
+
+  if (rec) { lines.push('RACCOMANDAZIONE', sep, rec, ''); }
+  if (avv) { lines.push('COSA EVITARE', sep, avv, ''); }
+
+  lines.push('ANALISI DEL MESSAGGIO ORIGINALE — ENTMAN', sep);
   ['problema','causa','valutazione','soluzione'].forEach((k,i) => {
     const v = entman[k] || {};
     const _hasDim = v.analisi && v.analisi !== '—';
     lines.push((i+1) + '. ' + (dimLabels[k]||k).toUpperCase() + ' ' + (_hasDim ? (forzaStars[v.forza||'neutro']||'★★☆') : '—'));
-    lines.push('Forza: ' + (_hasDim ? (v.forza||'—') : '—'));
     lines.push('Analisi: ' + (v.analisi||'—'));
     lines.push('Suggerimento: ' + (v.suggerimento||'—'));
     lines.push('');
   });
-  
-  lines.push('VARIANTI OTTIMIZZATE', sep);
-  varianti.forEach((v,i) => {
-    lines.push((i+1) + '. ' + (v.tipo||'Variante') + ' — Score ' + Math.round((v.score||0)*100) + '%');
-    lines.push('"' + (v.testo||'') + '"');
-    if (v.note) lines.push(v.note);
-    if (v.metriche_dettaglio) {
-      Object.entries(v.metriche_dettaglio).forEach(([m,val]) => lines.push('  ' + m.split('_').join(' ') + ': ' + val + '/10'));
-    }
-    if (v.cognitive && v.cognitive.raccomandazione) {
-      lines.push('Lettura cognitiva: ' + v.cognitive.raccomandazione);
-    }
-    if (v.ancoraggio_nota) {
-      lines.push('Ancoraggio dati: ' + v.ancoraggio_nota);
-    }
-    lines.push('');
-  });
-  
-  if (rec) { lines.push('RACCOMANDAZIONE', sep, rec, ''); }
-  if (avv) { lines.push('COSA EVITARE', sep, avv, ''); }
-  
+
   lines.push(SEP, 'Analisi esplorativa — Non validata su campagne reali', 'Metodologia: polisim.dev/metodologia.html');
   
   const txt = lines.join(NL);
@@ -969,6 +984,19 @@ function downloadAnalisi() {
   a.download = 'polisim_analisi_' + nome.split(' ').join('_').toLowerCase() + '_' + ts.split('/').join('-') + '.txt';
   a.click();
   URL.revokeObjectURL(url);
+}
+
+// Giro 3 (18/12/2026): testo dei modelli mostrato come testo, non come HTML
+function escHtml(t) {
+  return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function btnCopia(t) {
+  return '<button type="button" class="btn-copia" data-copia="' + escHtml(t || '') + '" onclick="copiaTesto(this)">Copia</button>';
+}
+function copiaTesto(btn) {
+  const t = btn.getAttribute('data-copia') || '';
+  const fatto = () => { const o = btn.textContent; btn.textContent = 'Copiato'; setTimeout(() => { btn.textContent = o; }, 1500); };
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(fatto).catch(() => {}); }
 }
 
 function scoreClass(v) {
@@ -1019,6 +1047,13 @@ function renderResults(d) {
       '<div class="score-n ' + (impatto >= 0 ? 'green' : 'red') + '">' + (impatto >= 0 ? '+' : '') + impatto + '</div>' +
       '<div class="score-l">Impatto stimato</div>' +
     '</div>' + impattoBox;
+  // Giro 3 (18/12/2026): per le organizzazioni civiche niente "impatto stimato" (stima senza base osservabile)
+  if (Array.isArray(d.metriche)) {
+    const _sr = document.getElementById('score-row');
+    _sr.style.gridTemplateColumns = 'repeat(2,1fr)';
+    _sr.innerHTML = '<div class="score-box"><div class="score-n ' + cls + '">' + pct + '%</div><div class="score-l">Coerenza valoriale</div></div>' +
+      '<div class="score-box"><div class="score-n ' + rCls + '">' + rischio.toUpperCase() + '</div><div class="score-l">Rischio rigetto</div></div>';
+  }
 
   // Alert
   let alertHtml = '';
@@ -1071,7 +1106,7 @@ function renderResults(d) {
   const labelScore = d.label_score || 'Score';
 
   document.getElementById('varianti-container').innerHTML = varianti.length
-    ? varianti.map(v => {
+    ? varianti.map((v, i) => {
         const md = v.metriche_dettaglio || {};
         const scoreBar = metriche.map(m => {
           const val = md[m] || 0;
@@ -1083,18 +1118,36 @@ function renderResults(d) {
             '<div style="height:2px;background:var(--border2);width:100%">' +
             '<div style="height:2px;background:var(--black);width:' + pct + '%"></div></div></div>';
         }).join('');
+        const avvisi = v.avvisi_tecnici || [];
+        const commento = v.insight || v.note || '';
+        const anc = v.ancoraggio || {};
+        const ancNota = v.ancoraggio_nota
+          ? '<div style="margin-top:8px;font-family:var(--font-mono);font-size:9px;letter-spacing:.5px;line-height:1.6;color:' + (anc.stato === 'ok' ? '#15803d' : '#b45309') + '">' + escHtml(v.ancoraggio_nota) + '</div>'
+          : '';
+        let corpoHtml;
+        if (v.oggetto || v.corpo) {
+          const n = (v.oggetto || '').length;
+          corpoHtml =
+            '<div class="variante-campo"><span>Oggetto · ' + n + '/50 caratteri' +
+              (typeof v.oggetto_score === 'number' ? ' · forza oggetto ' + v.oggetto_score + '/10' : '') + '</span>' + btnCopia(v.oggetto) + '</div>' +
+            '<div class="variante-oggetto">' + escHtml(v.oggetto || '—') + '</div>' +
+            (v.oggetto_nota ? '<div class="variante-note" style="margin-top:6px">' + escHtml(v.oggetto_nota) + '</div>' : '') +
+            '<div class="variante-campo"><span>Corpo</span>' + btnCopia(v.corpo) + '</div>' +
+            '<div class="variante-corpo">' + escHtml(v.corpo || '—') + '</div>';
+        } else {
+          corpoHtml =
+            '<div class="variante-campo"><span>Testo</span>' + btnCopia(v.testo) + '</div>' +
+            '<div class="variante-corpo">' + escHtml(v.testo || '') + '</div>';
+        }
         return '<div class="variante">' +
           '<div class="variante-header">' +
-          '<span class="variante-tipo">' + (v.tipo || 'Variante') + '</span>' +
-          '<span class="variante-pct">' + labelScore + ' ' + Math.round((v.score||0)*100) + '%</span></div>' +
-          '<div class="variante-testo">' + v.testo + '</div>' +
-          (v.note ? '<div class="variante-note">' + v.note + '</div>' : '') +
-          (v.cognitive && v.cognitive.raccomandazione ? '<div style="margin-top:10px;padding-top:10px;border-top:0.5px dotted var(--border)">' +
-            '<span style="font-family:var(--font-mono);font-size:8px;letter-spacing:2px;color:var(--light);text-transform:uppercase">Lettura cognitiva</span>' +
-            '<div style="font-size:12px;color:var(--mid);line-height:1.55;margin-top:4px">' + v.cognitive.raccomandazione + '</div></div>' : '') +
-          (v.ancoraggio && v.ancoraggio.applicabile ? (v.ancoraggio.ancorato
-            ? '<div style="margin-top:8px;font-family:var(--font-mono);font-size:9px;letter-spacing:1px;color:#15803d">\u2713 DATI VERIFICATI &mdash; tutti i numeri provengono dalla fonte</div>'
-            : '<div style="margin-top:8px;font-family:var(--font-mono);font-size:9px;letter-spacing:1px;color:#b45309">\u26a0 ANCORAGGIO NON VERIFICATO &mdash; numeri assenti dalla fonte: ' + (v.ancoraggio.numeri_non_tracciati||[]).join(', ') + ' &mdash; verifica prima di pubblicare</div>') : '') +
+            '<span class="variante-rank">Proposta ' + (i + 1) + '</span>' +
+            '<span class="variante-pct">' + escHtml(labelScore) + ' ' + Math.round((v.score||0)*100) + '%</span></div>' +
+          '<div class="variante-badge">' + escHtml(v.tipo || 'Variante') + '</div>' +
+          corpoHtml +
+          (avvisi.length ? '<div class="variante-avvisi">⚠ ' + avvisi.map(escHtml).join('<br>⚠ ') + '</div>' : '') +
+          (commento ? '<div class="variante-note">' + escHtml(commento) + '</div>' : '') +
+          ancNota +
           (metriche.length ? '<div style="margin-top:14px;padding-top:12px;border-top:0.5px solid var(--border)">' + scoreBar + '</div>' : '') +
           '</div>';
       }).join('')
@@ -1106,7 +1159,7 @@ function renderResults(d) {
   if (recBox) {
     const rec = d.raccomandazione || '';
     const avv = d.avvertenza || '';
-    const cogMsg = (d.cognitive_messaggio && d.cognitive_messaggio.raccomandazione) || '';
+    const cogMsg = '';  // giro 3: lettura cognitiva non mostrata (vedi revisione 15/12/2026)
     recBox.innerHTML = (rec || avv || cogMsg) ? (
       (rec ? '<div class="alert green"><div class="alert-title green">Raccomandazione</div><div class="alert-text">' + rec + '</div></div>' : '') +
       (avv ? '<div class="alert amber"><div class="alert-title amber">⚠ Cosa evitare con questo segmento</div><div class="alert-text">' + avv + '</div></div>' : '') +
