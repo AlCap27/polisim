@@ -584,7 +584,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-siz
 
       <div class="disclaimer">
         Analisi esplorativa basata su: Entman 1993 · ISTAT 2021 Censimento Permanente · Eligendo OpenData<br>
-        Non validata su campagne reali · Limitazioni dichiarate: polisim.dev/metodologia.html<br>
+        Usata in campagne reali di organizzazioni non profit · Test A/B in corso, efficacia dei punteggi da verificare · Limitazioni dichiarate: polisim.dev/metodologia.html<br>
         PoliSim.dev · <a href="/accesso.html" style="color:var(--ghost)">← Torna all&apos;accesso</a>
       </div>
     </div>
@@ -974,7 +974,7 @@ function downloadAnalisi() {
     lines.push('');
   });
 
-  lines.push(SEP, 'Analisi esplorativa — Non validata su campagne reali', 'Metodologia: polisim.dev/metodologia.html');
+  lines.push(SEP, 'Analisi esplorativa — Test A/B in corso, efficacia dei punteggi da verificare', 'Metodologia: polisim.dev/metodologia.html');
   
   const txt = lines.join(NL);
   const blob = new Blob([txt], {type: 'text/plain;charset=utf-8'});
