@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Come il simulatore assegna i 600 seggi di Camera e Senato con la legge 180/2026 — PoliSim</title>
+<meta name="description" content="Il metodo del calcolatore di seggi di PoliSim per Camera e Senato con la legge elettorale 180/2026: soglie, premio di governabilità, tetti di 220 e 113 seggi, riparto fino ai collegi. Le letture della legge adottate, le verifiche e un esempio documentato sui voti del 2022.">
+<meta property="og:title" content="Camera e Senato con la legge 180/2026: il metodo del calcolatore di seggi">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://polisim.dev/seggi-maggioranze/camera-senato/index.html">
+<meta property="og:site_name" content="PoliSim">
+<link rel="canonical" href="https://polisim.dev/seggi-maggioranze/camera-senato/index.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Come il simulatore assegna i 600 seggi di Camera e Senato con la legge 180/2026",
+  "inLanguage": "it-IT",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "url": "https://polisim.dev/seggi-maggioranze/camera-senato/index.html",
+  "publisher": { "@type": "Organization", "name": "PoliSim", "url": "https://polisim.dev/" },
+  "about": "Legge 9 ottobre 2026, n. 180 (Gazzetta Ufficiale n. 235 del 9 ottobre 2026), ripubblicata con le relative note nella Gazzetta Ufficiale n. 247 del 23 ottobre 2026"
+}
+</script>
+<style>
+:root{--bg:#faf9f7;--text:#1a1a1a;--blue:#1e3a5f;--blue-light:#2e5fa3;--gray:#6b7280;--border:#e5e1da;--card:#fff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--text);line-height:1.65;font-size:17px}
+.ui{font-family:-apple-system,system-ui,'Segoe UI',sans-serif}
+header{border-bottom:1px solid var(--border);padding:1.2rem 2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem}
+header a.logo{font-size:1.5rem;font-weight:600;color:var(--blue);text-decoration:none}
+nav a{color:var(--gray);text-decoration:none;margin-left:1.5rem;font-size:.85rem}
+main{max-width:860px;margin:0 auto;padding:2.5rem 2rem 5rem}
+h1{font-size:2.2rem;font-weight:600;color:var(--blue);line-height:1.2;margin-bottom:.5rem}
+.subtitle{font-size:1.1rem;color:var(--gray);font-style:italic;margin-bottom:1.6rem}
+h2{font-size:1.5rem;font-weight:600;color:var(--blue);margin:2.4rem 0 1rem;padding-bottom:.4rem;border-bottom:2px solid var(--border)}
+h3{font-size:1.1rem;color:var(--blue);margin:1.4rem 0 .5rem}
+p,li{margin-bottom:.8rem}ul,ol{padding-left:1.4rem}a{color:var(--blue-light)}
+.briciole{font-size:.82rem;color:var(--gray);letter-spacing:.04em;text-transform:uppercase;margin-bottom:.6rem}
+.limite{background:#fef3c7;border-left:4px solid #92400e;border-radius:0 6px 6px 0;padding:.8rem 1rem;margin:0 0 1.6rem;font-size:.92rem}
+.nota{background:#eef2f7;border-radius:10px;padding:1rem 1.2rem;margin:1.2rem 0;font-size:.92rem}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.92rem;background:var(--card)}
+th,td{border:1px solid var(--border);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:#f3f1ec;color:var(--blue)}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.tot td{font-weight:700}
+.passi li{margin-bottom:.6rem}
+footer{border-top:1px solid var(--border);padding:1.5rem 2rem;font-size:.82rem;color:var(--gray);text-align:center}
+.en{border-top:2px solid var(--border);margin-top:3rem;padding-top:1.2rem;font-size:.95rem}
+@media (max-width:480px){main{padding-inline:1rem}th,td{overflow-wrap:anywhere;padding-inline:.3rem}}
+</style>
+</head>
+<body>
+<header class="ui">
+  <a href="/" class="logo" style="font-family:Georgia,serif">PoliSim</a>
+  <nav><a href="#metodo">Metodo</a><a href="#letture">Letture della legge</a><a href="#esempio">Esempio 2022</a><a href="/nuova-legge-elettorale-2026-stabilicum.html">La legge 180/2026</a></nav>
+</header>
+<main>
+  <p class="briciole ui">Seggi e maggioranze · Camera e Senato</p>
+  <h1>Come il simulatore assegna i 600 seggi di Camera e Senato</h1>
+  <p class="subtitle">A partire dai voti territoriali, dai collegamenti tra liste, dai seggi disponibili e dalle candidature, PoliSim calcola come si distribuiscono i 400 seggi della Camera e i 200 seggi elettivi del Senato secondo la legge 180/2026. Se mancano elementi decisivi o due interpretazioni portano a esiti diversi, indica dove e perché il calcolo si ferma.</p>
+  <p class="limite ui"><b>È un calcolatore di seggi, non una previsione.</b> Trasforma voti in seggi secondo la legge. I voti li fornisce chi lo usa: risultati di elezioni passate, scenari o stime. Il simulatore non dice come voteranno gli italiani.</p>
+
+  <h2 id="metodo">Il metodo, in otto passaggi</h2>
+  <p>Riassumiamo il calcolo in otto passaggi. È uno schema per spiegarlo: l'ordine interno delle operazioni può differire (per esempio, l'Estero viene elaborato prima del riparto ordinario). Le tracce del calcolo permettono di controllare le operazioni eseguite.</p>
+  <ol class="passi">
+    <li><b>Collegi speciali.</b> Si assegnano i collegi uninominali della Valle d'Aosta e del Trentino-Alto Adige, dove vince il candidato più votato.</li>
+    <li><b>Soglie.</b> Oltre alle soglie nazionali si verificano le condizioni per le minoranze linguistiche alla Camera e la soglia regionale del 20% al Senato. In ciascuna coalizione ammessa si recupera, se presente, la lista con più voti nazionali fra quelle che non hanno superato le altre soglie previste.</li>
+    <li><b>Premio di governabilità.</b> Nel rinnovo congiunto, il premio scatta se la lista o coalizione prima a livello nazionale in ciascuna Camera raggiunge almeno il 42% dei voti validi nazionali in quel ramo e le due formazioni prime classificate sono collegate tra loro. Il premio assegna 70 seggi alla Camera e 35 al Senato.</li>
+    <li><b>Riparto.</b> Per i seggi ordinari si usano quozienti interi e maggiori resti. La Camera ripartisce i seggi a livello nazionale e poi nelle circoscrizioni; il Senato li ripartisce nelle regioni. Il calcolo distribuisce anche i seggi di ciascuna coalizione fra le sue liste ammesse. Il proporzionale speciale del Trentino-Alto Adige alla Camera usa il quoziente naturale.</li>
+    <li><b>Tetti.</b> I seggi interni di chi riceve il premio, compresi gli speciali di sua spettanza ed esclusi gli eletti all'Estero, non possono superare 220 alla Camera e 113 al Senato. Se il riparto iniziale supera il tetto, alla Camera si ricalcolano i seggi spettanti e al Senato si sottraggono e si riassegnano seggi regione per regione.</li>
+    <li><b>Dai gruppi alle liste</b>, nelle circoscrizioni della Camera e nelle regioni del Senato.</li>
+    <li><b>Dalle circoscrizioni e dalle regioni ai collegi plurinominali</b>, con le compensazioni previste quando i conti locali non tornano con quelli circoscrizionali o regionali.</li>
+    <li><b>Estero e proclamazione.</b> L'Estero assegna 8 seggi alla Camera e 4 al Senato. Per i seggi ordinari nei collegi plurinominali viene prima il capolista, poi conta la graduatoria delle preferenze. Per il premio e per l'Estero si seguono regole distinte.</li>
+  </ol>
+  <p>Il simulatore lavora con numeri interi e frazioni esatte, senza arrotondamenti nascosti. Quando la legge prevede un sorteggio, si ferma e chiede l'esito, senza inventarlo.</p>
+
+  <h2 id="letture">Dove la legge lascia margini: le nostre letture, dichiarate</h2>
+  <p>In alcuni punti il testo non dice tutto ciò che serve per arrivare a un numero. La tabella presenta le principali letture adottate da PoliSim. Un caso fuori dal loro campo di applicazione resta sospeso, con una motivazione. Sono letture del progetto, approvate internamente da PoliSim, non decisioni degli uffici elettorali.</p>
+  <table class="ui">
+    <tr><th>Punto</th><th>Che cosa dice il testo</th><th>La nostra lettura</th></tr>
+    <tr><td>Trentino-Alto Adige, seggi proporzionali (art. 93-septies, c. 2, DPR 361)</td><td>Richiama le liste coalizzate senza ripetere il filtro delle liste ammesse nel calcolo del divisore.</td><td>Cifra di coalizione completa al primo stadio, poi riparto interno, divisore compreso, fra le sole liste ammesse. Nel controfattuale del 2022 le tre letture esaminate assegnano gli stessi tre seggi; in altri scenari la scelta può cambiare la lista che ottiene un seggio.</td></tr>
+    <tr><td>Dalle circoscrizioni ai collegi, Camera (art. 83-bis, c. 1, lett. b)</td><td>Dice da quale collegio togliere e in quale dare, ma non l'ordine quando più liste devono compensare.</td><td>Ogni lista cede e riceve secondo la propria graduatoria, indipendente dalle altre. Vale per la Camera senza superamento del tetto, anche con premio; sopra il tetto si applica dentro ciascun gruppo (vedi più sotto). Con un solo collegio i seggi passano direttamente. Le sedi di cessione e di acquisizione possono differire, come osserva anche il dossier della Camera sulla legge: nei riparti completati le tracce consentono di confrontare dotazione e seggi finali.</td></tr>
+    <tr><td>Dalle regioni ai collegi, Senato (art. 17, cc. 3–4, d.lgs. 533)</td><td>Stesso schema della Camera; a parità di resti conta la cifra di collegio.</td><td>Stessa lettura della Camera per il riparto fra più collegi della stessa regione, senza premio o senza superamento del tetto (113 seggi esatti compresi). A parità di resti locali conta la cifra del collegio. Una parità decisiva nelle compensazioni può invece fermare il calcolo.</td></tr>
+    <tr><td>Tetto della Camera, indice delle minoranze (art. 83, c. 1-ter, lett. d)</td><td>Tronca alla sesta cifra decimale l'indice di maggioranza; per le minoranze dice «analogamente», senza ripetere il troncamento.</td><td>Si calcola l'indice delle minoranze in entrambi i modi, esatto e troncato. Si procede solo se le due letture portano alle stesse assegnazioni e agli stessi trasferimenti; altrimenti il calcolo si ferma.</td></tr>
+    <tr><td>Tetto della Camera, collegi (art. 83-bis, c. 1-bis)</td><td>Prima si dividono i seggi fra maggioranza e minoranza, con compensazione «nei medesimi collegi», poi fra le liste di ciascun gruppo.</td><td>Nel nostro calcolo la compensazione fra i due gruppi avviene nello stesso collegio; dentro ciascun gruppo si torna alla lettura della seconda riga, e le sedi possono differire.</td></tr>
+    <tr><td>Tetto del Senato, più seggi tolti nella stessa regione (art. 16-bis, c. 1-ter)</td><td>Non chiarisce se un resto già usato possa servire di nuovo quando una regione cede più seggi.</td><td>Ogni resto si usa una sola volta; finiti i resti, decide la maggiore cifra regionale. È un'ipotesi di modello. In una prova separata su otto scenari, riutilizzare i resti ha cambiato l'assegnazione in sei casi, fino a tre seggi. Il motore applica la lettura approvata.</td></tr>
+    <tr><td>Tetto del Senato, collegi (art. 17, c. 5)</td><td>Gruppi di maggioranza e di minoranza, poi riparto fra le liste.</td><td>Nel nostro calcolo i gruppi comprendono le sole liste con seggi nella regione e si compensano nello stesso collegio; poi, dentro ciascun gruppo, si applica la lettura della terza riga.</td></tr>
+  </table>
+  <p>Riferimenti: legge 9 ottobre 2026, n. 180 (Gazzetta Ufficiale n. 235), ripubblicata con le relative note nella Gazzetta Ufficiale n. 247 del 23 ottobre 2026, dove le disposizioni del DPR 361/1957 e del d.lgs. 533/1993 compaiono come modificate. Per l'art. 17 del Senato vale il testo dell'art. 2, comma 10, della legge. Il giorno in cui gli uffici elettorali adotteranno una lettura diversa, il simulatore va adeguato.</p>
+
+  <h2 id="esempio">Un esempio documentato: i voti del 2022 con la legge 180</h2>
+  <p>Per provare il simulatore su dati veri abbiamo preso i voti di lista delle politiche del 25 settembre 2022 e abbiamo chiesto: <em>con le stesse liste e gli stessi voti, quanti seggi avrebbe dato la legge 180?</em></p>
+  <p class="limite ui"><b>Controfattuale, non previsione e non risultato del 2022.</b> Nel 2022 si votò con il Rosatellum, con altre regole e un altro comportamento di voto. Questo esempio serve a mostrare il calcolo su dati reali.</p>
+  <h3>Ipotesi dell'esempio</h3>
+  <ul>
+    <li><b>Voti:</b> voti espliciti di lista e contrassegni territoriali disponibili nei dati del Ministero dell'Interno, senza redistribuire i voti dati al solo candidato uninominale.</li>
+    <li><b>Coalizioni:</b> centrodestra = FdI, Lega, FI, Noi Moderati; centrosinistra = PD, AVS, +Europa, Impegno Civico, come nel 2022. Il collegamento fra Camera e Senato è un'ipotesi dell'esercizio; gli accordi locali seguono le convenzioni indicate sotto.</li>
+    <li><b>Seggi per collegio:</b> la ripartizione è stabilita con decreto del Presidente della Repubblica emanato contestualmente alla convocazione dei comizi. Abbiamo usato le tabelle prospettiche, sul censimento 2021, del dossier parlamentare sulla legge (AC0469f). Non sono il decreto.</li>
+    <li><b>Territori speciali:</b> alla Camera, per i quattro uninominali del Trentino-Alto Adige abbiamo sommato i voti espliciti delle liste collegate al singolo candidato. Abbiamo tenuto autonomi i contrassegni indivisibili valdostani e quelli comuni del Senato in Trentino-Alto Adige. SVP-PATT è trattata separatamente.</li>
+    <li><b>Estero:</b> due ripartizioni da quattro seggi per la Camera (Europa e resto del mondo) e un ambito unico da quattro seggi per il Senato.</li>
+    <li><b>Candidati:</b> segnaposto senza nomi reali e senza preferenze. L'esempio dice quanti seggi vanno a chi, non chi sarebbe eletto.</li>
+  </ul>
+  <h3>Risultato</h3>
+  <p>Il centrodestra è primo e raggiunge la soglia del 42% in entrambe le Camere: ottiene il premio. Alla Camera arriverebbe a 222 seggi interni, oltre il tetto, e scende a 220; con i 2 eletti della sua lista all'Estero arriva a 222. Al Senato ha 108 seggi interni e 1 all'Estero.</p>
+  <table class="ui">
+    <tr><th>Raggruppamento</th><th class="n">Camera</th><th class="n">Senato</th></tr>
+    <tr><td>Centrodestra (premio compreso)</td><td class="n">222</td><td class="n">109</td></tr>
+    <tr><td>Centrosinistra</td><td class="n">92</td><td class="n">41</td></tr>
+    <tr><td>Movimento 5 Stelle</td><td class="n">54</td><td class="n">31</td></tr>
+    <tr><td>Azione – Italia Viva</td><td class="n">26</td><td class="n">11</td></tr>
+    <tr><td>SVP-PATT</td><td class="n">3</td><td class="n">2</td></tr>
+    <tr><td>Contrassegni locali di Valle d'Aosta e Trentino-Alto Adige</td><td class="n">1</td><td class="n">5</td></tr>
+    <tr><td>Liste dell'Estero (MAIE, USEI)</td><td class="n">2</td><td class="n">1</td></tr>
+    <tr class="tot"><td>Totale</td><td class="n">400</td><td class="n">200</td></tr>
+  </table>
+  <p>Nella tabella sommiamo ai rispettivi raggruppamenti anche le liste estere riconducibili a essi. Al Senato, 3 dei 5 seggi dei contrassegni locali vanno al contrassegno comune del centrodestra (Aosta, Rovereto, Pergine): abbiamo scelto esplicitamente di tenerlo autonomo; sommandolo, il centrodestra arriverebbe a 112, a riparto invariato. Anche senza sommare questi tre seggi, il centrodestra supera la metà dei seggi elettivi in entrambi i rami (201 su 400 alla Camera, 101 su 200 al Senato).</p>
+
+  <h2>Come lo abbiamo verificato</h2>
+  <p>Abbiamo collaudato il calcolatore così.</p>
+  <ul>
+    <li><b>Confronto con calcoli indipendenti.</b> Per i 468 seggi ordinari abbiamo controllato le assegnazioni lista per lista nei 48 collegi della Camera e nei 26 del Senato. Abbiamo verificato separatamente i 105 seggi del premio, i 15 seggi dei territori speciali e i 12 dell'Estero. Nel controfattuale del 2022 le assegnazioni coincidono con gli attesi per tutti i 600 seggi.</li>
+    <li><b>168 scenari sintetici.</b> Gli 84 con differenze territoriali hanno prodotto un risultato completo. Negli altri 84, costruiti con quote uniformi, il calcolo si è fermato indicando il motivo. Prove aggiuntive hanno riguardato coalizioni, liste piccole e i valori di confine dei tetti: 219, 220 e 221 seggi alla Camera, 113 e 114 al Senato.</li>
+    <li><b>Ordine.</b> Nei riordini provati, cambiando l'ordine dei territori e delle liste senza alterare la posizione dei candidati, le assegnazioni sono rimaste invariate.</li>
+    <li><b>Versioni congelate.</b> Ogni versione collaudata del motore ha un'impronta digitale (SHA-256) e non viene più modificata: una correzione produce una versione nuova, che si confronta con la precedente.</li>
+    <li><b>Letture approvate una per una.</b> Ognuna delle letture della tabella è stata verificata sul testo in Gazzetta e approvata internamente da PoliSim prima di entrare nel motore.</li>
+  </ul>
+
+  <h2>Cosa il simulatore non fa</h2>
+  <ul>
+    <li><b>Non prevede il voto.</b> Per uno scenario sul 2027 servono stime dei voti per collegio, per esempio da sondaggi, e questo è un passaggio a sé, con la sua incertezza.</li>
+    <li><b>Non conosce i seggi per collegio del 2027:</b> la ripartizione è stabilita con decreto del Presidente della Repubblica emanato contestualmente alla convocazione dei comizi. Fino ad allora si usa uno scenario dichiarato.</li>
+    <li><b>Non sceglie al posto della legge.</b> Se manca una lettura approvata per il caso in esame, il calcolo si ferma e ne spiega il motivo.</li>
+    <li><b>Non assegna nomi.</b> Nell'esempio la proclamazione usa candidati segnaposto.</li>
+  </ul>
+  <div class="nota ui">Siete un istituto di ricerca o un gruppo universitario e volete ripetere il calcolo, controllarlo o provarlo sulle vostre stime? Scrivete a <a href="mailto:info@polisim.dev">info@polisim.dev</a>: la documentazione delle verifiche è disponibile su richiesta.</div>
+
+  <h2>Fonti</h2>
+  <ul>
+    <li>Legge 9 ottobre 2026, n. 180, Gazzetta Ufficiale n. 235 del 9 ottobre 2026; ripubblicata con le relative note nella Gazzetta Ufficiale n. 247 del 23 ottobre 2026.</li>
+    <li>Camera dei deputati, Servizio Studi, dossier AC0469f sulla riforma elettorale: tabelle prospettiche delle dotazioni sul censimento 2021, commento agli artt. 83-bis e 17.</li>
+    <li>Ministero dell'Interno, risultati delle elezioni politiche del 25 settembre 2022: Camera e Senato per comune, comprese Valle d'Aosta e Trentino-Alto Adige; Estero per ripartizione alla Camera e per totale nazionale al Senato.</li>
+  </ul>
+  <p class="ui" style="font-size:.85rem;color:var(--gray)">Altre pagine: <a href="/nuova-legge-elettorale-2026-stabilicum.html">cosa cambia con la legge 180/2026</a> · <a href="/seggi-maggioranze/roma/index.html">il calcolatore dei seggi del Comune di Roma</a> · <a href="/metodologia.html">metodologia di PoliSim</a>.</p>
+
+  <section class="en" lang="en">
+    <h2>In English</h2>
+    <p>PoliSim translates a voting scenario into seats under Italy's Law 180/2026. It is not a forecast. In a joint election, the leading lists or coalitions in the two chambers must be formally linked and each must receive at least 42% of the national valid vote in its chamber to qualify for the bonus of 70 Chamber seats and 35 Senate seats. The caps of 220 and 113 exclude seats won abroad. We tested the method using 2022 votes and explicit assumptions about alliances and seat allocations. We checked 468 ordinary seats across 48 Chamber and 26 Senate districts, and verified the other 132 seats separately. All 600 matched the expected allocations. The calculator reports unresolved cases. Documentation of the checks is available on request at <a href="mailto:info@polisim.dev">info@polisim.dev</a>.</p>
+  </section>
+</main>
+<footer class="ui">PoliSim — Open Civic Intelligence · P. IVA 15011001003 · <a href="/privacy.html">Privacy e titolare</a><br>
+  <a href="#metodo">Metodo</a> · <a href="#letture">Letture della legge</a> · <a href="#esempio">Esempio 2022</a> · Codice del sito: <a href="https://github.com/AlCap27/polisim">GitHub (AGPL v3)</a></footer>
+</body>
+</html>
