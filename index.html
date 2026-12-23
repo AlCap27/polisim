@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PoliSim — Seggi e maggioranze, comunicazione civica su dati pubblici</title>
-<meta name="description" content="PoliSim sviluppa strumenti su dati pubblici: il calcolo dei seggi di Camera e Senato con la legge 180/2026, verificato sui voti del 2022, il calcolatore dei seggi di Roma e strumenti per la comunicazione civica.">
+<meta name="description" content="PoliSim sviluppa strumenti su dati pubblici: il calcolo dei seggi di Camera e Senato con la legge 180/2026, verificato sui voti del 2022 come controfattuale, il calcolatore dei seggi di Roma e strumenti per la comunicazione civica.">
 <meta property="og:title" content="PoliSim — Seggi e maggioranze, comunicazione civica su dati pubblici">
 <meta property="og:description" content="Calcolo dei seggi di Camera e Senato con la legge 180/2026, calcolatore dei seggi di Roma, strumenti per la comunicazione civica. Metodo e limiti dichiarati.">
 <link rel="canonical" href="https://polisim.dev/">
@@ -52,7 +52,7 @@
       "name": "PoliSim prevede i seggi di Camera e Senato?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Non prevede il voto: calcola i seggi di Camera e Senato che derivano da uno scenario di voti, con la legge 180/2026. Il metodo è verificato sui voti del 2022 come controfattuale. Il livello di previsione dai sondaggi è il prossimo passo."
+        "text": "Non prevede il voto: calcola i seggi di Camera e Senato che derivano da uno scenario di voti, con la legge 180/2026. Il metodo è verificato sui voti del 2022 come controfattuale. Il livello di previsione dai sondaggi è pianificato dopo il simulatore interattivo."
       }
     },
     {
@@ -121,10 +121,11 @@ body { background: var(--bg); color: var(--black); font-family: var(--font-sans)
 .nav-btn { font-family: var(--font-mono); font-size: 11px; letter-spacing: 2px; color: var(--bg); background: var(--black); padding: 8px 20px; text-decoration: none; text-transform: uppercase; transition: opacity .2s; }
 .nav-btn:hover { opacity: 0.75; }
 .nav-dropdown { position:relative; }
-.nav-dropdown-toggle { font-size:12px; letter-spacing:1px; color:var(--gray-mid); text-decoration:none; text-transform:uppercase; cursor:pointer; }
+.nav-dropdown-toggle { font-size:12px; letter-spacing:1px; color:var(--gray-mid); text-decoration:none; text-transform:uppercase; cursor:pointer; background:none; border:0; padding:0; font-family:inherit; }
 .nav-dropdown-toggle:hover { color:var(--black); }
 .nav-dropdown-menu { display:none; position:absolute; top:100%; left:0; background:var(--bg); border:1px solid var(--border); min-width:220px; z-index:200; padding:8px 0; box-shadow:0 8px 24px rgba(0,0,0,0.08); }
-.nav-dropdown:hover .nav-dropdown-menu { display:block; }
+@media (hover:hover){ .nav-dropdown:hover .nav-dropdown-menu { display:block; } }
+.nav-dropdown.open .nav-dropdown-menu { display:block; }
 .nav-dropdown-menu a { display:block; padding:10px 16px; font-size:11px; letter-spacing:1px; color:var(--gray-mid); text-decoration:none; text-transform:uppercase; transition:color .15s; }
 .nav-dropdown-menu a:hover { color:var(--black); background:#f5f2ec; }
 
@@ -234,7 +235,7 @@ body { background: var(--bg); color: var(--black); font-family: var(--font-sans)
 .caso-m-l { font-family: var(--font-mono); font-size: 9px; letter-spacing: 1.5px; color: #555; text-transform: uppercase; display: block; margin-top: 4px; }
 
 /* FOOTER */
-footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap; }
+footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
 .foot-logo { font-family: var(--font-mono); font-size: 11px; letter-spacing: 3px; color: var(--gray-light); }
 .foot-links { display: flex; gap: 24px; }
 .foot-links a { font-size: 11px; color: var(--gray-light); text-decoration: none; }
@@ -298,6 +299,35 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
   .caso { grid-template-columns: 1fr; padding: 40px; }
   footer { flex-direction: column; gap: 20px; text-align: center; }
 }
+/* Larghezze strette: proposta ASTRA (PROVA.css, collaudo 23/12), griglia con classe */
+.nav-inner { gap:16px }
+.nav-links { gap:14px }
+.nav-links .nav-btn { color:var(--bg) }
+.nav-links>a, .nav-dropdown-toggle { white-space:nowrap }
+.nav-dropdown-menu { left:auto; right:0 }
+footer { flex-direction:column; gap:18px; text-align:center; flex-wrap:wrap }
+.foot-links { flex-wrap:wrap; gap:14px 20px; justify-content:center; min-width:0; max-width:100% }
+.foot-note { text-align:center }
+@media(max-width:1180px){
+  .nav { position:relative }
+  .ticker-wrap { margin-top:0 }
+  .nav-inner { height:auto; flex-direction:column; padding:14px 16px; gap:10px }
+  .nav-links { width:100%; flex-wrap:wrap; justify-content:center; gap:10px 16px }
+  .nav-links a, .nav-dropdown-toggle { font-size:11px; letter-spacing:.6px }
+  .nav-dropdown { position:static }
+  .nav-dropdown-menu { right:auto; left:50%; transform:translateX(-50%); top:100%; width:min(90%,320px) }
+}
+@media(max-width:900px){
+  .badge-grid { grid-template-columns:1fr!important }
+  .hero,.section,.caso,footer,.badge-section { padding-inline:20px!important }
+  .hero-title { font-size:clamp(34px,7vw,52px) }
+  .hero>*,.roadmap-item { min-width:0; overflow-wrap:anywhere }
+  .tri-title { font-size:clamp(25px,7vw,34px) }
+}
+@media(max-width:480px){
+  .segmenti-grid { grid-template-columns:1fr }
+  .nav-links .nav-btn { padding:7px 12px }
+}
 </style>
 </head>
 <body>
@@ -315,8 +345,8 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
       <a href="/fonti.html">Fonti</a>
       <a href="/per-chi.html">Per chi</a>
       <span class="nav-dropdown">
-        <a href="#" class="nav-dropdown-toggle" onclick="return false">Tools ▾</a>
-        <div class="nav-dropdown-menu">
+        <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-controls="toolsMenu">Tools ▾</button>
+        <div class="nav-dropdown-menu" id="toolsMenu">
           <a href="/optimizer.html?tipo=ong">Message Optimizer</a>
           <a href="/segmentatore.html">Segmentatore Database</a>
           <a href="/propensione.html">Modulo Propensione NGO</a>
@@ -339,7 +369,7 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
 <section class="section top-intro">
   <p class="section-kicker">Dati pubblici · Metodo verificabile · Italia 2027</p>
   <h1 class="section-title">Tre strumenti.<br><em style="font-style:italic;color:var(--blue-light);">Un solo metodo.</em></h1>
-  <p class="section-sub">Stessi dati pubblici, stesse regole: dire che cosa si sa, come lo si è verificato e che cosa resta aperto.</p>
+  <p class="section-sub">Fonti dichiarate, verifiche e limiti per ciascuno strumento: dire che cosa si sa, come lo si è verificato e che cosa resta aperto.</p>
 
   <div class="tri-grid">
 
@@ -349,10 +379,10 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
       <div class="tri-title">Comunicazione<br>d'impatto</div>
       <p class="tri-desc">Testa il framing della tua campagna su donatori, volontari e pubblico generale prima di investire in comunicazione. Segmenti granulari su base ISTAT.</p>
       <ul class="tri-feats">
-        <li>Metriche calibrate sul tuo obiettivo</li>
+        <li>Punteggi distinti per obiettivo</li>
         <li>Lasciti, corporate, advocacy — profili distinti</li>
         <li>4 framings alternativi per tema</li>
-        <li>Risk score: probabilità rigetto per segmento</li>
+        <li>Indice comparativo del rischio di rigetto per segmento</li>
         <li>Lift lasciti 1,65× su dataset sintetico (Modulo Propensione)</li>
       </ul>
       <a class="tri-cta tri-cta-o" href="/accesso.html?profilo=ong">Accedi →</a>
@@ -367,7 +397,7 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
       <ul class="tri-feats">
         <li>600 seggi verificati sui voti del 2022 (controfattuale, non previsione)</li>
         <li>Letture della legge dichiarate, non scelte in silenzio</li>
-        <li>Roma: 16 elezioni del 2021 riprodotte esattamente</li>
+        <li>Roma 2021: riprodotti tutti e 16 i riparti dei seggi</li>
       </ul>
       <div class="tri-ctas">
         <a class="tri-cta tri-cta-p" href="/seggi-maggioranze/camera-senato/index.html">Camera e Senato →</a>
@@ -403,15 +433,15 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
 <section class="section">
   <p class="section-kicker">Il lavoro fatto finora</p>
   <h2 class="section-title">Cosa abbiamo costruito</h2>
-  <p class="section-sub">Dati pubblici raccolti e raccordati, strumenti in uso, calcoli verificati. Ogni numero rimanda alla pagina che lo documenta.</p>
+  <p class="section-sub">Dati pubblici raccolti e raccordati, strumenti in uso, calcoli verificati. Esplora i dati, i metodi e gli strumenti.</p>
   <div class="fatto-grid">
-    <div class="fatto"><span class="fatto-n">600</span><span class="fatto-t">Seggi di Camera e Senato</span><span class="fatto-d">Calcolati con la legge 180/2026 fino ai collegi e verificati sui voti del 2022, come controfattuale: tutti coincidono con un calcolo indipendente.</span><a href="/seggi-maggioranze/camera-senato/index.html">Metodo →</a></div>
-    <div class="fatto"><span class="fatto-n">16/16</span><span class="fatto-t">Elezioni di Roma 2021</span><span class="fatto-d">Il calcolatore dei seggi riproduce esattamente l'Assemblea Capitolina e i quindici municipi. Si usa già, con le proprie ipotesi.</span><a href="/seggi-maggioranze/roma/index.html">Calcolatore →</a></div>
-    <div class="fatto"><span class="fatto-n">493.942</span><span class="fatto-t">Sezioni di censimento ISTAT</span><span class="fatto-d">Dati del Censimento permanente 2021 per sezione, in tutte le 20 regioni: istruzione, occupazione, famiglie, età. La base comune dei profili territoriali.</span><a href="/per-chi.html">Dati →</a></div>
-    <div class="fatto"><span class="fatto-n">2022</span><span class="fatto-t">Collegi con comuni e risultati</span><span class="fatto-d">La mappa dei collegi uninominali della Camera con i comuni che li compongono e i risultati elettorali del 2022.</span><a href="/collegi.html">Collegi →</a></div>
-    <div class="fatto"><span class="fatto-n">4.696</span><span class="fatto-t">Rispondenti ITANES 2022</span><span class="fatto-d">Il panel elettorale italiano, insieme alla European Social Survey (2.865 rispondenti), per i cinque segmenti di elettorato usati nella comunicazione.</span><a href="/fonti.html">Fonti →</a></div>
-    <div class="fatto"><span class="fatto-n">A/B</span><span class="fatto-t">Message Optimizer in uso</span><span class="fatto-d">Usato su campagne reali di organizzazioni non profit. Test A/B in corso: i risultati saranno pubblicati quando ci sono.</span><a href="/optimizer.html?tipo=ong">Optimizer →</a></div>
-    <div class="fatto"><span class="fatto-n">0</span><span class="fatto-t">Dati trasmessi dal browser</span><span class="fatto-d">Segmentatore e Data Shield lavorano interamente sul dispositivo: le anagrafiche non lasciano il computer di chi le usa.</span><a href="/anonimizza.html">Data Shield →</a></div>
+    <div class="fatto"><span class="fatto-n">600</span><span class="fatto-t">Seggi di Camera e Senato</span><span class="fatto-d">Sui voti del 2022, applicando la legge 180/2026, i controlli indipendenti confermano l’assegnazione di tutti i 600 seggi. È un esercizio controfattuale.</span><a href="/seggi-maggioranze/camera-senato/index.html">Metodo →</a></div>
+    <div class="fatto"><span class="fatto-n">16/16</span><span class="fatto-t">Roma 2021</span><span class="fatto-d">Riprodotti tutti e 16 i riparti dei seggi, dall’Assemblea Capitolina ai 15 municipi. Il calcolatore si usa già, con le proprie ipotesi.</span><a href="/seggi-maggioranze/roma/index.html">Calcolatore →</a></div>
+    <div class="fatto"><span class="fatto-n">20</span><span class="fatto-t">Regioni con dati ISTAT 2021</span><span class="fatto-d">Dati ISTAT 2021 per sezione di censimento su istruzione, occupazione, famiglie ed età. La base comune dei profili territoriali.</span><a href="/per-chi.html">Dati →</a></div>
+    <div class="fatto"><span class="fatto-n">2022</span><span class="fatto-t">Collegi della Camera 2022</span><span class="fatto-d">Tabella dei collegi uninominali con capoluogo, numero di comuni e quote di centrodestra e centrosinistra.</span><a href="/collegi.html">Collegi →</a></div>
+    <div class="fatto"><span class="fatto-n">4.696</span><span class="fatto-t">ITANES 2022</span><span class="fatto-d">4.696 rispondenti dopo le elezioni. I profili dei cinque segmenti integrano anche informazioni da ESS Round 11 Italia (2.865 intervistati).</span><a href="/per-chi.html">Basi dati →</a></div>
+    <div class="fatto"><span class="fatto-n">A/B</span><span class="fatto-t">Message Optimizer in uso</span><span class="fatto-d">Organizzazioni non profit hanno usato Message Optimizer in campagne reali. Sono in corso test A/B per confrontare le varianti. L’efficacia dei punteggi resta da verificare.</span><a href="/optimizer.html?tipo=ong">Optimizer →</a></div>
+    <div class="fatto"><span class="fatto-n">Locale</span><span class="fatto-t">File elaborati in locale</span><span class="fatto-d">Segmentatore e Data Shield analizzano i file caricati sul dispositivo.</span><a href="/segmentatore.html">Segmentatore →</a><a href="/anonimizza.html">Data Shield →</a></div>
     <div class="fatto"><span class="fatto-n">6</span><span class="fatto-t">Prove regionali del modello storico</span><span class="fatto-d">Il modello costruito sul Rosatellum, con metodo, backtest e limiti, resta consultabile come archivio insieme al white paper in italiano e in inglese.</span><a href="/validazione.html">Archivio →</a></div>
   </div>
   <p class="fatto-nota">Guide pubbliche: <a href="/nuova-legge-elettorale-2026-stabilicum.html">la legge 180/2026</a> · <a href="/voto-fuori-sede-elezioni-politiche-2027.html">il voto fuori sede</a> · <a href="/soglie-preferenze-roma-comunali.html">le soglie di preferenza a Roma</a>. Il calcolo sui voti del 2022 verifica il metodo e non è una previsione.</p>
@@ -444,8 +474,8 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
 <hr class="section-divider">
 
 <!-- CIVIC TECH BADGE -->
-<section style="max-width:1200px;margin:0 auto;padding:32px 40px;">
-  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);">
+<section class="badge-section" style="max-width:1200px;margin:0 auto;padding:32px 40px;">
+  <div class="badge-grid" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);">
 
     <!-- Badge 1: Infrastruttura europea -->
     <div style="background:#f5f8f0;padding:20px 24px;display:flex;gap:14px;align-items:flex-start;">
@@ -524,7 +554,7 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
     </div>
     <div class="roadmap-item dev">
       <span class="roadmap-badge badge-planned">Archivio · Rosatellum</span>
-      <div class="roadmap-title">MRP Dirichlet-Multinomial bayesiano</div>
+      <div class="roadmap-title">MRP storico · confronto con OLS</div>
       <p class="roadmap-desc">Il white paper riporta per il modello MRP storico un errore RMSE di 4,28 punti percentuali sui 23 collegi del test Lombardia 2023.</p>
       <p class="roadmap-tech">statsmodels MixedLM · Gelman & Little 1997 · Wang et al. IJF 2021</p>
     </div>
@@ -537,7 +567,7 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
     <div class="roadmap-item live">
       <span class="roadmap-badge badge-live">✓ Fatto</span>
       <div class="roadmap-title">Calcolo dei seggi con la legge 180</div>
-      <p class="roadmap-desc">Camera e Senato, con e senza premio, con i tetti di 220 e 113 seggi, fino ai collegi. Verificato sui voti del 2022 come controfattuale. <a href="/seggi-maggioranze/camera-senato/index.html" style="color:var(--blue-light);">Metodo e verifiche →</a></p>
+      <p class="roadmap-desc">Camera e Senato, con e senza premio, con i tetti di 220 e 113 seggi sui seggi interni di chi riceve il premio, fino ai collegi. Verificato sui voti del 2022 come controfattuale. <a href="/seggi-maggioranze/camera-senato/index.html" style="color:var(--blue-light);">Metodo e verifiche →</a></p>
     </div>
     <div class="roadmap-item dev">
       <span class="roadmap-badge badge-dev">◐ In preparazione</span>
@@ -564,7 +594,7 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
     <div class="roadmap-item dev">
       <span class="roadmap-badge badge-dev">◐ In corso</span>
       <div class="roadmap-title">A/B testing dei messaggi</div>
-      <p class="roadmap-desc">Varianti di messaggio messe a confronto su campagne reali di organizzazioni non profit. I risultati saranno pubblicati, anche se sfavorevoli.</p>
+      <p class="roadmap-desc">Organizzazioni non profit hanno usato Message Optimizer in campagne reali. Sono in corso test A/B per confrontare le varianti. L’efficacia dei punteggi resta da verificare.</p>
       <p class="roadmap-tech">scoring comparativo · Brevo email</p>
     </div>
     <div class="roadmap-item">
@@ -631,7 +661,7 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
     </div>
     <div class="faq-item">
       <h3 class="faq-q">PoliSim prevede i seggi di Camera e Senato?</h3>
-      <p class="faq-a">Non prevede il voto: calcola i seggi di Camera e Senato che derivano da uno scenario di voti, con la legge 180/2026. Il metodo è verificato sui voti del 2022 come controfattuale. Il livello di previsione dai sondaggi è il prossimo passo.</p>
+      <p class="faq-a">Non prevede il voto: calcola i seggi di Camera e Senato che derivano da uno scenario di voti, con la legge 180/2026. Il metodo è verificato sui voti del 2022 come controfattuale. Il livello di previsione dai sondaggi è pianificato dopo il simulatore interattivo.</p>
     </div>
     <div class="faq-item">
       <h3 class="faq-q">Quali sono i prossimi sviluppi di PoliSim?</h3>
@@ -670,10 +700,10 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
     <a href="/method-history.html">Historical method (EN)</a>
     <a href="/en.html">English</a>
   </div>
-  <div class="foot-note">PoliSim è uno strumento indipendente · Sperimentato nel movimento civico <a href="https://qitalia.org" target="_blank">Q-Italia</a> (qitalia.org) · Altri progetti: <a href="https://www.agentabile.dev" target="_blank">Agentabile</a> · <a href="https://www.editron.net" target="_blank">Editron</a><br><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5c35323a331c2c3330352f35317238392a">[email&#160;protected]</a> · Beta pubblica · Pilot partners benvenuti</div>
+  <div class="foot-note">PoliSim è uno strumento indipendente · Sperimentato nel movimento civico <a href="https://qitalia.org" target="_blank">Q-Italia</a> (qitalia.org) · Altri progetti: <a href="https://www.agentabile.dev" target="_blank">Agentabile</a> · <a href="https://www.editron.net" target="_blank">Editron</a><br><a href="mailto:info@polisim.dev">info@polisim.dev</a> · Beta pubblica · Pilot partners benvenuti</div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
 const cits = [
   { s: 'ITANES 2022 · Vezzoni et al.', t: 'Panel elettorale italiano — N=4.696 rispondenti, 326 variabili. DOI: 10.13130/RD_UNIMI/JV77WR', url: 'https://doi.org/10.13130/RD_UNIMI/JV77WR' },
   { s: 'Wang et al. · IJF 2014', t: 'MRP: forecasting elections with non-representative polls — riferimento del modello MRP storico di PoliSim', url: 'https://doi.org/10.1016/j.ijforecast.2014.06.001' },
@@ -688,6 +718,14 @@ const cits = [
 
 const tk = document.getElementById('tickerTrack');
 const all = [...cits, ...cits];
+const dd = document.querySelector('.nav-dropdown');
+const ddBtn = dd.querySelector('.nav-dropdown-toggle');
+function ddSet(open){ dd.classList.toggle('open', open); ddBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+ddBtn.addEventListener('click', e => { e.stopPropagation(); ddSet(!dd.classList.contains('open')); });
+document.addEventListener('click', e => { if (!dd.contains(e.target)) ddSet(false); });
+dd.addEventListener('focusout', e => { if (!dd.contains(e.relatedTarget)) ddSet(false); });
+dd.addEventListener('keydown', e => { if (e.key === 'Escape') { ddSet(false); ddBtn.focus(); } });
+
 tk.innerHTML = all.map(c => `<a class="ticker-item" href="${c.url}" target="_blank" rel="noopener"><span class="t-source">${c.s}</span><span class="t-sep">·</span><span>${c.t}</span></a>`).join('');
 </script>
 
