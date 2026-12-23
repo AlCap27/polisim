@@ -264,6 +264,15 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
 .tri-nota { font-size:12px; color:var(--gray-mid); background:#eef2f7; border-left:3px solid #1e3a5f; padding:.55rem .75rem; margin:0 0 1rem; line-height:1.5; }
 .top-intro { padding-top:48px; padding-bottom:40px; }
 .top-intro .section-title { font-size:clamp(36px,4.6vw,58px); }
+.fatto-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); border:1px solid var(--border); margin-top:28px; }
+.fatto { background:var(--bg); padding:22px 20px; display:flex; flex-direction:column; }
+.fatto-n { font-family:var(--font-serif); font-size:34px; color:var(--blue); line-height:1; margin-bottom:8px; }
+.fatto-t { font-size:13px; color:var(--black); font-weight:500; margin-bottom:6px; }
+.fatto-d { font-size:12px; color:var(--gray); line-height:1.55; flex:1; }
+.fatto a { font-family:var(--font-mono); font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:var(--blue-light); text-decoration:none; margin-top:10px; }
+.fatto-nota { font-size:12px; color:var(--gray); margin-top:12px; line-height:1.5; }
+@media (max-width:900px){ .fatto-grid { grid-template-columns:repeat(2,1fr); } }
+@media (max-width:520px){ .fatto-grid { grid-template-columns:1fr; } }
 .tri-desc { font-size:13px; color:var(--gray); line-height:1.7; margin-bottom:18px; }
 .tri-feats { list-style:none; margin-bottom:24px; }
 .tri-feats li { font-size:12px; color:var(--gray-mid); padding:5px 0; border-bottom:1px solid var(--border); }
@@ -349,20 +358,6 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
       <a class="tri-cta tri-cta-o" href="/accesso.html?profilo=ong">Accedi →</a>
     </div>
 
-    <div class="tri-card tri-brand" id="civici">
-      <div class="tri-accent tri-accent-b"></div>
-      <span class="tri-kicker tri-k-b">Enti civici</span>
-      <div class="tri-title">Comunicazione<br>istituzionale</div>
-      <p class="tri-desc">Testa i tuoi messaggi su vertenze, campagne sociali e comunicazione pubblica. Valutazione coerenza con statuto e valori dell'organizzazione.</p>
-      <ul class="tri-feats">
-        <li>Analisi framing Entman — 4 dimensioni</li>
-        <li>Score coerenza valoriale dichiarata</li>
-        <li>Varianti ottimizzate per segmento</li>
-        <li>Dati ISTAT 2021 per territorio</li>
-      </ul>
-      <a class="tri-cta tri-cta-b" href="/accesso.html?profilo=civic">Accedi →</a>
-    </div>
-
     <div class="tri-card tri-partiti" id="partiti">
       <div class="tri-accent tri-accent-p"></div>
       <span class="tri-kicker tri-k-p">Seggi e maggioranze</span>
@@ -380,12 +375,46 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
       </div>
     </div>
 
+    <div class="tri-card tri-brand" id="civici">
+      <div class="tri-accent tri-accent-b"></div>
+      <span class="tri-kicker tri-k-b">Enti civici</span>
+      <div class="tri-title">Comunicazione<br>istituzionale</div>
+      <p class="tri-desc">Testa i tuoi messaggi su vertenze, campagne sociali e comunicazione pubblica. Valutazione coerenza con statuto e valori dell'organizzazione.</p>
+      <ul class="tri-feats">
+        <li>Analisi framing Entman — 4 dimensioni</li>
+        <li>Score coerenza valoriale dichiarata</li>
+        <li>Varianti ottimizzate per segmento</li>
+        <li>Dati ISTAT 2021 per territorio</li>
+      </ul>
+      <a class="tri-cta tri-cta-b" href="/accesso.html?profilo=civic">Accedi →</a>
+    </div>
+
   </div>
 
   <div class="tri-footer">
     <p class="tri-footer-main">Base dati comune · ISTAT Censimento Permanente 2021 · Eligendo OpenData · ITANES 2022<sup>*</sup></p>
     <p class="tri-footer-note"><sup>*</sup> ITANES (Italian National Election Studies) — panel elettorale italiano, consorzio universitario. N=4.696 rispondenti, 326 variabili. DOI: 10.13130/RD_UNIMI/JV77WR</p>
   </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- COSA ABBIAMO COSTRUITO -->
+<section class="section">
+  <p class="section-kicker">Il lavoro fatto finora</p>
+  <h2 class="section-title">Cosa abbiamo costruito</h2>
+  <p class="section-sub">Dati pubblici raccolti e raccordati, strumenti in uso, calcoli verificati. Ogni numero rimanda alla pagina che lo documenta.</p>
+  <div class="fatto-grid">
+    <div class="fatto"><span class="fatto-n">600</span><span class="fatto-t">Seggi di Camera e Senato</span><span class="fatto-d">Calcolati con la legge 180/2026 fino ai collegi e verificati sui voti del 2022, come controfattuale: tutti coincidono con un calcolo indipendente.</span><a href="/seggi-maggioranze/camera-senato/index.html">Metodo →</a></div>
+    <div class="fatto"><span class="fatto-n">16/16</span><span class="fatto-t">Elezioni di Roma 2021</span><span class="fatto-d">Il calcolatore dei seggi riproduce esattamente l'Assemblea Capitolina e i quindici municipi. Si usa già, con le proprie ipotesi.</span><a href="/seggi-maggioranze/roma/index.html">Calcolatore →</a></div>
+    <div class="fatto"><span class="fatto-n">493.942</span><span class="fatto-t">Sezioni di censimento ISTAT</span><span class="fatto-d">Dati del Censimento permanente 2021 per sezione, in tutte le 20 regioni: istruzione, occupazione, famiglie, età. La base comune dei profili territoriali.</span><a href="/per-chi.html">Dati →</a></div>
+    <div class="fatto"><span class="fatto-n">2022</span><span class="fatto-t">Collegi con comuni e risultati</span><span class="fatto-d">La mappa dei collegi uninominali della Camera con i comuni che li compongono e i risultati elettorali del 2022.</span><a href="/collegi.html">Collegi →</a></div>
+    <div class="fatto"><span class="fatto-n">4.696</span><span class="fatto-t">Rispondenti ITANES 2022</span><span class="fatto-d">Il panel elettorale italiano, insieme alla European Social Survey (2.865 rispondenti), per i cinque segmenti di elettorato usati nella comunicazione.</span><a href="/fonti.html">Fonti →</a></div>
+    <div class="fatto"><span class="fatto-n">A/B</span><span class="fatto-t">Message Optimizer in uso</span><span class="fatto-d">Usato su campagne reali di organizzazioni non profit. Test A/B in corso: i risultati saranno pubblicati quando ci sono.</span><a href="/optimizer.html?tipo=ong">Optimizer →</a></div>
+    <div class="fatto"><span class="fatto-n">0</span><span class="fatto-t">Dati trasmessi dal browser</span><span class="fatto-d">Segmentatore e Data Shield lavorano interamente sul dispositivo: le anagrafiche non lasciano il computer di chi le usa.</span><a href="/anonimizza.html">Data Shield →</a></div>
+    <div class="fatto"><span class="fatto-n">6</span><span class="fatto-t">Prove regionali del modello storico</span><span class="fatto-d">Il modello costruito sul Rosatellum, con metodo, backtest e limiti, resta consultabile come archivio insieme al white paper in italiano e in inglese.</span><a href="/validazione.html">Archivio →</a></div>
+  </div>
+  <p class="fatto-nota">Guide pubbliche: <a href="/nuova-legge-elettorale-2026-stabilicum.html">la legge 180/2026</a> · <a href="/voto-fuori-sede-elezioni-politiche-2027.html">il voto fuori sede</a> · <a href="/soglie-preferenze-roma-comunali.html">le soglie di preferenza a Roma</a>. Il calcolo sui voti del 2022 verifica il metodo e non è una previsione.</p>
 </section>
 
 <hr class="section-divider">
@@ -399,12 +428,6 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
     <div class="hero-ctas">
 
     </div>
-    <div class="hero-stats">
-      <div class="hero-stat"><span class="hero-stat-n">600</span><span class="hero-stat-l">Seggi di Camera e Senato verificati sui voti 2022 · legge 180</span></div>
-      <div class="hero-stat"><span class="hero-stat-n">16/16</span><span class="hero-stat-l">Elezioni di Roma 2021 riprodotte · Campidoglio e municipi</span></div>
-      <div class="hero-stat"><span class="hero-stat-n">71M</span><span class="hero-stat-l">Osservazioni ISTAT 2021</span></div>
-    </div>
-    <p style="font-size:12px;color:var(--gray,#8a8a8a);margin-top:12px;line-height:1.5;">Il calcolo sui voti del 2022 è un controfattuale per verificare il metodo, non una previsione. I numeri del vecchio modello costruito sul Rosatellum sono nell'archivio, più sotto.</p>
   </div>
   <div>
     <div class="hero-quote">
@@ -538,11 +561,16 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
       <p class="roadmap-desc">Integrazione ascolto social per calibrare i pesi dei segmenti in tempo reale. Segnali da X/Twitter, Telegram pubblici e Reddit per misurare sentiment per tema e territorio.</p>
       <p class="roadmap-tech">Apify · sentiment analysis · calibrazione bayesiana</p>
     </div>
+    <div class="roadmap-item dev">
+      <span class="roadmap-badge badge-dev">◐ In corso</span>
+      <div class="roadmap-title">A/B testing dei messaggi</div>
+      <p class="roadmap-desc">Varianti di messaggio messe a confronto su campagne reali di organizzazioni non profit. I risultati saranno pubblicati, anche se sfavorevoli.</p>
+      <p class="roadmap-tech">scoring comparativo · Brevo email</p>
+    </div>
     <div class="roadmap-item">
       <span class="roadmap-badge badge-planned">◌ Pianificato</span>
-      <div class="roadmap-title">A/B testing messaggi · Polling aggregator</div>
-      <p class="roadmap-desc">Test ante-campagna su varianti di messaggio con scoring comparativo. Integrazione aggregatore sondaggi pubblici per confronto diretto con output MRP e calibrazione del prior bayesiano.</p>
-      <p class="roadmap-tech">scoring comparativo · ISTAT 2023 update · Brevo email</p>
+      <div class="roadmap-title">Aggregatore di sondaggi</div>
+      <p class="roadmap-desc">Raccolta dei sondaggi pubblici come ingresso del livello di previsione, con fonte e data di ciascuna rilevazione.</p>
     </div>
   </div>
 </section>
@@ -559,7 +587,7 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
   <div class="limit-grid">
     <div class="limit-item">
       <span class="limit-badge">⚠ LLM layer non validato</span>
-      <p class="limit-text">Il layer di ottimizzazione dei messaggi usa Claude Sonnet. Il modello non è stato validato empiricamente su outcome reali di campagna. I punteggi sono calibrati su esperti, non su A/B test di campo.</p>
+      <p class="limit-text">Il layer di ottimizzazione dei messaggi usa Claude Sonnet. Il modello non è ancora validato su esiti reali di campagna: i test A/B sono in corso. Fino ai risultati, i punteggi restano calibrati su giudizio esperto.</p>
     </div>
     <div class="limit-item">
       <span class="limit-badge">⚠ Il calcolo dei seggi non prevede il voto</span>
