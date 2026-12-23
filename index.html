@@ -3,13 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PoliSim — Simulatore Elettorale e Message Optimizer per l'Italia</title>
-<meta name="description" content="PoliSim sviluppa strumenti di comunicazione civica e un simulatore dei seggi. La versione 5 è in prova su scenari sintetici della Camera.">
-<meta property="og:title" content="PoliSim — Comunicazione civica trasparente su dati pubblici">
-<meta property="og:description" content="Strumenti per la comunicazione civica e prove di riparto dei seggi su scenari sintetici della Camera.">
+<title>PoliSim — Seggi e maggioranze, comunicazione civica su dati pubblici</title>
+<meta name="description" content="PoliSim sviluppa strumenti su dati pubblici: il calcolo dei seggi di Camera e Senato con la legge 180/2026, verificato sui voti del 2022, il calcolatore dei seggi di Roma e strumenti per la comunicazione civica.">
+<meta property="og:title" content="PoliSim — Seggi e maggioranze, comunicazione civica su dati pubblici">
+<meta property="og:description" content="Calcolo dei seggi di Camera e Senato con la legge 180/2026, calcolatore dei seggi di Roma, strumenti per la comunicazione civica. Metodo e limiti dichiarati.">
 <link rel="canonical" href="https://polisim.dev/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
 {
@@ -18,10 +16,10 @@
   "name": "PoliSim",
   "url": "https://polisim.dev",
   "applicationCategory": "PoliticalAnalysisTool",
-  "description": "Simulatore dei seggi in sviluppo su scenari sintetici della Camera. Message optimizer su 5 segmenti demografici empirici.",
+  "description": "Calcolo dei seggi di Camera e Senato con la legge 180/2026, verificato sui voti del 2022 come controfattuale; calcolatore dei seggi del Comune di Roma; message optimizer su 5 segmenti demografici empirici.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
   "featureList": [
-    "Riparto dei seggi su scenari sintetici della Camera",
+    "Calcolo dei seggi di Camera e Senato con la legge 180/2026 (metodo e verifiche pubblicati)", "Calcolatore dei seggi del Comune di Roma",
     "5 segmenti demografici da ITANES 2022 (N=4.696)",
     "Message optimizer per istituzioni e pilot partners"
   ]
@@ -51,10 +49,10 @@
     },
     {
       "@type": "Question",
-      "name": "PoliSim prevede i seggi Camera e Senato?",
+      "name": "PoliSim prevede i seggi di Camera e Senato?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Le previsioni elettorali sono sospese. La versione 5 è stata provata su scenari sintetici della sola Camera."
+        "text": "Non prevede il voto: calcola i seggi di Camera e Senato che derivano da uno scenario di voti, con la legge 180/2026. Il metodo è verificato sui voti del 2022 come controfattuale. Il livello di previsione dai sondaggi è il prossimo passo."
       }
     },
     {
@@ -62,7 +60,7 @@
       "name": "Quali sono i prossimi sviluppi di PoliSim?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Per applicare il simulatore a una rilevazione reale occorre definire i collegi di destinazione e il modo in cui distribuire al loro interno i voti stimati per macroarea."
+        "text": "Il simulatore interattivo di Camera e Senato, oggi in preparazione, e poi un livello di previsione che stimi i voti collegio per collegio dai sondaggi, con l'incertezza dichiarata. Per costruirlo servono dati di istituti di ricerca."
       }
     },
     {
@@ -252,7 +250,7 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
 .tri-brand::before  { background:#6b1a1a; }
 .tri-card:hover { transform:scale(1.035); z-index:10; box-shadow:0 16px 48px rgba(0,0,0,0.13); }
 .tri-card:hover::before { opacity:0.08; }
-.tri-accent { position:absolute; top:0; left:0; right:0; height:3px; transform:scaleX(0.35); transform-origin:left; transition:transform .25s ease, opacity .25s ease; opacity:0.5; }
+.tri-accent { position:absolute; top:0; left:0; right:0; height:5px; transform:scaleX(1); transform-origin:left; transition:opacity .25s ease; opacity:0.9; }
 .tri-card:hover .tri-accent { transform:scaleX(1); opacity:1; }
 .tri-accent-p { background:#1e3a5f; }
 .tri-accent-o { background:#1a4a2a; }
@@ -261,7 +259,11 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
 .tri-k-p { color:var(--blue-light); }
 .tri-k-o { color:#2a7a3a; }
 .tri-k-b { color:#c0392b; }
-.tri-title { font-family:var(--font-serif); font-size:30px; font-weight:300; color:var(--black); line-height:1.1; margin-bottom:12px; }
+.tri-title { font-family:var(--font-serif); font-size:34px; font-weight:400; color:var(--black); line-height:1.1; margin-bottom:12px; }
+.tri-ctas { display:flex; flex-wrap:wrap; gap:8px; }
+.tri-nota { font-size:12px; color:var(--gray-mid); background:#eef2f7; border-left:3px solid #1e3a5f; padding:.55rem .75rem; margin:0 0 1rem; line-height:1.5; }
+.top-intro { padding-top:48px; padding-bottom:40px; }
+.top-intro .section-title { font-size:clamp(36px,4.6vw,58px); }
 .tri-desc { font-size:13px; color:var(--gray); line-height:1.7; margin-bottom:18px; }
 .tri-feats { list-style:none; margin-bottom:24px; }
 .tri-feats li { font-size:12px; color:var(--gray-mid); padding:5px 0; border-bottom:1px solid var(--border); }
@@ -296,8 +298,9 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
   <div class="nav-inner">
     <a class="nav-logo" href="/">POLISIM</a>
     <div class="nav-links">
+      <a href="/seggi-maggioranze/camera-senato/index.html">Seggi e maggioranze</a>
       <a href="/metodologia.html">Metodologia</a>
-      <a href="/validazione.html">Validazione</a>
+      <a href="/validazione.html">Validazione storica</a>
       <a href="/comunicazione-politica.html">Comunicazione</a>
       <a href="/omni4.html">Omni4</a>
       <a href="/fonti.html">Fonti</a>
@@ -323,41 +326,11 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
   <div class="ticker-track" id="tickerTrack"></div>
 </div>
 
-<!-- HERO -->
-<section class="hero">
-  <div>
-    <p class="hero-kicker">Simulatore Elettorale · Message Optimizer · Italia 2027</p>
-    <h1 class="hero-title">Comunicazione civica<br><em>trasparente</em> su dati pubblici</h1>
-    <p class="hero-sub">PoliSim collega census data aperti (ISTAT, Eurostat), principi verificabili (statuti, carte dei valori) e AI con limitazioni dichiarate per aiutare organizzazioni civiche a comunicare in modo coerente e misurabile.</p>
-    <div class="hero-ctas">
-
-    </div>
-    <div class="hero-stats">
-      <div class="hero-stat"><span class="hero-stat-n">71M</span><span class="hero-stat-l">Osservazioni ISTAT 2021</span></div>
-      <div class="hero-stat"><span class="hero-stat-n">139</span><span class="hero-stat-l">Collegi nel dataset storico · età, istruzione, occupazione, reddito</span></div>
-      <div class="hero-stat"><span class="hero-stat-n">4,3 pp</span><span class="hero-stat-l">Errore RMSE storico · Lombardia 2023</span></div>
-      <div class="hero-stat"><span class="hero-stat-n">1.65×</span><span class="hero-stat-l">Lift lasciti · dataset sintetico · Modulo Propensione NGO</span></div>
-    </div>
-    <!-- Nota metriche MRP (TO 2026-10-27) -->
-    <p style="font-size:12px;color:var(--gray,#8a8a8a);margin-top:12px;line-height:1.5;">Il dato di errore riguarda il modello MRP del periodo Rosatellum. La validazione elettorale della versione 5 resta aperta.</p>
-  </div>
-  <div>
-    <div class="hero-quote">
-      <p class="hero-quote-text">La coerenza tra principi dichiarati e messaggi reali è il fattore più predittivo della fiducia istituzionale nelle organizzazioni civiche.</p>
-      <p class="hero-quote-source">PoliSim usa dati pubblici (ISTAT, Eligendo) e AI trasparente per aiutare enti civici, comuni e ONG a mantenere questa coerenza in modo verificabile. <a href="/metodologia.html" style="color:var(--blue-light);text-decoration:none;">Metodologia →</a></p>
-    </div>
-  </div>
-</section>
-
-<hr class="section-divider">
-
-
-
 <!-- PER CHI — tripartita con hover -->
-<section class="section">
-  <p class="section-kicker">Tre verticali · Una piattaforma</p>
-  <h2 class="section-title">Il messaggio giusto.<br><em style="font-style:italic;color:var(--blue-light);">Per il segmento giusto.</em></h2>
-  <p class="section-sub">Stessi dati, stessa metodologia. Profili calibrati sul tuo contesto.</p>
+<section class="section top-intro">
+  <p class="section-kicker">Dati pubblici · Metodo verificabile · Italia 2027</p>
+  <h1 class="section-title">Tre strumenti.<br><em style="font-style:italic;color:var(--blue-light);">Un solo metodo.</em></h1>
+  <p class="section-sub">Stessi dati pubblici, stesse regole: dire che cosa si sa, come lo si è verificato e che cosa resta aperto.</p>
 
   <div class="tri-grid">
 
@@ -371,6 +344,7 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
         <li>Lasciti, corporate, advocacy — profili distinti</li>
         <li>4 framings alternativi per tema</li>
         <li>Risk score: probabilità rigetto per segmento</li>
+        <li>Lift lasciti 1,65× su dataset sintetico (Modulo Propensione)</li>
       </ul>
       <a class="tri-cta tri-cta-o" href="/accesso.html?profilo=ong">Accedi →</a>
     </div>
@@ -391,20 +365,19 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
 
     <div class="tri-card tri-partiti" id="partiti">
       <div class="tri-accent tri-accent-p"></div>
-      <span class="tri-kicker tri-k-p">Partiti &amp; consulenti politici</span>
+      <span class="tri-kicker tri-k-p">Seggi e maggioranze</span>
       <div class="tri-title">Intelligenza<br>elettorale</div>
-      <p class="tri-desc">Come cambia il riparto quando gli stessi voti si spostano in collegi diversi? La demo Camera esplora questa domanda con tre liste e due collegi inventati.</p>
-      <!-- Callout ristrutturazione (TO 2026-10-27) -->
-      <div style="background:#fff3cd;border-left:4px solid #f0ad4e;padding:.75rem .9rem;margin:0 0 1rem;color:#664d03;line-height:1.5;border-radius:4px;font-size:13px;">
-        <strong style="display:block;margin-bottom:.3rem;">⚠ Simulatore in ristrutturazione</strong>
-        Le previsioni sono sospese. Il nuovo simulatore è in sviluppo sul profilo della legge 180/2026.
-      </div>
+      <p class="tri-desc">Come la legge 180/2026 trasforma i voti in seggi di Camera e Senato, fino al singolo collegio, con premio, tetti e compensazioni. E come si dividono i seggi in Campidoglio e nei municipi di Roma.</p>
+      <p class="tri-nota">Il calcolatore di Roma si usa già. Il simulatore interattivo di Camera e Senato è in preparazione: oggi sono pubblicati metodo, letture della legge e verifiche.</p>
       <ul class="tri-feats">
-        <li>21 scenari sintetici della Camera</li>
-        <li>17 riparti completi</li>
-        <li>4 casi aperti nella compensazione fra collegi</li>
+        <li>600 seggi verificati sui voti del 2022 (controfattuale, non previsione)</li>
+        <li>Letture della legge dichiarate, non scelte in silenzio</li>
+        <li>Roma: 16 elezioni del 2021 riprodotte esattamente</li>
       </ul>
-      <a class="tri-cta tri-cta-p" href="/per-chi.html#partiti">Leggi cosa mostra la demo →</a>
+      <div class="tri-ctas">
+        <a class="tri-cta tri-cta-p" href="/seggi-maggioranze/camera-senato/index.html">Camera e Senato →</a>
+        <a class="tri-cta tri-cta-p" href="/seggi-maggioranze/roma/index.html">Roma →</a>
+      </div>
     </div>
 
   </div>
@@ -417,6 +390,36 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
 
 <hr class="section-divider">
 
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <p class="hero-kicker">Che cosa fa PoliSim</p>
+    <h2 class="hero-title">Comunicazione civica<br><em>trasparente</em> su dati pubblici</h2>
+    <p class="hero-sub">PoliSim collega census data aperti (ISTAT, Eurostat), principi verificabili (statuti, carte dei valori) e AI con limitazioni dichiarate per aiutare organizzazioni civiche a comunicare in modo coerente e misurabile.</p>
+    <div class="hero-ctas">
+
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="hero-stat-n">600</span><span class="hero-stat-l">Seggi di Camera e Senato verificati sui voti 2022 · legge 180</span></div>
+      <div class="hero-stat"><span class="hero-stat-n">16/16</span><span class="hero-stat-l">Elezioni di Roma 2021 riprodotte · Campidoglio e municipi</span></div>
+      <div class="hero-stat"><span class="hero-stat-n">71M</span><span class="hero-stat-l">Osservazioni ISTAT 2021</span></div>
+    </div>
+    <p style="font-size:12px;color:var(--gray,#8a8a8a);margin-top:12px;line-height:1.5;">Il calcolo sui voti del 2022 è un controfattuale per verificare il metodo, non una previsione. I numeri del vecchio modello costruito sul Rosatellum sono nell'archivio, più sotto.</p>
+  </div>
+  <div>
+    <div class="hero-quote">
+      <p class="hero-quote-text">Principi dichiarati e messaggi reali devono dire la stessa cosa.</p>
+      <p class="hero-quote-source">PoliSim usa dati pubblici (ISTAT, Eligendo) e AI trasparente per aiutare enti civici, comuni e ONG a mantenere questa coerenza in modo verificabile. <a href="/metodologia.html" style="color:var(--blue-light);text-decoration:none;">Metodologia →</a></p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+
+
+<hr class="section-divider">
+
 <!-- CIVIC TECH BADGE -->
 <section style="max-width:1200px;margin:0 auto;padding:32px 40px;">
   <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);">
@@ -426,7 +429,7 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
       <div style="font-size:22px;flex-shrink:0;">🇪🇺</div>
       <div>
         <p style="font-family:var(--font-mono);font-size:8px;letter-spacing:2px;text-transform:uppercase;color:#2a7a3a;margin-bottom:5px;">Infrastruttura Civica Europea</p>
-        <p style="font-size:12px;color:var(--gray);line-height:1.6;">Dati pubblici ISTAT · Eligendo · ESS · TRIPOL. AI trasparente con limitazioni dichiarate. Open source Q3 2026.</p>
+        <p style="font-size:12px;color:var(--gray);line-height:1.6;">Dati pubblici ISTAT · Eligendo · ESS · TRIPOL. AI trasparente con limitazioni dichiarate. Codice del sito pubblico su GitHub (AGPL v3).</p>
       </div>
     </div>
 
@@ -468,9 +471,9 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
     </div>
     <div class="cf-step">
       <div class="cf-n">02</div>
-      <div class="cf-title">Il riparto nella demo Camera</div>
-      <p class="cf-desc">In uno scenario sintetico, trasferire 960 voti da una lista a un’altra porta ALFA da 200 a 201 seggi. A parità di voti nazionali per lista, cambia il collegio che assegna il seggio decisivo.</p>
-      <p class="cf-tag">Tre liste · Due collegi inventati</p>
+      <div class="cf-title">Il riparto con la legge 180</div>
+      <p class="cf-desc">Dai voti di lista ai seggi di Camera e Senato, collegio per collegio: soglie, premio, tetti e compensazioni. Sui voti del 2022, usati come controfattuale, le assegnazioni di tutti i 600 seggi coincidono con un calcolo indipendente.</p>
+      <p class="cf-tag"><a href="/seggi-maggioranze/camera-senato/index.html" style="color:inherit;">Legge 180/2026 · Camera e Senato · Metodo →</a></p>
     </div>
     <div class="cf-step">
       <div class="cf-n">03</div>
@@ -508,10 +511,20 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
       <p class="roadmap-desc">Nel percorso storico, il profilo impostato nel simulatore nazionale veniva trasferito al modello MRP per l’analisi per collegio.</p>
       <p class="roadmap-tech">sessionStorage · api2.polisim.dev/api/valuta-coerenza · Claude Sonnet</p>
     </div>
+    <div class="roadmap-item live">
+      <span class="roadmap-badge badge-live">✓ Fatto</span>
+      <div class="roadmap-title">Calcolo dei seggi con la legge 180</div>
+      <p class="roadmap-desc">Camera e Senato, con e senza premio, con i tetti di 220 e 113 seggi, fino ai collegi. Verificato sui voti del 2022 come controfattuale. <a href="/seggi-maggioranze/camera-senato/index.html" style="color:var(--blue-light);">Metodo e verifiche →</a></p>
+    </div>
+    <div class="roadmap-item dev">
+      <span class="roadmap-badge badge-dev">◐ In preparazione</span>
+      <div class="roadmap-title">Simulatore interattivo Camera e Senato</div>
+      <p class="roadmap-desc">Inserire uno scenario di voto e vedere i seggi che ne derivano, con le stesse regole e gli stessi arresti motivati del calcolo verificato.</p>
+    </div>
     <div class="roadmap-item">
       <span class="roadmap-badge badge-planned">◌ Pianificato</span>
-      <div class="roadmap-title">Geografia del simulatore Camera</div>
-      <p class="roadmap-desc">Per applicare il simulatore a una rilevazione reale occorre definire i collegi di destinazione e il modo in cui distribuire al loro interno i voti stimati per macroarea.</p>
+      <div class="roadmap-title">Livello di previsione dai sondaggi</div>
+      <p class="roadmap-desc">Stimare i voti collegio per collegio a partire dai sondaggi, con l'incertezza dichiarata e verificata sulle elezioni passate. È l'obiettivo del progetto e richiede dati di istituti di ricerca.</p>
     </div>
     <div class="roadmap-item">
       <span class="roadmap-badge badge-planned">◌ Pianificato</span>
@@ -549,8 +562,8 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
       <p class="limit-text">Il layer di ottimizzazione dei messaggi usa Claude Sonnet. Il modello non è stato validato empiricamente su outcome reali di campagna. I punteggi sono calibrati su esperti, non su A/B test di campo.</p>
     </div>
     <div class="limit-item">
-      <span class="limit-badge">Collegi della demo Camera</span>
-      <p class="limit-text">I due collegi usati nelle prove della versione 5 sono inventati. La geografia di destinazione per una rilevazione reale resta da definire.</p>
+      <span class="limit-badge">⚠ Il calcolo dei seggi non prevede il voto</span>
+      <p class="limit-text">Trasforma voti in seggi secondo la legge 180/2026. Per uno scenario sul 2027 servono stime dei voti per collegio dai sondaggi: è il prossimo livello, ancora da costruire.</p>
     </div>
     <div class="limit-item">
       <span class="limit-badge">⚠ Pesi calibrati da esperti</span>
@@ -589,12 +602,12 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
       <p class="faq-a">PoliSim usa 5 segmenti derivati empiricamente da ITANES 2022: progressisti_attivisti (30.7%, scala sx-dx 2.86), centrodestra (34.7%, scala 8.72), qualunquisti (19.6%, scala 5.16), delusi_m5s (11.5%, scala 4.96), giovani_astensionisti (3.4%, scala 5.84).</p>
     </div>
     <div class="faq-item">
-      <h3 class="faq-q">PoliSim prevede i seggi Camera e Senato?</h3>
-      <p class="faq-a">Le previsioni elettorali sono sospese. La versione 5 è stata provata su scenari sintetici della sola Camera.</p>
+      <h3 class="faq-q">PoliSim prevede i seggi di Camera e Senato?</h3>
+      <p class="faq-a">Non prevede il voto: calcola i seggi di Camera e Senato che derivano da uno scenario di voti, con la legge 180/2026. Il metodo è verificato sui voti del 2022 come controfattuale. Il livello di previsione dai sondaggi è il prossimo passo.</p>
     </div>
     <div class="faq-item">
       <h3 class="faq-q">Quali sono i prossimi sviluppi di PoliSim?</h3>
-      <p class="faq-a">Per applicare il simulatore a una rilevazione reale occorre definire i collegi di destinazione e il modo in cui distribuire al loro interno i voti stimati per macroarea.</p>
+      <p class="faq-a">Il simulatore interattivo di Camera e Senato, oggi in preparazione, e poi un livello di previsione che stimi i voti collegio per collegio dai sondaggi, con l'incertezza dichiarata. Per costruirlo servono dati di istituti di ricerca.</p>
     </div>
     <div class="faq-item">
       <h3 class="faq-q">Come fa PoliSim a evitare che l'AI generi messaggi generici?</h3>
@@ -618,6 +631,9 @@ footer { border-top: 1px solid var(--border); padding: 40px; max-width: 1200px; 
     <a href="/metodologia.html">Metodologia</a>
     <a href="/fonti.html">Fonti</a>
     <a href="/anonimizza.html">Data Shield</a>
+    <a href="/seggi-maggioranze/camera-senato/index.html">Camera e Senato · legge 180</a>
+    <a href="/seggi-maggioranze/roma/index.html">Seggi di Roma</a>
+    <a href="/nuova-legge-elettorale-2026-stabilicum.html">La legge 180/2026</a>
     <a href="/collegi.html">Collegi</a>
     <a href="/soglie-preferenze-roma-comunali.html">Soglie di preferenze a Roma</a>
     <a href="/voto-fuori-sede-elezioni-politiche-2027.html">Voto fuori sede</a>
